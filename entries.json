@@ -1,5 +1,20 @@
 [
   {
+    "slug": "anthropics-knowledge-wiki",
+    "title": "「Knowledge Wiki」：先编译知识库，再只读提问",
+    "desc": "anthropics/claude-quickstarts 中 managed-agents/knowledge-wiki 的项目导读：用 Claude Managed Agents 的动态工作流，把一套变化较慢的文档编译成带出处、保留冲突的知识维基，再只读提问。仓库根目录为 MIT License（Copyright (c) 2023 Anthropic）。导读 + 该目录 README 的全文中译、英文原文 + 许可证原文。本页不转载示意图、评测图、示例文档或笔记本运行输出。封面为字标。评测分数与费用为原文自报。",
+    "description": "把文档编译成带出处的知识维基，再只读提问。仓库 MIT。导读 + README 中译。评测数字为原文自报。",
+    "source": "GitHub · anthropics/claude-quickstarts（MIT）",
+    "date": "2026-11-30",
+    "type": "导读 + README 中译",
+    "subtitle": "Knowledge wiki with a dynamic workflow  ·  导读 + README 全文中译",
+    "original_url": "https://github.com/anthropics/claude-quickstarts/tree/main/managed-agents/knowledge-wiki",
+    "spine": "先编译再提问",
+    "summary": "用动态工作流把文档编译成带出处的知识维基，再只读提问",
+    "kind": "项目",
+    "by": "Anthropic"
+  },
+  {
     "slug": "ephtracy-voxel-model",
     "title": "「voxel-model」：MagicaVoxel 的 .vox 格式说明",
     "desc": "ephtracy/voxel-model 项目导读：MagicaVoxel 作者提供的体素测试模型，以及 .vox 文件格式说明（2016-10-18 的基础说明，另有未署日期的扩展块说明）。仓库根目录为 MIT License（Copyright (c) 2026 ephtracy）。导读 + README 与两份格式说明的全文中译、英文原文 + 许可证原文。本页不转载示例模型与渲染图。封面为字标。格式未用示例文件逐项核对。",
