@@ -1,5 +1,20 @@
 [
   {
+    "slug": "sermakarevich-memory-skills-agents",
+    "title": "「2026 年 11 月：记忆、技能与自我改进的智能体」：十八篇论文提要",
+    "desc": "Sergii Makarevych 的 X 长文全文中译：把 2026 年 11 月十八篇关于技能压缩、记忆组织与自我改进的论文，写成给实践者看的提要。文中数字与结论均为作者对论文的转述。其中三篇在原文里只有不完整提要。本页附英文原文，未转载原文配图，封面为字标。",
+    "description": "把 11 月十八篇关于技能、记忆与自我改进的论文写成给实践者看的提要。数字均为作者转述。全文中译并附英文原文。",
+    "source": "X 长文 · Sergii Makarevych @sermakarevich",
+    "date": "2026-11-30",
+    "type": "翻译",
+    "subtitle": "November 2026: Memory, Skills & Self-Improving Agents — Top 18 Papers  ·  长文全文中译",
+    "original_url": "https://x.com/sermakarevich/status/2127100350582648896",
+    "spine": "记忆、技能与自我改进",
+    "summary": "把当月十八篇论文写成给实践者看的提要：先做对再压缩，记住为什么改有效，自我改进要有闸门。",
+    "kind": "综述",
+    "by": "Sergii Makarevych"
+  },
+  {
     "slug": "anthropics-knowledge-wiki",
     "title": "「Knowledge Wiki」：先编译知识库，再只读提问",
     "desc": "anthropics/claude-quickstarts 中 managed-agents/knowledge-wiki 的项目导读：用 Claude Managed Agents 的动态工作流，把一套变化较慢的文档编译成带出处、保留冲突的知识维基，再只读提问。仓库根目录为 MIT License（Copyright (c) 2023 Anthropic）。导读 + 该目录 README 的全文中译、英文原文 + 许可证原文。本页不转载示意图、评测图、示例文档或笔记本运行输出。封面为字标。评测分数与费用为原文自报。",
