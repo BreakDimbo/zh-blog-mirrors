@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>「voxel-model」：MagicaVoxel 的 .vox 格式说明</title>
+<meta name="description" content="ephtracy/voxel-model 项目导读：MagicaVoxel 作者提供的体素测试模型，以及 .vox 文件格式说明。仓库为 MIT License（Copyright (c) 2026 ephtracy）。导读 + README 与两份格式说明的全文中译、英文原文 + 许可证原文。本页不转载示例模型与渲染图。封面为字标。">
+<meta property="og:title" content="「voxel-model」：MagicaVoxel 的 .vox 格式说明">
+<meta property="og:description" content="MagicaVoxel 的 .vox 格式说明和测试模型。仓库 MIT。导读 + README 与格式说明中译。不转载示例模型。">
+<meta property="og:image" content="images/cover.webp">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600&family=Cormorant+Garamond:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/article.css"><script defer src="../assets/article.js"></script>
+
+<!-- zbm-nav:head --><link rel="stylesheet" href="../assets/nav.css"><script defer src="../assets/nav.js"></script><!-- /zbm-nav:head -->
+<!-- re:head --><script>(function(d){var r=d.documentElement,q=location.search,on=/[?&]re=on\b/.test(q),off=/[?&]re=off\b/.test(q);if(!off)on=true;try{var t=localStorage.getItem("zbm-theme");if(t==="light"||t==="dark")r.setAttribute("data-theme",t);localStorage.removeItem("zbm-re");if(/[?&]re=on\b/.test(q))localStorage.removeItem("zbm-re2");else if(off)localStorage.setItem("zbm-re2","off");else on=localStorage.getItem("zbm-re2")!=="off"}catch(e){}if(!("noModule" in d.createElement("script")))on=false;r.setAttribute("data-re",on?"on":"off");if(!on)return;var b="../assets/reading-effect/",l=d.createElement("link");l.rel="stylesheet";l.setAttribute("blocking","render");l.href=b+"reading-effect.css";d.head.appendChild(l);var m=d.createElement("script");m.type="module";m.src=b+"reading-effect.js";d.head.appendChild(m);r.classList.add("re-js");setTimeout(function(){if(!r.classList.contains("re-ready"))r.classList.remove("re-js")},8000)})(document)</script><!-- /re:head -->
+</head>
+<body class="za">
+<!-- zbm-nav --><a class="zbm-nav" data-zbm-nav href="../" aria-label="返回录像带书店首页"><span class="zbm-arrow" aria-hidden="true">←</span><span>录像带书店</span></a><!-- /zbm-nav -->
+<!-- za:article v1 -->
+<div class="za-page">
+<header class="za-head">
+<p class="za-kicker" data-za-gen><span>导读 + README 中译</span><time datetime="2026-11-30">2026.11.30</time></p>
+<h1 class="za-title">「voxel-model」：MagicaVoxel 的 .vox 格式说明</h1>
+<p class="za-sub" lang="en" data-za-gen>MagicaVoxel .vox file format and test models  ·  导读 + README 与格式说明全文中译</p>
+<p class="za-meta" data-za-gen><span>来源 · GitHub · ephtracy/voxel-model（MIT）</span><span>收录 · 2026-11-30</span><span><a href="https://github.com/ephtracy/voxel-model" rel="noopener">查看原文 ↗</a></span></p>
+<!-- za:origin --><div class="za-origin"><p class="source">作者：ephtracy · 仓库：<a href="https://github.com/ephtracy/voxel-model" rel="noopener">ephtracy/voxel-model</a>（<a href="https://github.com/ephtracy/voxel-model/blob/master/LICENSE" rel="noopener">MIT License</a>，Copyright (c) 2026 ephtracy） · 核对：2026-11-30（新加坡时间） · <a href="https://github.com/BreakDimbo/zh-blog-mirrors/issues/new?title=Removal%20request">移除请求</a></p></div><!-- /za:origin -->
+</header>
+<div class="za-layout"><aside class="za-toc" data-za-gen hidden></aside>
+<!-- za:content --><main class="za-content">
+<p class="lede">voxel-model 是 MagicaVoxel 作者 ephtracy 放在 GitHub 上的一份仓库。它有两个用途：一是提供用于测试和基准对比的体素模型，二是公开 MagicaVoxel 所用的 <code>.vox</code> 文件格式。仓库根目录以 MIT License 发布，版权行写的是 Copyright (c) 2026 ephtracy。本页是项目导读，附录为 README 与两份格式说明的全文中译、英文原文，以及许可证原文。示例模型、调色板文件、着色器和渲染图都没有转载，封面是字标。</p>
+
+<div class="notice"><strong>版权说明：</strong>仓库根目录 LICENSE 为 MIT License 全文（Copyright (c) 2026 ephtracy）。本页为项目导读，附录为 README、两份 <code>.vox</code> 格式说明的全文中译与英文原文，以及许可证原文。本页不转载示例模型、调色板文件、着色器或渲染图。封面为字标。</div>
+
+<figure>
+<img class="cover" src="images/cover.webp" width="1600" height="900" alt="浅米色底上的字标封面：左侧一个很大的衬线汉字「素」，背后有淡淡的等轴测体素网格，右侧写着「MagicaVoxel 的 .vox 格式说明」，并列出测试模型、RIFF 分块、场景图与 MIT 许可等条目。">
+<figcaption>字标封面。背后的网格是自制的几何示意图，不是仓库里的模型或渲染图。</figcaption>
+</figure>
+
+<nav class="toc"><strong>目录</strong><ol>
+<li><a href="#what">这是什么</a></li>
+<li><a href="#repo">仓库里有什么</a></li>
+<li><a href="#format">.vox 基础格式</a></li>
+<li><a href="#extension">扩展块：场景图与材质</a></li>
+<li><a href="#license-note">许可</a></li>
+<li><a href="#related">相关阅读</a></li>
+<li><a href="#appendix-zh">附录 A：README 全文中译</a></li>
+<li><a href="#appendix-fmt-zh">附录 B：基础格式说明全文中译</a></li>
+<li><a href="#appendix-ext-zh">附录 C：扩展格式说明全文中译</a></li>
+<li><a href="#appendix-en">附录 D：README 英文原文</a></li>
+<li><a href="#appendix-fmt-en">附录 E：基础格式说明原文</a></li>
+<li><a href="#appendix-ext-en">附录 F：扩展格式说明原文</a></li>
+<li><a href="#license">附录 G：LICENSE（MIT）原文</a></li>
+</ol></nav>
+
+<h2 id="what">这是什么</h2>
+<p>README 只有短短几行。它把这个仓库称作「用于测试和基准对比的体素模型」，并指出：<code>vox</code> 目录里的模型由 <a href="http://ephtracy.github.io/" rel="noopener">MagicaVoxel</a> 创建，<code>svo</code> 目录则是稀疏体素八叉树。仓库的真正份量在两份纯文本格式说明里：一份写于 2016 年 10 月 18 日，描述 <code>.vox</code> 的基础分块结构；另一份没有署日期，补充了多模型、场景图、材质、图层和相机等扩展块。</p>
+<p>收录当天，仓库页显示约 1,395 星、410 次分叉、50 个关注者，默认分支 <code>master</code> 指向提交 <code>3bff8fe</code>，共 82 次提交。仓库创建于 2015 年 3 月 21 日 01:35（新加坡时间，对应 2015-03-20 17:35 UTC），未见发行版或标签。这些数字会随时间变化。</p>
+
+<h2 id="repo">仓库里有什么</h2>
+<p>仓库首页列出的顶层内容是：</p>
+<ul>
+<li>四个文件：<code>README.md</code>、<code>LICENSE</code>、<code>MagicaVoxel-file-format-vox.txt</code>、<code>MagicaVoxel-file-format-vox-extension.txt</code></li>
+<li>五个目录：<code>vox</code>、<code>svo</code>、<code>palette</code>、<code>language</code>、<code>voxel-shader</code></li>
+</ul>
+<p>README 只解释了 <code>vox</code> 和 <code>svo</code>。其余三个目录在首页上可以看到名字，但文档没有再说明它们各自装了什么。本页没有转载这些目录里的模型、调色板或着色器。</p>
+
+<h2 id="format">.vox 基础格式</h2>
+<p>2016 年 10 月 18 日的那份说明，把 <code>.vox</code> 写成一种 RIFF 风格的文件。文件头是四个字符 <code>VOX </code>（最后一位是空格，<code>V</code> 在最前），后面跟一个整数版本号，值为 150。</p>
+<p>之后是一层套一层的块。每个块先写四个字符的标识，再写两段长度：内容占 N 个字节，子块占 M 个字节，然后才是内容和子块本身。根块叫 <code>MAIN</code>，其余块都是它的子块。</p>
+<p>模型本身由一对块组成：<code>SIZE</code> 给出 x、y、z 三个方向的尺寸，并写明 z 是重力方向；<code>XYZI</code> 给出体素个数，以及每个体素的位置和颜色索引——x、y、z 和 colorIndex 各占一个字节。可选的 <code>PACK</code> 块用来声明模型数量；说明写，如果没有这个块，文件里就只有一个模型，并且它「只用于 0.98.2 中的动画」。可选的 <code>RGBA</code> 块存放 256 种颜色。有一处索引约定必须单独记住：文件里读到的第 0 到第 254 号颜色，要写进调色板的第 1 到第 255 号。如果没有 <code>RGBA</code> 块，说明里附了一张默认调色板。</p>
+<p>以上都是这份 2016 年说明里的写法。本页依据文字整理，没有用仓库里的示例模型逐项核对。</p>
+
+<h2 id="extension">扩展块：场景图与材质</h2>
+<p>扩展说明没有署日期。它写明：文件里可以有多组 <code>SIZE</code> 与 <code>XYZI</code>，模型 id 就是它们的存储顺序；调色板块此后总会写入文件，默认调色板不再需要；旧的 <code>MATT</code> 块已弃用，改由 <code>MATL</code> 取代。</p>
+<p>为了描述场景，它先定义了三种数据：<code>STRING</code>（带长度的字节缓冲，不含结尾空字符）、<code>DICT</code>（若干键值对）、以及把行主序旋转压进一个字节的 <code>ROTATION</code>。场景图由三类节点组成：变换节点 <code>nTRN</code>、组节点 <code>nGRP</code>、形状节点 <code>nSHP</code>。变换节点可以带名称、显隐、图层，以及若干帧——每帧记录旋转、平移和帧索引。形状节点再指向一个或多个模型。</p>
+<p>另外还有材质块 <code>MATL</code>（类型可以是 <code>_diffuse</code>、<code>_metal</code>、<code>_glass</code>、<code>_emit</code>，并列出粗糙度、折射率等键）、图层 <code>LAYR</code>、渲染对象 <code>rOBJ</code>、相机 <code>rCAM</code>、调色板注释 <code>NOTE</code>，以及索引映射 <code>IMAP</code>。两份说明应分开阅读：基础说明仍保留「没有调色板块就用默认表」这一条，扩展说明则说调色板总会写入。它们不像同一天写成的一份完整规范。</p>
+
+<h2 id="license-note">许可</h2>
+<p>仓库根目录 LICENSE 是 MIT License 全文，版权行是 Copyright (c) 2026 ephtracy。许可覆盖「本软件及与之相关的文档文件」，在保留版权声明和许可文本的前提下，允许使用、复制、修改、合并、发布、再许可和出售。软件按原样提供，不附带任何担保。本页据此收录 README 与格式说明的译文和原文，以及许可证原文；不转载示例模型与渲染图。</p>
+
+<h2 id="related">相关阅读</h2>
+<ul>
+<li><a href="../yaoderek-littlecity/">「Little City」：把一座会生活的小镇，画在奶油色的纸上</a> — 镇上没有美术文件，几何由代码画出。和这份把体素模型存成文件的仓库，正好是两条路。</li>
+<li><a href="../kevintngo-procedural-rpg/">「Brushwild」：用圆珠笔和彩铅画出的开放世界</a> — 同样不附带贴图或模型，世界在着色器里生成。</li>
+<li><a href="../nexu-io-opengame/">「OpenGame」：把本地编程智能体变成游戏工作室</a> — 本地游戏工作室，模板里会用到网格、角色包和可检查的网页源码。</li>
+<li><a href="../aiiii498-3d-game-shaders/">「3D Game Shaders For Beginners」：把游戏着色器，拆开讲清楚</a> — 另一份写给游戏画面看的技术说明书；那份教程只给源码发放了许可。</li>
+<li><a href="../mikemil828-aibrushmanga/">「aibrush manga」：用代码画出漫画页</a> — 同是把画法写成可复现的记录，只是那边记的是墨水笔触，这边存的是体素格子。</li>
+</ul>
+
+<h2 id="appendix-zh">附录 A：README 全文中译</h2>
+<p class="related-guide">对应仓库根目录 <code>README.md</code>（分支 <code>master</code>，2026-11-30 核对）。</p>
+<pre># voxel-model @ ephtracy
+
+用于测试和基准对比的体素模型。
+
+vox：由 MagicaVoxel 创建（http://ephtracy.github.io/）
+
+svo：稀疏体素八叉树</pre>
+
+<h2 id="appendix-fmt-zh">附录 B：基础格式说明全文中译</h2>
+<p class="related-guide">对应仓库 <code>MagicaVoxel-file-format-vox.txt</code>（分支 <code>master</code>，2026-11-30 核对）。原件标题日期为 10/18/2016。默认调色板数组保持原文，未改动。</p>
+<pre>MagicaVoxel .vox 文件格式 [2016年10月18日]
+
+1. 文件结构：RIFF 风格
+-------------------------------------------------------------------------------
+字节数   | 类型        | 值
+-------------------------------------------------------------------------------
+1×4      | char        | 标识 &#x27;VOX &#x27;：&#x27;V&#x27; &#x27;O&#x27; &#x27;X&#x27; &#x27;空格&#x27;，&#x27;V&#x27; 在前
+4        | int         | 版本号：150
+
+块 &#x27;MAIN&#x27;
+{
+    // 模型包
+    块 &#x27;PACK&#x27;    ：可选
+
+    // 模型
+    块 &#x27;SIZE&#x27;
+    块 &#x27;XYZI&#x27;
+
+    块 &#x27;SIZE&#x27;
+    块 &#x27;XYZI&#x27;
+
+    ...
+
+    块 &#x27;SIZE&#x27;
+    块 &#x27;XYZI&#x27;
+
+    // 调色板
+    块 &#x27;RGBA&#x27;    ：可选
+}
+-------------------------------------------------------------------------------
+
+
+2. 块结构
+-------------------------------------------------------------------------------
+字节数   | 类型        | 值
+-------------------------------------------------------------------------------
+1×4      | char        | 块标识
+4        | int         | 块内容的字节数（N）
+4        | int         | 子块的字节数（M）
+
+N        |             | 块内容
+
+M        |             | 子块
+-------------------------------------------------------------------------------
+
+
+3. 块标识 &#x27;MAIN&#x27;：根块，也是其余所有块的父块
+
+
+4. 块标识 &#x27;PACK&#x27;：若缺失，则文件中只有一个模型；只用于 0.98.2 中的动画
+-------------------------------------------------------------------------------
+字节数   | 类型        | 值
+-------------------------------------------------------------------------------
+4        | int         | numModels：SIZE 与 XYZI 块的数量
+-------------------------------------------------------------------------------
+
+
+5. 块标识 &#x27;SIZE&#x27;：模型尺寸
+-------------------------------------------------------------------------------
+字节数   | 类型        | 值
+-------------------------------------------------------------------------------
+4        | int         | 尺寸 x
+4        | int         | 尺寸 y
+4        | int         | 尺寸 z：重力方向
+-------------------------------------------------------------------------------
+
+
+6. 块标识 &#x27;XYZI&#x27;：模型体素，与 SIZE 块成对出现
+-------------------------------------------------------------------------------
+字节数   | 类型        | 值
+-------------------------------------------------------------------------------
+4        | int         | numVoxels（N）
+4 × N    | int         | (x, y, z, colorIndex)：每个分量占 1 个字节
+-------------------------------------------------------------------------------
+
+
+7. 块标识 &#x27;RGBA&#x27;：调色板
+-------------------------------------------------------------------------------
+字节数   | 类型        | 值
+-------------------------------------------------------------------------------
+4 × 256  | int         | (R, G, B, A)：每个分量占 1 个字节
+                       | * &lt;注意&gt;
+                       | * 颜色 [0-254] 映射到调色板索引 [1-255]，例如：
+                       |
+                       | for ( int i = 0; i &lt;= 254; i++ ) {
+                       |     palette[i + 1] = ReadRGBA();
+                       | }
+-------------------------------------------------------------------------------
+
+
+8. 默认调色板：若块 &#x27;RGBA&#x27; 缺失
+-------------------------------------------------------------------------------
+unsigned int default_palette[256] = {
+	0x00000000, 0xffffffff, 0xffccffff, 0xff99ffff, 0xff66ffff, 0xff33ffff, 0xff00ffff, 0xffffccff, 0xffccccff, 0xff99ccff, 0xff66ccff, 0xff33ccff, 0xff00ccff, 0xffff99ff, 0xffcc99ff, 0xff9999ff,
+	0xff6699ff, 0xff3399ff, 0xff0099ff, 0xffff66ff, 0xffcc66ff, 0xff9966ff, 0xff6666ff, 0xff3366ff, 0xff0066ff, 0xffff33ff, 0xffcc33ff, 0xff9933ff, 0xff6633ff, 0xff3333ff, 0xff0033ff, 0xffff00ff,
+	0xffcc00ff, 0xff9900ff, 0xff6600ff, 0xff3300ff, 0xff0000ff, 0xffffffcc, 0xffccffcc, 0xff99ffcc, 0xff66ffcc, 0xff33ffcc, 0xff00ffcc, 0xffffcccc, 0xffcccccc, 0xff99cccc, 0xff66cccc, 0xff33cccc,
+	0xff00cccc, 0xffff99cc, 0xffcc99cc, 0xff9999cc, 0xff6699cc, 0xff3399cc, 0xff0099cc, 0xffff66cc, 0xffcc66cc, 0xff9966cc, 0xff6666cc, 0xff3366cc, 0xff0066cc, 0xffff33cc, 0xffcc33cc, 0xff9933cc,
+	0xff6633cc, 0xff3333cc, 0xff0033cc, 0xffff00cc, 0xffcc00cc, 0xff9900cc, 0xff6600cc, 0xff3300cc, 0xff0000cc, 0xffffff99, 0xffccff99, 0xff99ff99, 0xff66ff99, 0xff33ff99, 0xff00ff99, 0xffffcc99,
+	0xffcccc99, 0xff99cc99, 0xff66cc99, 0xff33cc99, 0xff00cc99, 0xffff9999, 0xffcc9999, 0xff999999, 0xff669999, 0xff339999, 0xff009999, 0xffff6699, 0xffcc6699, 0xff996699, 0xff666699, 0xff336699,
+	0xff006699, 0xffff3399, 0xffcc3399, 0xff993399, 0xff663399, 0xff333399, 0xff003399, 0xffff0099, 0xffcc0099, 0xff990099, 0xff660099, 0xff330099, 0xff000099, 0xffffff66, 0xffccff66, 0xff99ff66,
+	0xff66ff66, 0xff33ff66, 0xff00ff66, 0xffffcc66, 0xffcccc66, 0xff99cc66, 0xff66cc66, 0xff33cc66, 0xff00cc66, 0xffff9966, 0xffcc9966, 0xff999966, 0xff669966, 0xff339966, 0xff009966, 0xffff6666,
+	0xffcc6666, 0xff996666, 0xff666666, 0xff336666, 0xff006666, 0xffff3366, 0xffcc3366, 0xff993366, 0xff663366, 0xff333366, 0xff003366, 0xffff0066, 0xffcc0066, 0xff990066, 0xff660066, 0xff330066,
+	0xff000066, 0xffffff33, 0xffccff33, 0xff99ff33, 0xff66ff33, 0xff33ff33, 0xff00ff33, 0xffffcc33, 0xffcccc33, 0xff99cc33, 0xff66cc33, 0xff33cc33, 0xff00cc33, 0xffff9933, 0xffcc9933, 0xff999933,
+	0xff669933, 0xff339933, 0xff009933, 0xffff6633, 0xffcc6633, 0xff996633, 0xff666633, 0xff336633, 0xff006633, 0xffff3333, 0xffcc3333, 0xff993333, 0xff663333, 0xff333333, 0xff003333, 0xffff0033,
+	0xffcc0033, 0xff990033, 0xff660033, 0xff330033, 0xff000033, 0xffffff00, 0xffccff00, 0xff99ff00, 0xff66ff00, 0xff33ff00, 0xff00ff00, 0xffffcc00, 0xffcccc00, 0xff99cc00, 0xff66cc00, 0xff33cc00,
+	0xff00cc00, 0xffff9900, 0xffcc9900, 0xff999900, 0xff669900, 0xff339900, 0xff009900, 0xffff6600, 0xffcc6600, 0xff996600, 0xff666600, 0xff336600, 0xff006600, 0xffff3300, 0xffcc3300, 0xff993300,
+	0xff663300, 0xff333300, 0xff003300, 0xffff0000, 0xffcc0000, 0xff990000, 0xff660000, 0xff330000, 0xff0000ee, 0xff0000dd, 0xff0000bb, 0xff0000aa, 0xff000088, 0xff000077, 0xff000055, 0xff000044,
+	0xff000022, 0xff000011, 0xff00ee00, 0xff00dd00, 0xff00bb00, 0xff00aa00, 0xff008800, 0xff007700, 0xff005500, 0xff004400, 0xff002200, 0xff001100, 0xffee0000, 0xffdd0000, 0xffbb0000, 0xffaa0000,
+	0xff880000, 0xff770000, 0xff550000, 0xff440000, 0xff220000, 0xff110000, 0xffeeeeee, 0xffdddddd, 0xffbbbbbb, 0xffaaaaaa, 0xff888888, 0xff777777, 0xff555555, 0xff444444, 0xff222222, 0xff111111
+};
+-------------------------------------------------------------------------------</pre>
+
+<h2 id="appendix-ext-zh">附录 C：扩展格式说明全文中译</h2>
+<p class="related-guide">对应仓库 <code>MagicaVoxel-file-format-vox-extension.txt</code>（分支 <code>master</code>，2026-11-30 核对）。原件未署日期。块标识、字段名和示例算式保持原文写法。</p>
+<pre>* 文件中可以有多组 SIZE 与 XYZI 块，以存放多个模型；模型 id 是它们在存储顺序中的序号
+* 调色板块总会写入文件，因此不再需要默认调色板
+* MATT 块已弃用，由 MATL 块取代，见（4）
+* (a)、(b)、(c) 是特殊数据类型；(d) 是世界编辑器中的场景图
+
+=================================
+(a) STRING 类型
+
+int32    : 缓冲区大小（以字节计）
+int8×N   : 缓冲区（不含结尾的 &quot;\0&quot;）
+
+=================================
+(b) DICT 类型
+
+int32    : 键值对数量
+
+// 对每一对键值
+{
+STRING   : 键
+STRING   : 值
+}×N
+
+=================================
+(c) ROTATION 类型
+
+用一个字节里的若干位，按行主序存放旋转
+
+例如：
+R =
+ 0  1  0
+ 0  0 -1
+-1  0  0
+==&gt;
+unsigned char _r = (1 &lt;&lt; 0) | (2 &lt;&lt; 2) | (0 &lt;&lt; 4) | (1 &lt;&lt; 5) | (1 &lt;&lt; 6)
+
+位   | 值
+0-1  : 1 : 第一行中非零项的索引
+2-3  : 2 : 第二行中非零项的索引
+4    : 0 : 第一行的符号（0：正；1：负）
+5    : 1 : 第二行的符号（0：正；1：负）
+6    : 1 : 第三行的符号（0：正；1：负）
+
+=================================
+(d) 场景图
+
+T : 变换节点（Transform Node）
+G : 组节点（Group Node）
+S : 形状节点（Shape Node）
+
+     T
+     |
+     G
+    / \
+   T   T
+   |   |
+   G   S
+  / \
+ T   T
+ |   |
+ S   S
+
+=================================
+(1) 变换节点块：&quot;nTRN&quot;
+
+int32    : 节点 id
+DICT     : 节点属性
+           (_name : string)
+           (_hidden : 0/1)
+int32    : 子节点 id
+int32    : 保留 id（必须为 -1）
+int32    : 图层 id
+int32    : 帧数（必须大于 0）
+
+// 对每一帧
+{
+DICT     : 帧属性
+           (_r : int8)     ROTATION，见 (c)
+           (_t : int32×3)  平移
+           (_f : int32)    帧索引，从 0 起
+}×N
+
+=================================
+(2) 组节点块：&quot;nGRP&quot;
+
+int32    : 节点 id
+DICT     : 节点属性
+int32    : 子节点数量
+
+// 对每个子节点
+{
+int32    : 子节点 id
+}×N
+
+=================================
+(3) 形状节点块：&quot;nSHP&quot;
+
+int32    : 节点 id
+DICT     : 节点属性
+int32    : 模型数量（必须大于 0）
+
+// 对每个模型
+{
+int32    : 模型 id
+DICT     : 模型属性：保留
+           (_f : int32)    帧索引，从 0 起
+}×N
+
+=================================
+(4) 材质块：&quot;MATL&quot;
+
+int32    : 材质 id
+DICT     : 材质属性
+           (_type : str) _diffuse、_metal、_glass、_emit
+           (_weight : float) 范围 0 ~ 1
+           (_rough : float)
+           (_spec : float)
+           (_ior : float)
+           (_att : float)
+           (_flux : float)
+           (_plastic)
+
+=================================
+(5) 图层块：&quot;LAYR&quot;
+
+int32    : 图层 id
+DICT     : 图层属性
+           (_name : string)
+           (_hidden : 0/1)
+int32    : 保留 id，必须为 -1
+
+=================================
+(6) 渲染对象块：&quot;rOBJ&quot;
+
+DICT     : 渲染属性
+
+=================================
+(7) 渲染相机块：&quot;rCAM&quot;
+
+int32    : 相机 id
+DICT     : 相机属性
+           (_mode : string)
+           (_focus : vec(3))
+           (_angle : vec(3))
+           (_radius : int)
+           (_frustum : float)
+           (_fov : int)
+
+=================================
+(8) 调色板注释块：&quot;NOTE&quot;
+
+int32    : 颜色名称数量
+
+// 对每个名称
+{
+STRING   : 颜色名称
+}×N
+
+=================================
+(9) 索引映射块：&quot;IMAP&quot;
+
+size     : 256
+// 对每个索引
+{
+int32    : 调色板索引关联
+}×256</pre>
+
+<h2 id="appendix-en">附录 D：README 英文原文</h2>
+<p class="related-guide">仓库根目录 <code>README.md</code>（分支 <code>master</code>，2026-11-30 核对）。</p>
+<pre># voxel-model @ ephtracy
+
+voxel models for testing and benchmark.
+
+vox : create by MagicaVoxel ( http://ephtracy.github.io/ )
+
+svo : sparse voxel octree</pre>
+
+<h2 id="appendix-fmt-en">附录 E：基础格式说明原文</h2>
+<p class="related-guide">仓库 <code>MagicaVoxel-file-format-vox.txt</code>（分支 <code>master</code>，2026-11-30 核对）。</p>
+<pre>MagicaVoxel .vox File Format [10/18/2016]
+
+1. File Structure : RIFF style
+-------------------------------------------------------------------------------
+# Bytes  | Type       | Value
+-------------------------------------------------------------------------------
+1x4      | char       | id &#x27;VOX &#x27; : &#x27;V&#x27; &#x27;O&#x27; &#x27;X&#x27; &#x27;space&#x27;, &#x27;V&#x27; is first
+4        | int        | version number : 150
+
+Chunk &#x27;MAIN&#x27;
+{
+    // pack of models
+    Chunk &#x27;PACK&#x27;    : optional
+
+    // models
+    Chunk &#x27;SIZE&#x27;
+    Chunk &#x27;XYZI&#x27;
+
+    Chunk &#x27;SIZE&#x27;
+    Chunk &#x27;XYZI&#x27;
+
+    ...
+
+    Chunk &#x27;SIZE&#x27;
+    Chunk &#x27;XYZI&#x27;
+
+    // palette
+    Chunk &#x27;RGBA&#x27;    : optional
+}
+-------------------------------------------------------------------------------
+
+
+2. Chunk Structure
+-------------------------------------------------------------------------------
+# Bytes  | Type       | Value
+-------------------------------------------------------------------------------
+1x4      | char       | chunk id
+4        | int        | num bytes of chunk content (N)
+4        | int        | num bytes of children chunks (M)
+
+N        |            | chunk content
+
+M        |            | children chunks
+-------------------------------------------------------------------------------
+
+
+3. Chunk id &#x27;MAIN&#x27; : the root chunk and parent chunk of all the other chunks
+
+
+4. Chunk id &#x27;PACK&#x27; : if it is absent, only one model in the file; only used for the animation in 0.98.2
+-------------------------------------------------------------------------------
+# Bytes  | Type       | Value
+-------------------------------------------------------------------------------
+4        | int        | numModels : num of SIZE and XYZI chunks
+-------------------------------------------------------------------------------
+
+
+5. Chunk id &#x27;SIZE&#x27; : model size
+-------------------------------------------------------------------------------
+# Bytes  | Type       | Value
+-------------------------------------------------------------------------------
+4        | int        | size x
+4        | int        | size y
+4        | int        | size z : gravity direction
+-------------------------------------------------------------------------------
+
+
+6. Chunk id &#x27;XYZI&#x27; : model voxels, paired with the SIZE chunk
+-------------------------------------------------------------------------------
+# Bytes  | Type       | Value
+-------------------------------------------------------------------------------
+4        | int        | numVoxels (N)
+4 x N    | int        | (x, y, z, colorIndex) : 1 byte for each component
+-------------------------------------------------------------------------------
+
+
+7. Chunk id &#x27;RGBA&#x27; : palette
+-------------------------------------------------------------------------------
+# Bytes  | Type       | Value
+-------------------------------------------------------------------------------
+4 x 256  | int        | (R, G, B, A) : 1 byte for each component
+                      | * &lt;NOTICE&gt;
+                      | * color [0-254] are mapped to palette index [1-255], e.g : 
+                      | 
+                      | for ( int i = 0; i &lt;= 254; i++ ) {
+                      |     palette[i + 1] = ReadRGBA(); 
+                      | }
+-------------------------------------------------------------------------------
+
+
+8. Default Palette : if chunk &#x27;RGBA&#x27; is absent
+-------------------------------------------------------------------------------
+unsigned int default_palette[256] = {
+	0x00000000, 0xffffffff, 0xffccffff, 0xff99ffff, 0xff66ffff, 0xff33ffff, 0xff00ffff, 0xffffccff, 0xffccccff, 0xff99ccff, 0xff66ccff, 0xff33ccff, 0xff00ccff, 0xffff99ff, 0xffcc99ff, 0xff9999ff,
+	0xff6699ff, 0xff3399ff, 0xff0099ff, 0xffff66ff, 0xffcc66ff, 0xff9966ff, 0xff6666ff, 0xff3366ff, 0xff0066ff, 0xffff33ff, 0xffcc33ff, 0xff9933ff, 0xff6633ff, 0xff3333ff, 0xff0033ff, 0xffff00ff,
+	0xffcc00ff, 0xff9900ff, 0xff6600ff, 0xff3300ff, 0xff0000ff, 0xffffffcc, 0xffccffcc, 0xff99ffcc, 0xff66ffcc, 0xff33ffcc, 0xff00ffcc, 0xffffcccc, 0xffcccccc, 0xff99cccc, 0xff66cccc, 0xff33cccc,
+	0xff00cccc, 0xffff99cc, 0xffcc99cc, 0xff9999cc, 0xff6699cc, 0xff3399cc, 0xff0099cc, 0xffff66cc, 0xffcc66cc, 0xff9966cc, 0xff6666cc, 0xff3366cc, 0xff0066cc, 0xffff33cc, 0xffcc33cc, 0xff9933cc,
+	0xff6633cc, 0xff3333cc, 0xff0033cc, 0xffff00cc, 0xffcc00cc, 0xff9900cc, 0xff6600cc, 0xff3300cc, 0xff0000cc, 0xffffff99, 0xffccff99, 0xff99ff99, 0xff66ff99, 0xff33ff99, 0xff00ff99, 0xffffcc99,
+	0xffcccc99, 0xff99cc99, 0xff66cc99, 0xff33cc99, 0xff00cc99, 0xffff9999, 0xffcc9999, 0xff999999, 0xff669999, 0xff339999, 0xff009999, 0xffff6699, 0xffcc6699, 0xff996699, 0xff666699, 0xff336699,
+	0xff006699, 0xffff3399, 0xffcc3399, 0xff993399, 0xff663399, 0xff333399, 0xff003399, 0xffff0099, 0xffcc0099, 0xff990099, 0xff660099, 0xff330099, 0xff000099, 0xffffff66, 0xffccff66, 0xff99ff66,
+	0xff66ff66, 0xff33ff66, 0xff00ff66, 0xffffcc66, 0xffcccc66, 0xff99cc66, 0xff66cc66, 0xff33cc66, 0xff00cc66, 0xffff9966, 0xffcc9966, 0xff999966, 0xff669966, 0xff339966, 0xff009966, 0xffff6666,
+	0xffcc6666, 0xff996666, 0xff666666, 0xff336666, 0xff006666, 0xffff3366, 0xffcc3366, 0xff993366, 0xff663366, 0xff333366, 0xff003366, 0xffff0066, 0xffcc0066, 0xff990066, 0xff660066, 0xff330066,
+	0xff000066, 0xffffff33, 0xffccff33, 0xff99ff33, 0xff66ff33, 0xff33ff33, 0xff00ff33, 0xffffcc33, 0xffcccc33, 0xff99cc33, 0xff66cc33, 0xff33cc33, 0xff00cc33, 0xffff9933, 0xffcc9933, 0xff999933,
+	0xff669933, 0xff339933, 0xff009933, 0xffff6633, 0xffcc6633, 0xff996633, 0xff666633, 0xff336633, 0xff006633, 0xffff3333, 0xffcc3333, 0xff993333, 0xff663333, 0xff333333, 0xff003333, 0xffff0033,
+	0xffcc0033, 0xff990033, 0xff660033, 0xff330033, 0xff000033, 0xffffff00, 0xffccff00, 0xff99ff00, 0xff66ff00, 0xff33ff00, 0xff00ff00, 0xffffcc00, 0xffcccc00, 0xff99cc00, 0xff66cc00, 0xff33cc00,
+	0xff00cc00, 0xffff9900, 0xffcc9900, 0xff999900, 0xff669900, 0xff339900, 0xff009900, 0xffff6600, 0xffcc6600, 0xff996600, 0xff666600, 0xff336600, 0xff006600, 0xffff3300, 0xffcc3300, 0xff993300,
+	0xff663300, 0xff333300, 0xff003300, 0xffff0000, 0xffcc0000, 0xff990000, 0xff660000, 0xff330000, 0xff0000ee, 0xff0000dd, 0xff0000bb, 0xff0000aa, 0xff000088, 0xff000077, 0xff000055, 0xff000044,
+	0xff000022, 0xff000011, 0xff00ee00, 0xff00dd00, 0xff00bb00, 0xff00aa00, 0xff008800, 0xff007700, 0xff005500, 0xff004400, 0xff002200, 0xff001100, 0xffee0000, 0xffdd0000, 0xffbb0000, 0xffaa0000,
+	0xff880000, 0xff770000, 0xff550000, 0xff440000, 0xff220000, 0xff110000, 0xffeeeeee, 0xffdddddd, 0xffbbbbbb, 0xffaaaaaa, 0xff888888, 0xff777777, 0xff555555, 0xff444444, 0xff222222, 0xff111111
+};
+-------------------------------------------------------------------------------</pre>
+
+<h2 id="appendix-ext-en">附录 F：扩展格式说明原文</h2>
+<p class="related-guide">仓库 <code>MagicaVoxel-file-format-vox-extension.txt</code>（分支 <code>master</code>，2026-11-30 核对）。</p>
+<pre>* there can be multiple SIZE and XYZI chunks for multiple models; model id is their index in the stored order
+* the palette chunk is always stored into the file, so default palette is not needed any more
+* the MATT chunk is deprecated, replaced by the MATL chunk, see (4)
+* (a), (b), (c) are special data types; (d) is the scene graph in the world editor
+
+=================================
+(a) STRING type
+
+int32   : buffer size (in bytes)
+int8xN	: buffer (without the ending &quot;\0&quot;)
+
+=================================
+(b) DICT type
+
+int32	: num of key-value pairs
+
+// for each key-value pair
+{
+STRING	: key
+STRING	: value
+}xN
+
+=================================
+(c) ROTATION type
+
+store a row-major rotation in the bits of a byte
+
+for example :
+R =
+ 0  1  0
+ 0  0 -1
+-1  0  0 
+==&gt;
+unsigned char _r = (1 &lt;&lt; 0) | (2 &lt;&lt; 2) | (0 &lt;&lt; 4) | (1 &lt;&lt; 5) | (1 &lt;&lt; 6)
+
+bit | value
+0-1 : 1 : index of the non-zero entry in the first row
+2-3 : 2 : index of the non-zero entry in the second row
+4   : 0 : the sign in the first row (0 : positive; 1 : negative)
+5   : 1 : the sign in the second row (0 : positive; 1 : negative)
+6   : 1 : the sign in the third row (0 : positive; 1 : negative)
+
+=================================
+(d) Scene Graph
+
+T : Transform Node
+G : Group Node
+S : Shape Node
+
+     T
+     |
+     G
+    / \
+   T   T
+   |   |
+   G   S
+  / \
+ T   T
+ |   |
+ S   S
+
+=================================
+(1) Transform Node Chunk : &quot;nTRN&quot;
+
+int32	: node id
+DICT	: node attributes
+	  (_name : string)
+	  (_hidden : 0/1)
+int32 	: child node id
+int32 	: reserved id (must be -1)
+int32	: layer id
+int32	: num of frames (must be greater than 0)
+
+// for each frame
+{
+DICT	: frame attributes
+	  (_r : int8)    ROTATION, see (c)
+	  (_t : int32x3) translation
+	  (_f : int32)   frame index, start from 0 
+}xN
+
+=================================
+(2) Group Node Chunk : &quot;nGRP&quot; 
+
+int32	: node id
+DICT	: node attributes
+int32 	: num of children nodes
+
+// for each child
+{
+int32	: child node id
+}xN
+
+=================================
+(3) Shape Node Chunk : &quot;nSHP&quot; 
+
+int32	: node id
+DICT	: node attributes
+int32 	: num of models (must be greater than 0)
+
+// for each model
+{
+int32	: model id
+DICT	: model attributes : reserved
+	(_f : int32)   frame index, start from 0
+}xN
+
+=================================
+(4) Material Chunk : &quot;MATL&quot;
+
+int32	: material id
+DICT	: material properties
+	  (_type : str) _diffuse, _metal, _glass, _emit
+	  (_weight : float) range 0 ~ 1
+	  (_rough : float)
+	  (_spec : float)
+	  (_ior : float)
+	  (_att : float)
+	  (_flux : float)
+	  (_plastic)
+	  
+=================================
+(5) Layer Chunk : &quot;LAYR&quot;
+
+int32	: layer id
+DICT	: layer attribute
+	  (_name : string)
+	  (_hidden : 0/1)
+int32	: reserved id, must be -1
+	  
+=================================
+(6) Render Objects Chunk : &quot;rOBJ&quot;
+
+DICT	: rendering attributes
+	  
+=================================
+(7) Render Camera Chunk : &quot;rCAM&quot;
+
+int32	: camera id
+DICT	: camera attribute
+	  (_mode : string)
+	  (_focus : vec(3))
+	  (_angle : vec(3))
+	  (_radius : int)
+	  (_frustum : float)
+	  (_fov : int)
+	  
+=================================
+(8) Palette Note Chunk : &quot;NOTE&quot;
+
+int32	: num of color names
+
+// for each name
+{
+STRING	: color name
+}xN
+	  
+=================================
+(9) Index MAP Chunk : &quot;IMAP&quot;
+
+size	: 256
+// for each index
+{
+int32	: palette index association
+}x256</pre>
+
+<h2 id="license">附录 G：LICENSE（MIT）原文</h2>
+<p class="related-guide">仓库根目录 LICENSE（分支 <code>master</code>，2026-11-30 核对）。版权行为 Copyright (c) 2026 ephtracy。</p>
+<pre>MIT License
+
+Copyright (c) 2026 ephtracy
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre>
+
+</main><!-- /za:content -->
+</div>
+<footer class="za-foot">
+<!-- za:foot --><div class="za-foot-orig"><p>署名：ephtracy。仓库 <a href="https://github.com/ephtracy/voxel-model" rel="noopener">ephtracy/voxel-model</a> 以 MIT License 发布（Copyright (c) 2026 ephtracy）。本页为项目导读；附录为 README 与两份 .vox 格式说明的全文中译、英文原文，以及许可证原文。本页不转载示例模型与渲染图。封面为字标。原文：<a href="https://github.com/ephtracy/voxel-model" rel="noopener">github.com/ephtracy/voxel-model</a>。如需移除，请<a href="https://github.com/BreakDimbo/zh-blog-mirrors/issues/new?title=Removal%20request">提交移除请求</a>。</p></div><!-- /za:foot -->
+<div class="za-foot-std" data-za-gen>
+<p>非官方中文镜像 / 翻译 / 评述，仅供阅读学习；原文与配图版权归原作者及权利人所有。原文：<a href="https://github.com/ephtracy/voxel-model" rel="noopener">github.com/ephtracy/voxel-model</a>。如需删除，请 <a href="https://github.com/BreakDimbo/zh-blog-mirrors/issues/new?title=Removal%20request">提交移除请求</a>。</p>
+<p><span class="mark">zh-blog-mirrors</span> · <a href="../">返回文库首页</a> · <a href="https://github.com/BreakDimbo/zh-blog-mirrors">GitHub</a></p>
+</div>
+</footer>
+</div>
+</body>
+</html>
