@@ -1,5 +1,20 @@
 [
   {
+    "slug": "erwinwu000-multi-agent-orchestrator",
+    "title": "「How to Build a Multi-Agent Orchestrator from Scratch」：从零搭建多智能体编排器",
+    "desc": "Erwin（@ErwinWu000）于 2026-11-30 23:04（新加坡时间，UTC+8）在 X 发布长文《How to Build a Multi-Agent Orchestrator from Scratch》。他认为把不同厂商的 Claude Code 和 Codex 请到同一张桌上，难的不是提示词，而是系统工程，并拆开编排工具的四层：能力注入、智能体间通信、状态与容错、切换模型时的上下文交接，以 T3 Code 和 Orca 作为对照。作者本人长文全文中译并附英文原文。本页不转载原文配图，封面为字标。文中对 T3 Code、Orca、Claude Code、Codex、DeepSeek Harness 等产品的架构描述均为原文自报 ⚠️。未见开放许可。作者预告还有续篇。",
+    "description": "Erwin 的 X 长文全文中译：先分清 harness 和编排器，再用邮箱、容错和差额交接把不同厂商的智能体组成一队。文中产品架构描述均为原文自报 ⚠️。",
+    "source": "X 长文 · Erwin @ErwinWu000",
+    "date": "2026-11-30",
+    "type": "全文",
+    "subtitle": "How to Build a Multi-Agent Orchestrator from Scratch  ·  长文全文中译",
+    "original_url": "https://x.com/ErwinWu000/status/2127418399672463751",
+    "spine": "从零搭建编排器",
+    "summary": "先分清 harness 和编排器，再用邮箱、容错和差额交接把不同厂商的智能体组成一队",
+    "kind": "长文",
+    "by": "Erwin @ErwinWu000"
+  },
+  {
     "slug": "demishassabis-frontier-ai",
     "title": "「A Framework for Frontier AI and the Dawning of a New Age」：前沿人工智能的框架，与一个新时代的开端",
     "desc": "德米斯·哈萨比斯（Demis Hassabis，@demishassabis）于 2026-07-14 17:10（新加坡时间，UTC+8）在 X 发布长文《A Framework for Frontier AI and the Dawning of a New Age》。他认为通用人工智能大概只需再过短短几年就会到来，其影响或许是工业革命的十倍、速度也是十倍；并建议由美国率先建立一个类似 FINRA 的前沿人工智能标准机构，用动态基准认定前沿模型。作者本人长文全文中译并附英文原文。本页不转载原文封面图，封面为字标。文中时间线、影响幅度与风险判断均为原文自报 ⚠️。未见开放许可。同日 DeepMind Institute 转载，并注明本文首先发表于 X。",
