@@ -1,5 +1,20 @@
 [
   {
+    "slug": "casmo-tree-js",
+    "title": "「tree.js」：一条定义、一颗种子，在 three.js 里长出会摇、会换季的树",
+    "desc": "Casmo/tree.js 项目导读：给 three.js 用的程序化树木库，必须走 WebGPURenderer 和 TSL 节点材质。一条定义加一颗种子长出一棵确定的树，生长、季节和风都在 GPU 上完成，不必重建几何。七种风格、29 个树种，可做成实例化森林，也有网页编辑器和 glTF 烘焙导出。仓库为 MIT License（Copyright (c) 2026 Mathieu）。导读 + README 全文中译 + 许可证原文。插图来自仓库官方截图。package.json 的 version 在 main 与 v0.9.0 标签上均为 0.1.0，与 Releases 最新标签 v0.9.0 不一致。文中性能数字均为原文自报。",
+    "description": "给 three.js 用的程序化树木库，生长和风都在 GPU 上完成。仓库 MIT。导读 + README 中译。性能数字为原文自报。",
+    "source": "GitHub · Casmo/tree.js（Mathieu，MIT）",
+    "date": "2026-12-01",
+    "type": "导读 + README 中译",
+    "subtitle": "Procedural trees for three.js · 导读 + README 全文中译",
+    "original_url": "https://github.com/Casmo/tree.js",
+    "spine": "程序化树木库",
+    "summary": "一条定义、一颗种子，在 three.js 里长出会摇、会换季的树",
+    "kind": "项目",
+    "by": "Mathieu / Casmo"
+  },
+  {
     "slug": "hussainibarra-succeed-next-10-years",
     "title": "「How smart people will succeed in the next 10 years」：聪明人接下来十年怎么站住脚",
     "desc": "Hussain Ibarra（@HussainIbarra）于 2026-11-30 23:43（新加坡时间，UTC+8）在 X 发布长文《How smart people will succeed in the next 10 years (do this to stay relevant)》。主张 AI 会抢走更多工作，也会把更多人推向创业；想站住脚就要让自己变成雇不了的人，用个人品牌当新简历，再配上产品、流量和 AI。作者本人长文全文中译并附原文。本页不转载原文配图，封面为字标。文中收入、粉丝、市场规模与方法效果均为原文自报 ⚠️。未见开放许可。",
