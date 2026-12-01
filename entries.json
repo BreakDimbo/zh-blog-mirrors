@@ -1,5 +1,20 @@
 [
   {
+    "slug": "mscizzz-learn-anything-fast",
+    "title": "「Learn Anything So Fast People Think You’re Cheating」：学得这么快，别人会以为你在作弊",
+    "desc": "msclz（@mscIzzz）于 2026-11-30 04:32（新加坡时间，UTC+8）在 X 发布长文《Learn Anything So Fast People Think You’re Cheating》。主张你学得慢往往不是因为不够努力，而是因为一直在安全的地方练习；决定学习速度的，不是看了多少小时教程，而是被纠正了多少次。作者本人长文全文中译并附英文原文。文中人物、经历与方法效果均为原文自报。本页不转载原文配图与视频，封面为字标。",
+    "description": "msclz 的 X 长文全文中译：学习速度取决于被纠正的次数，而不是学习时长。文中人物与经历均为原文自报 ⚠️。",
+    "source": "X 长文 · msclz @mscIzzz",
+    "date": "2026-11-30",
+    "type": "全文",
+    "subtitle": "Learn Anything So Fast People Think You’re Cheating  ·  长文全文中译",
+    "original_url": "https://x.com/mscIzzz/status/2127138717294883261",
+    "spine": "被纠正的速度",
+    "summary": "学习速度取决于被纠正的次数，而不是学习时长；敢看起来很笨的人进步最快",
+    "kind": "长文",
+    "by": "msclz @mscIzzz"
+  },
+  {
     "slug": "casmo-tree-js",
     "title": "「tree.js」：一条定义、一颗种子，在 three.js 里长出会摇、会换季的树",
     "desc": "Casmo/tree.js 项目导读：给 three.js 用的程序化树木库，必须走 WebGPURenderer 和 TSL 节点材质。一条定义加一颗种子长出一棵确定的树，生长、季节和风都在 GPU 上完成，不必重建几何。七种风格、29 个树种，可做成实例化森林，也有网页编辑器和 glTF 烘焙导出。仓库为 MIT License（Copyright (c) 2026 Mathieu）。导读 + README 全文中译 + 许可证原文。插图来自仓库官方截图。package.json 的 version 在 main 与 v0.9.0 标签上均为 0.1.0，与 Releases 最新标签 v0.9.0 不一致。文中性能数字均为原文自报。",
