@@ -1,5 +1,20 @@
 [
   {
+    "slug": "cryy666666-qishui-ai-songs",
+    "title": "「又是一个 Gemini 4 Neon 赚钱的赛道」：在汽水音乐上架 AI 歌曲",
+    "desc": "沧瑶（@CryY666666）于 2026-12-02 05:33（新加坡时间，UTC+8）在 X 发帖，把在汽水音乐上架 AI 歌曲写成选曲、出歌、上架、冷启动四步。本页保留作者中文原帖，并附导读。标题里的 Gemini 4 Neon，以及文中关于播放量比例、推荐权重、分成到账、冷启动与账号矩阵的说法，均为原文自报。原帖无配图，封面为字标。未见开放许可。",
+    "description": "沧瑶把在汽水音乐上架 AI 歌曲写成选曲、出歌、上架、冷启动四步。本页保留中文原帖。播放与分成效果均为原文自报 ⚠️。",
+    "source": "X · 沧瑶 @CryY666666",
+    "date": "2026-12-02",
+    "type": "原帖照录 + 导读",
+    "subtitle": "汽水音乐  ·  原帖照录 + 导读",
+    "original_url": "https://x.com/CryY666666/status/2127878656001212671",
+    "spine": "四步上架",
+    "summary": "把 AI 歌曲送到汽水音乐：先选循环和场景，再写词出歌，上架时声明生成属性；冷启动与分成效果为原文自报",
+    "kind": "导读",
+    "by": "沧瑶 @CryY666666"
+  },
+  {
     "slug": "erwinwu000-multi-agent-orchestrator",
     "title": "「How to Build a Multi-Agent Orchestrator from Scratch」：从零搭建多智能体编排器",
     "desc": "Erwin（@ErwinWu000）于 2026-11-30 23:04（新加坡时间，UTC+8）在 X 发布长文《How to Build a Multi-Agent Orchestrator from Scratch》。他认为把不同厂商的 Claude Code 和 Codex 请到同一张桌上，难的不是提示词，而是系统工程，并拆开编排工具的四层：能力注入、智能体间通信、状态与容错、切换模型时的上下文交接，以 T3 Code 和 Orca 作为对照。作者本人长文全文中译并附英文原文。本页不转载原文配图，封面为字标。文中对 T3 Code、Orca、Claude Code、Codex、DeepSeek Harness 等产品的架构描述均为原文自报 ⚠️。未见开放许可。作者预告还有续篇。",
