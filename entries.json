@@ -1,5 +1,20 @@
 [
   {
+    "slug": "finiyang-ai-game-art-pipeline",
+    "title": "一个人靠 AI 搓出有质感的 3D 原创游戏：四步视觉工序",
+    "desc": "Fini.Yang（@FiniYang）于 2026-12-02 19:13（新加坡时间，UTC+8）在 X 发布长文，把 AI 游戏美术写成四步：先锁三色比例与物理材质，再一次切出同风图标，给纯代码 3D 补上接触阴影和真实水深，最后用标准 A-Pose 钉死角色。本页为中文长文原文照录，并附导读。文中关于双端过审、包体大小、演示浏览量和模型分工等，均为原文自报。封面为字标；文内插图为作者自己的游戏画面与工序图解。未见开放许可。",
+    "description": "Fini.Yang 把 AI 游戏美术写成锁色、图集、光影、A-Pose 四步，并公开图集提示词与一段水深 GLSL。过审、包体与浏览量均为原文自报 ⚠️。",
+    "source": "X 长文 · Fini.Yang @FiniYang",
+    "date": "2026-12-02",
+    "type": "全文镜像",
+    "subtitle": "不请美工、不买素材  ·  全文镜像",
+    "original_url": "https://x.com/FiniYang/status/2128085231114596514",
+    "spine": "四步美工",
+    "summary": "写代码前先锁色、锁图标、锁光影和锁角色；图集提示词与水深公式按原文照录",
+    "kind": "长文",
+    "by": "Fini.Yang @FiniYang"
+  },
+  {
     "slug": "iampascio-agi-made-of-children",
     "title": "「What if AGI is already here, and it's made of... children?」：如果通用智能已经到来，而它是由……孩子组成的？",
     "desc": "Pascio（@IAmPascio）于 2026-09-12 23:41（新加坡时间，UTC+8）在 X 发布长文《What if AGI is already here, and it's made of... children?》。他认为我们一直在正门等待一个会醒来的大模型，但真正可能到来的通用智能，也许是由无数会繁殖、会漂移、会被筛选的子智能体织成的一阵「天气」。作者本人长文全文中译并附英文原文。本页不转载原文配图（其中含第三方人物照片与他人帖子截图），封面为字标。文中引用的新闻截图、智能体数量、成本曲线，以及「混合物智能体」论文效果均为原文自报 ⚠️。未见开放许可。",
