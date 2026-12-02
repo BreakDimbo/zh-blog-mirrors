@@ -1,18 +1,18 @@
 [
   {
-    "slug": "addyosmani-ambition-bottleneck",
-    "title": "你的野心，才是智能体的瓶颈（Addy Osmani）",
-    "desc": "Addy Osmani（@addyosmani）X 长文全文中译（2026-12-02）：今日模型往往能做出 10 倍乃至 100 倍的目标，拦住你的通常不是模型的能力，而是核验、决策与砍掉。文中关于劣质产出成本、团队所处倍率、Booking.com 实验规模等说法均为原文自报。附作者原图、中译表格与英文原文。",
-    "description": "野心才是瓶颈：10 倍产出容易，10 倍核验才是目标。",
-    "source": "Addy Osmani @addyosmani · X 长文",
-    "date": "2026-12-02",
+    "slug": "iampascio-agi-made-of-children",
+    "title": "「What if AGI is already here, and it's made of... children?」：如果通用智能已经到来，而它是由……孩子组成的？",
+    "desc": "Pascio（@IAmPascio）于 2026-09-12 23:41（新加坡时间，UTC+8）在 X 发布长文《What if AGI is already here, and it's made of... children?》。他认为我们一直在正门等待一个会醒来的大模型，但真正可能到来的通用智能，也许是由无数会繁殖、会漂移、会被筛选的子智能体织成的一阵「天气」。作者本人长文全文中译并附英文原文。本页不转载原文配图（其中含第三方人物照片与他人帖子截图），封面为字标。文中引用的新闻截图、智能体数量、成本曲线，以及「混合物智能体」论文效果均为原文自报 ⚠️。未见开放许可。",
+    "description": "Pascio 的 X 长文全文中译：通用智能也许已经是一片没有总闸的蜂群，而不是一个会醒来的大模型。文中数量、成本与论文效果均为原文自报 ⚠️。",
+    "source": "X 长文 · Pascio @IAmPascio",
+    "date": "2026-09-12",
     "type": "全文",
-    "subtitle": "Your Ambition is your Agent's Bottleneck",
-    "original_url": "https://x.com/addyosmani/status/2128026328871952420",
-    "spine": "野心才是瓶颈",
-    "summary": "10 倍产出容易，难的是核验、决策和砍掉",
+    "subtitle": "What if AGI is already here, and it's made of... children?  ·  长文全文中译",
+    "original_url": "https://x.com/IAmPascio/status/2098799094835675574",
+    "spine": "由孩子组成的通用智能",
+    "summary": "通用智能也许已经是一片没有总闸的蜂群，而不是一个会醒来的大模型",
     "kind": "长文",
-    "by": "Addy Osmani"
+    "by": "Pascio @IAmPascio"
   },
   {
     "slug": "cryy666666-qishui-ai-songs",
