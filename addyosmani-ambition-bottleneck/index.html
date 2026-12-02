@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>你的野心，才是智能体的瓶颈 · Addy Osmani</title>
+<meta name="description" content="Addy Osmani（@addyosmani）X 长文全文中译：今天的模型往往已经扛得住比你以为的再大十倍、一百倍的目标。拦住你的通常不是模型会不会做，而是核验、决策与砍掉。文中关于劣质产出成本、团队所处倍率、Booking.com 实验规模等说法均为原文自报。本页附作者原图与英文原文。">
+<meta property="og:title" content="你的野心，才是智能体的瓶颈 · Addy Osmani">
+<meta property="og:description" content="10 倍产出并不难，目标应当是 10 倍经过核验的产出。Addy Osmani 的 X 长文全文中译。">
+<meta property="og:image" content="images/cover.webp">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600&family=Cormorant+Garamond:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/article.css"><script defer src="../assets/article.js"></script>
+
+<!-- zbm-nav:head --><link rel="stylesheet" href="../assets/nav.css"><script defer src="../assets/nav.js"></script><!-- /zbm-nav:head -->
+<!-- re:head --><script>(function(d){var r=d.documentElement,q=location.search,on=/[?&]re=on\b/.test(q),off=/[?&]re=off\b/.test(q);if(!off)on=true;try{var t=localStorage.getItem("zbm-theme");if(t==="light"||t==="dark")r.setAttribute("data-theme",t);localStorage.removeItem("zbm-re");if(/[?&]re=on\b/.test(q))localStorage.removeItem("zbm-re2");else if(off)localStorage.setItem("zbm-re2","off");else on=localStorage.getItem("zbm-re2")!=="off"}catch(e){}if(!("noModule" in d.createElement("script")))on=false;r.setAttribute("data-re",on?"on":"off");if(!on)return;var b="../assets/reading-effect/",l=d.createElement("link");l.rel="stylesheet";l.setAttribute("blocking","render");l.href=b+"reading-effect.css";d.head.appendChild(l);var m=d.createElement("script");m.type="module";m.src=b+"reading-effect.js";d.head.appendChild(m);r.classList.add("re-js");setTimeout(function(){if(!r.classList.contains("re-ready"))r.classList.remove("re-js")},8000)})(document)</script><!-- /re:head -->
+</head>
+<body class="za">
+<!-- zbm-nav --><a class="zbm-nav" data-zbm-nav href="../" aria-label="返回录像带书店首页"><span class="zbm-arrow" aria-hidden="true">←</span><span>录像带书店</span></a><!-- /zbm-nav -->
+<!-- za:article v1 -->
+<div class="za-page">
+<header class="za-head">
+<p class="za-kicker" data-za-gen><span>全文</span><time datetime="2026-12-02">2026.12.02</time></p>
+<h1 class="za-title">你的野心，才是智能体的瓶颈</h1>
+<p class="za-sub" lang="en" data-za-gen>Your Ambition is your Agent&#x27;s Bottleneck</p>
+<p class="za-meta" data-za-gen><span>来源 · Addy Osmani @addyosmani · X 长文</span><span>收录 · 2026-12-02</span><span><a href="https://x.com/addyosmani/status/2128026328871952420" rel="noopener">查看原文 ↗</a></span></p>
+<!-- za:origin --><div class="za-origin"><p class="source">作者：<a href="https://x.com/addyosmani" rel="noopener">Addy Osmani @addyosmani</a> · 原帖：<a href="https://x.com/addyosmani/status/2128026328871952420" rel="noopener">x.com/addyosmani/status/2128026328871952420</a>（X Article，2026-12-02 15:19，新加坡时间 UTC+8）。作者本人长文，全文中译并附英文原文；示意图为作者原作，表格已译成中文。版权处理：作者本人作品，全文中译。</p></div><!-- /za:origin -->
+</header>
+<div class="za-layout"><aside class="za-toc" data-za-gen hidden></aside>
+<!-- za:content --><main class="za-content">
+
+<div class="related-guide"><strong>一句话：</strong>今天的模型，往往已经扛得住比你以为的再大十倍、一百倍的目标。拦住你的通常不是模型会不会做工，而是你能不能核验它做对了、决定该不该上线，以及不成立时有没有勇气把它砍掉。10 倍的产出并不难，目标应当是 10 倍经过核验的产出。</div>
+
+<figure>
+<img class="cover" src="images/cover.webp" width="2000" height="800" alt="黑底衬线字标封面：左侧写 Your Ambition is your Agent's Bottleneck，右侧用渐大的橙色字标出 2x、5x、10x、100x，下面一行 Every zero is a new bottleneck。">
+<figcaption>原文封面（© Addy Osmani）。右侧逐级放大的倍率，对应文中那句「每多一个零，就多一个要去捕捉的瓶颈」。</figcaption>
+</figure>
+
+<p>Addy Osmani（X 简介写着 Claude Code @anthropicai）在 2026 年 12 月 2 日发表了这篇长文。他的核心判断是：你不仅要克服自己对模型能力的低估，还要克服模型对自己能力的低估；一旦跨过这两道估计，你很少会卡在「它做不了」，而会卡在核验、决策和砍掉。文中关于劣质产出（slop）的成本比两年前下降一千倍、多数人其实停在 2 倍却以为自己到了 10 倍、Booking.com 任何时候都跑着一千多项实验等说法，均为原文自报。它和本站已收录的同事 <a href="../felix-ambitious/">Felix Rieseberg《如何更有野心》</a>是姊妹篇：Felix 从速度、高度、深度、广度谈野心，Addy 把倍率写成一张梯子，并落到核验、决策与砍掉这三件事上。本站此前还收录过他的 <a href="../addyosmani-critical-thinking-agents/">《智能体替你干活时，怎样保住批判性思维》</a>。</p>
+
+<nav class="toc"><strong>目录</strong><ol>
+<li><a href="#full">全文中译</a>
+<ol>
+<li><a href="#engine">引擎和电机</a></li>
+<li><a href="#limiting">通常，瓶颈是你自己</a></li>
+<li><a href="#slop">劣质产出也会规模化</a></li>
+<li><a href="#ladder">梯子：2 倍、5 倍、10 倍、100 倍</a></li>
+<li><a href="#tomorrow">为什么不是明天？</a></li>
+<li><a href="#backlog">产品野心一：把已经说好要做的积压清掉</a></li>
+<li><a href="#experiment">产品野心二：实验二十次，而不是争论一次</a></li>
+<li><a href="#unknown">产品野心三：去建造你还不知道的东西</a></li>
+<li><a href="#next">产品野心四：下一个产品，下一门生意</a></li>
+<li><a href="#stops">到了 10 倍和 100 倍，真正拦住你的是什么</a></li>
+<li><a href="#zero">每一个零都要挣来</a></li>
+<li><a href="#impossible">列一份「不可能清单」</a></li>
+<li><a href="#move">把机器挪开</a></li>
+</ol>
+</li>
+<li><a href="#original">英文原文</a></li>
+</ol></nav>
+
+<h2 id="full">全文中译</h2>
+<p class="caption">译自 Addy Osmani《Your Ambition is your Agent's Bottleneck.》（X Article，2026-12-02）。小标题沿用原文结构。原文里指向同事文章的那句话，接口给出的纯文本有残缺，译文按上下文补为引述。</p>
+
+<p>你心目中那个再放大 10 倍、100 倍的目标，在今天的模型上，也许比你以为的更容易实现。你可能正在自己挡住自己。因为你要克服的，不只是你自己对模型能力的估计，还有模型对自己能力的估计。一旦跨过去，你很少会卡在它会不会做工，而会卡在：你得核验它做对了没有，得决定这东西值不值得发出去，不值得的时候还得把它砍掉。所以这篇文章，多半是在讲这三件事。</p>
+
+<h3 id="engine">引擎和电机</h3>
+<p>大约从 1900 年起，美国工厂开始用电动机替换蒸汽机。可许多厂仍沿用旧布局：传动轴和皮带穿过整栋楼、穿过好几层，为的是让每台机器都挨着一根轴。生产率几乎没有变化。</p>
+<p>直到 1920 年代，工厂才普遍按电机来建：一台机器配一台电机，改成单层厂房，布局跟着工序走。经济史家保罗·戴维（Paul David）在 1990 年的论文《发电机与计算机》（The Dynamo and the Computer）里用这个例子，解释当时计算机为什么也迟迟没有出现在生产率统计里。</p>
+
+<figure>
+<img src="images/fig-factory.webp" width="1600" height="1060" alt="手绘剖面图：一座两层厂房里，旧的天轴和皮带仍连着每一台机器；左侧蒸汽机已标成 gone，换成一台橙色的电动机，但整套轴系和楼层都没有改。">
+<figcaption>原文示意图。约 1900 年：蒸汽机拆走了，电机装上了，天轴、皮带和楼层还在。</figcaption>
+</figure>
+
+<p>新电机装进旧厂房，得到的还是旧结果。</p>
+<p>常见的解读是在讲流程。戴维的解释里有一部分是经济上的：一座还能用的厂房，往往不值得拆掉重建。厂主并不傻。但我觉得这里对我们有一条关于勇气的教训——因为今天试一种新设计，代价远远低于重建一座工厂。换引擎看起来仍是最理所当然的选择，彻底改设计则仍显得不讲理。每周我都看见团队在智能体上做同一件事：「我们会得到 3 倍加速，原来 90 天的事，30 天就能做完。」计划还是那份计划，功能还是那三个，只是更快。他们给智能体的，仍是从前会交给实习生的那点小事，并用那点小事上的表现来评判它。</p>
+<p>执掌 Alphabet 旗下月亮射门工厂 X 的阿斯特罗·特勒（Astro Teller）说了多年：10 倍改进往往比 10% 改进更容易。10% 仍在同一套框架里，10 倍则是另一套框架。这话曾是写给少数冲月亮的团队听的。现在，对任何做产品的团队，它都已经是常态。所以这篇文章把话说白：带着智能体工作时，要比「听起来合理」更有野心。今天的模型，常常已经能给出那个 10 倍甚至 100 倍的目标；可你和模型都觉得这不会成功。我们会讨论为什么会这样，以及你必须建起什么，才不至于把事情做成放大版的劣质产出。</p>
+<p>现如今，10 倍的产出并不难。我想说，现在的目标应当是 10 倍经过核验的产出。所谓核验，是把三件事做好：确认工作是对的，判断它值不值得上线，不值得就砍掉。（另见同事 Felix Rieseberg 的文章<a href="https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/" rel="noopener">《如何更有野心：写给带着模型的人的教程》</a>；本站有<a href="../felix-ambitious/">导读</a>。）</p>
+
+<h3 id="limiting">通常，瓶颈是你自己</h3>
+<p>有一种模式，我见过几十次。有人让智能体做一件很小、很安全、边界也很清楚的事。智能体做得不错，于是他心情很好，又交给它下一件很小、很安全的事。半年以后，他把智能体形容成「做小事还行」。你的智能体之所以只「擅长小事」，是因为你从来只让它做小事。</p>
+<p>我们往往会因为任务不够有野心，把智能体绑住。交给智能体的那份工作，就是我们能发现其能力的天花板。如果永远只要求小事，我们就发现不了它其实能做出更有野心的功能或产品。不去发现，看起来就像这种能力根本不存在。</p>
+
+<figure>
+<img src="images/fig-ceiling.webp" width="1600" height="1096" alt="两列对照图。左边只交给智能体一件小事，上方的功能、产品、生意都是虚线，标题是 good for small stuff；右边把任务抬到生意这一层，整座栈被实线画完，标题是 the superintelligent version。">
+<figcaption>原文示意图。交给智能体的那份工作，就是我们能发现其能力的天花板。</figcaption>
+</figure>
+
+<p>不妨假装你的智能体是超级智能。你不必相信这是真的，只要按「超级智能版」去跑那项任务。假定它具有超级智能——无论你信不信——它完成的事情，往往会让你吃惊。</p>
+<p>还要盯住模型自己的估计。模型是从人类那里学会「什么叫工作」的，所以有时它只是在背诵我们记忆里「一件事该花多久」。同一份遗产也让模型在范围上显得谦逊。这有时是一种聪明，但常常只是谨慎的人类写下那些训练文本时的反射。你应当把模型推到连它自己都觉得未必到得了的地方。所以要跨过去的估计有两道：你的，和模型的。把更大的目标交给它，加上护栏，再给一份清楚的完成标准。不要把步骤写成剧本。让一次真正经过思考的检查来帮你做决定。</p>
+
+<h3 id="slop">劣质产出也会规模化</h3>
+<p>这件事尴尬地对称：任何降低「做对」成本的因素，同样会降低「做错」的成本——实际上还不止降低，因为那时已经没有人在核验任何东西。有不少迹象表明，现在做出劣质产出（slop）的成本，已经比两年前便宜了一千倍。以下为原文自报。</p>
+<p>野心设定你要追的目标，核验则帮助智能体知道自己离这个目标有多近。</p>
+<p>其实我们见过类似的事。印刷术发明后几十年，书变得便宜了；与此同时，言之凿凿的胡话变得同样便宜。然后再花了两三百年，才建立起核验好书的基础设施（编辑、可信的出版社，再到后来的同行评审科学出版物）——瓶颈从生产挪到了核验。</p>
+
+<figure>
+<img src="images/fig-press.webp" width="1600" height="985" alt="手绘三步：一台印刷机，一摞印好的书，再经一个箭头变成三本打了橙色勾的已核验的书。">
+<figcaption>原文示意图。印刷术出现后几十年，书就便宜了；要把书核验清楚，又花了两三百年。</figcaption>
+</figure>
+
+<p>对产品团队来说，核验的含义不止于测试通过：</p>
+<table>
+<thead><tr><th>一层</th><th>它长什么样</th></tr></thead>
+<tbody>
+<tr><td>自动拒收</td><td>测试、评测（eval）、类型系统、视觉差异、性能预算</td></tr>
+<tr><td>安全暴露</td><td>预览环境、功能开关、分阶段放量、一键切断</td></tr>
+<tr><td>真实信号</td><td>你信得过的遥测，以及通向真实用户的短反馈回路</td></tr>
+<tr><td>先写下来的规格</td><td>在动手之前就约定好「好」是什么（团队最常跳过的那一层）</td></tr>
+</tbody>
+</table>
+<p class="caption">译自原文表格。</p>
+
+<p>我听到的许多「AI 只会生产劣质东西」的抱怨，往往来自这样的组织：他们没有一份关于「什么叫好」的规格，于是没有东西可对照，模型只能猜。</p>
+<p>如果智能体给你写了五十个看起来还算合理的功能，这周五你能把其中多少个发到生产环境，并说「这就是我的产品，我愿意为之背书」？不会是五十个。那才是你真正的速度。</p>
+
+<h3 id="ladder">梯子：2 倍、5 倍、10 倍、100 倍</h3>
+<p>每当有人问我怎样才能更有野心，我会请对方先选一个倍率。这不是一句生产率宣言，而是一个问题：如果把这件事做出来的成本变成 2 倍、5 倍、10 倍或 100 倍便宜，我会做什么？倍率的好处在于，它们会在不同的点上断开。</p>
+
+<figure>
+<img src="images/fig-ladder.webp" width="1600" height="996" alt="手绘梯子，自下而上标着 2x、5x、10x、100x，对应会先坏掉的分别是工具、流程、核验、决策；10x 与 verification 用橙色标出。">
+<figcaption>原文示意图。每一个倍率上，先断裂的瓶颈各不相同。</figcaption>
+</figure>
+
+<p>只把 2 倍的做法再加一倍，到不了 5 倍。你必须改掉某种东西。要改的那种东西，正好指出真正的瓶颈在哪里。</p>
+
+<table>
+<thead><tr><th>倍率</th><th>你实际上在做的事</th><th>必须改变的</th><th>瓶颈挪到哪里</th><th>该问的问题</th></tr></thead>
+<tbody>
+<tr><td>2 倍</td><td>同一件事，做得更快。智能体做的是你本来会做的工作。</td><td>你的工具</td><td>从打字转到审阅</td><td>「哪些事我可以交出？」</td></tr>
+<tr><td>5 倍</td><td>用不同的方式做事。几条线并行，不再等交接。</td><td>你的流程</td><td>从审阅转到协调</td><td>「我在等什么？」</td></tr>
+<tr><td>10 倍</td><td>做不同的事。不是接下来三个功能，而是接下来十个；一个季度的路线图，用几周做完。</td><td>你的核验</td><td>从协调转到检查</td><td>「如果建造成本只有十分之一，我们会造什么？」</td></tr>
+<tr><td>100 倍</td><td>问不同的问题。用二十次实验代替一次争论；去做那个你还没把握的产品；去做下一个产品。</td><td>你的决策</td><td>从检查转到判断和品味</td><td>「如果尝试几乎不花钱，我们会试什么？」</td></tr>
+</tbody>
+</table>
+<p class="caption">译自原文表格。作者写：瓶颈这一列，差不多就是软件接下来几年的情节。其中两行对得上 Felix 的框架：2 倍（同一件事更快）接近他的「速度」，100 倍（问不同的问题）接近他的「广度」。</p>
+
+<p>每多一个零，就多一个要去捕捉的瓶颈。野心，就是不断去找瓶颈的习惯。</p>
+<p>从上表里，我还想带走这几句：</p>
+<p>我交谈过的大多数人其实停在 2 倍，却以为自己到了 10 倍。以下为原文自报。我不是在批评。2 倍是真实的，也重要，每个人都从那里起步。可如果一个团队停在 2 倍却以为到了 10 倍，他们就不会去建立 10 倍所需的核验，然后得出结论：AI 只会生产劣质东西。</p>
+<p>从你能核验的、最难的那个版本开始。梯子可以跳级，检查不能跳过。一个团队直接跳到二十个实验，却没有协调它们的办法，会被协调问题吃掉。一个团队想冲 10 倍，却没有自动化核验，会被评审问题吃掉。</p>
+<p>最上面两行，已经是产品世界的事。2 倍和 5 倍，不过是一双更快的手。到了 10 倍，计划会改变。到了 100 倍，公司会改变。那是产品问题，不是工程问题。</p>
+
+<table>
+<thead><tr><th>下一档</th><th>先决条件</th><th>怎样才算到了</th></tr></thead>
+<tbody>
+<tr><td>2 倍</td><td>你能写出定义清楚的任务，在本地测试，并审阅差异。</td><td>对于定义清楚、简单的任务，你愿意信任智能体给出的 diff。</td></tr>
+<tr><td>5 倍</td><td>智能体的每个分支都有持续集成，每次改动都有预览环境，拉取请求保持很小，并行环境有好几个，并且依据证据（测试输出、截图、数据）来评审。</td><td>你可以安心地同时做三到五件事，而且事后几乎不用回退。</td></tr>
+<tr><td>10 倍</td><td>自动化评测与护栏（eval、视觉回归、性能预算、契约测试），功能开关与分阶段放量，以及写下来的、关于产品质量的成功标准。</td><td>大多数改动不必有人逐行审阅就能合并，回退率也不往上爬。</td></tr>
+<tr><td>100 倍</td><td>一套实验流程（开关、队列、可信指标、阈值和事先定下的截止日期），决策按周而不是按季度，砍掉功能成为日常。</td><td>实验打到预先设定的阈值，没有人为结果争吵。</td></tr>
+</tbody>
+</table>
+<p class="caption">译自原文表格。</p>
+
+<h3 id="tomorrow">为什么不是明天？</h3>
+<p>人们一谈有野心的事，通常会折成一个「体面」的折扣。「有了 AI，这件事 30 天就能做完，不用 90 天。」大家都点头。这听起来很有野心，但通常只是在「人来打字」的做法上拿到 3 倍效率，却没有人追问：为什么不能三天做完？</p>
+<p>估时是对过去的回忆。你听过的所有「这件事要多久」，都是一串故事，故事来自从前做同样的事花了几个冲刺，而冲刺又来自一个人打字要多久。可一旦实现成本下降，估时并不会自动更新，它们只会被打个折。</p>
+<p>下面这个练习，可以用在任何单独的估时上。把估时除以 30：三个月变成三天，三周变成明天。不要承诺这个数字，只要问自己：「要在（那个日期）做到，得具备什么？」把所有答案写下来，你会发现它们落进三类：</p>
+<table>
+<thead><tr><th>这一堆</th><th>听起来像</th><th>拿它怎么办</th></tr></thead>
+<tbody>
+<tr><td>真正的约束</td><td>「法务必须审。」「迁移要跑 40 个小时。」「企业客户需要提前两周通知。」</td><td>这才是你真正的计划。今天就开工，并行推进，不必等东西先做出来。</td></tr>
+<tr><td>继承来的约束</td><td>「我们一向先做设计评审。」「测试需要一周。」「那是一个冲刺的工作量。」「智能体说这要一周。」</td><td>逐条追问。许多是按人类速度的工作量出来的，一问就会悄悄消失。</td></tr>
+<tr><td>核验上的约束</td><td>「做完了我们也看不出来。」「谁也没法在一天里审那么多。」</td><td>把力气投在这里。这才是你能走多快的真正天花板。</td></tr>
+</tbody>
+</table>
+<p class="caption">译自原文表格。</p>
+
+<p>举一个很无聊的例子：为企业客户加上单点登录（SSO）。项目按一个季度来排。除以 30 以后会看清楚：开发本身并不是约束——智能体一天就能做出一个对接测试身份提供方的可用集成。真正的约束是安全评审，以及和企业客户的 IT 管理员协调。这些今天就可以开始。被假定的约束，是一套两轮设计文档流程，那是为「没法先做原型」的功能准备的。缺少的核验，是对着真实身份提供方沙箱的自动测试。事情也许要两周而不是三天，但绝不是一个季度，而且你现在知道为什么。</p>
+<p>帝国大厦大约用了十三个月建成。钢结构事实上一周能升起好几层。那并不是什么超人的工程奇迹，而是整个项目按速度来设计。材料按需要的时刻运到现场，构件预先切割，为了快速组装而设计，工作互相错开，好让工人不必彼此等待。速度是计划的属性，不是人的属性。</p>
+
+<figure>
+<img src="images/fig-esb.webp" width="1600" height="1096" alt="手绘一座建造中的塔楼，顶部标着 several floors a week；左侧一辆卡车拉着按计划到达的钢材，写着 steel on schedule。">
+<figcaption>原文示意图。帝国大厦大约用了十三个月；材料在需要的时候运到。</figcaption>
+</figure>
+
+<p>几点提醒。第一，别把它当成承诺，把它当成实验。先在视线之外试试那个「明天」版本。至少，它会告诉你那三周的工作当初花在了哪里。这已经比大多数估时能给你的更有用。第二，记住速度之所以要紧，是因为它意味着什么。如果你能在一天而不是一个月里发出去，你将拥有一个月的真实用户，而不是一个月的空想。</p>
+<p>速度本身不是目的。它让你更早拿到证据，从而更早决定留下什么、砍掉什么。</p>
+
+<h3 id="backlog">产品野心一：把已经说好要做的积压清掉</h3>
+<p>所有产品团队都有一份积压。积压是一份排过优先级、写过规格、估过工时、也已经达成共识的清单。你的积压，是一份你早已决定值得做、后来却没做的清单。那是产能问题，而产能已经变了。</p>
+<p>有野心的问法，不是「接下来哪三件能做」，而是「怎样才能在一个月里把积压里最前面的五十项发出去？」真去想，你会看见许多挡在「下个月的前五十项」前面的东西。五十次代码评审。含糊的规格（「改进新手引导」）。互相冲突的需求。消化不了五十处改动的客户。这些都不是「把代码写出来」。</p>
+<p>试着给积压排序，不只按优先级，也按风险和核验难度。</p>
+
+<figure>
+<img src="images/fig-matrix.webp" width="1600" height="1014" alt="四象限图：横轴是容易核验到难以核验，纵轴是低风险到高风险。左上写 batch it，堆满小方块；右上写 ship small, watch；左下是三块打了勾的 review evidence；右下一块橙色的方块，写 your human time。">
+<figcaption>原文示意图。按风险、按核验难度给积压分类。</figcaption>
+</figure>
+
+<table>
+<thead><tr><th></th><th>容易核验</th><th>难以核验</th></tr></thead>
+<tbody>
+<tr><td>低风险</td><td>打包做。纸割伤、文案修改、无障碍问题、小幅性能改进。交给智能体来做，用自动检查把关，藏在开关后面发出去。不开会。</td><td>先小范围发给一部分用户，观察，再决定留下还是回滚。</td></tr>
+<tr><td>高风险</td><td>交给智能体来做，然后你亲自审证据（测试、影子运行、指标）。</td><td>真正的产品工作：定价、核心体验，以及用户把信任交给你的那些事。把人的时间花在这里。</td></tr>
+</tbody>
+</table>
+<p class="caption">译自原文表格。</p>
+
+<p>积压里有很大一块都在左上角。团队常常多年不去碰，因为在冲刺计划会上它显得太小，不值得提出来。许多公司用一年一次的「修复周」来补。可如果有了智能体和可靠的核验，这件事可以变成每晚的习惯。重点不是为了发出五十件而发五十件，而是让可靠的核验扛住那四十五件日常事项，好把判断力留给真正需要判断的五件。</p>
+
+<h3 id="experiment">产品野心二：实验二十次，而不是争论一次</h3>
+<p>这种场面我们都经历过：开会决定一套新的新手引导，桌上有三个想法。设计师做了两份线框，一位高层对第三个有很硬的信念。三周里开了四次会，最后决定发出其中之一。下一个冲刺用来做这一个，另外两个会不会更好，我们永远不会知道。</p>
+<p>当年做一个变体要花掉一个冲刺，这套办法说得通。现在做一个只要一个下午，它就不那么说得通了。当建造时间短于开会时间，就别开会了。</p>
+<p>说来有些不好意思。曾负责亚马逊和微软个性化的罗尼·科哈维（Ronny Kohavi）说，亚马逊拿去测试的改动里，有一半以上没有推动它们原本想推动的指标。而这些改动，都已经通过了优先级筛选。Booking.com 把这种谦逊写进了产品文化。按他们工程师的描述，任何时候都有一千多项测试在跑。以下为原文自报。</p>
+<p>可我们并不都是 Booking.com。从前，这是一个足够好的回答。现在建造时间不再是约束，唯一还站得住的反对是：「你大概没有足够的流量，去跑二十个不同的 A/B 测试。」这话不假。那就不要那样做。改成漏斗式测试，每一阶段用更便宜的办法：</p>
+<ul>
+<li>做出十个真正的原型，不要停在线框。它们应当是真代码，有可工作的界面，有真实的后端交互，跑在沙箱里。</li>
+<li>把这十个都内部试用一天。多半你会砍掉五个，而且理由往往是线框上看不出来的。</li>
+<li>剩下的每一个，再做五位真实用户的测试。雅各布·尼尔森（Jakob Nielsen）那条经典经验仍然成立：测五位用户，就能发现大多数可用性问题。不过他一向更看重便宜的迭代，而不是「五」这个数字本身。</li>
+<li>最后两三个，用假门测试或小队列测试，追踪早期指标。</li>
+<li>最后那一个，拿你现有的流量，和当前版本做 A/B 测试。</li>
+</ul>
+
+<figure>
+<img src="images/fig-funnel.webp" width="1600" height="905" alt="漏斗图：最上十个方块是 10 built，收成五个 after dogfooding，再收到两三个给小队列，最底下一块橙色是 1 to A/B test。">
+<figcaption>原文示意图。大多数想法在漏斗顶端就被砍掉，砍在内部试用和五人测试这一层。</figcaption>
+</figure>
+
+<p>大多数想法会在顶端被砍掉，砍在内部试用和五人测试这一层。你不再是写规格的人。你在设计测试漏斗，设定阈值和成功标准。原型就是你的规格。学习日志会变成你的需求文档。</p>
+
+<h3 id="unknown">产品野心三：去建造你还不知道的东西</h3>
+<p>产品组织常常有一份「将来也许会做」的功能清单。我们该不该做公开 API？该不该做移动应用？三个竞争对手都做了 Slack 集成，我们也该做吗？</p>
+<p>它会在规划文档里躺上几个月，甚至几年。从前，发现的成本和承诺的成本几乎相当，于是我们靠争论和类比做决定。「对手 X 有这个，所以我们也该有。」那是类比，不是数据。他们在为自己的用户全力投入。可现在，发现的成本几乎为零。先做一个还算像样的猜测，标出来，拿给那些要过它的用户看，一周后你就知道了。</p>
+<p>建造便宜，意味着知道也便宜。下面是真正的反驳，以及反驳的反驳：建造便宜，并不等于维护便宜。你每做一个功能，就多了一批支持工单、文档、边界情况、安全暴露，以及又一件用户会忽略的东西。一套产品「建造很贵」已经少见，「维护很贵」却很常见。这意味着，哪个组织见便宜就做，很快就会留下一堆功能、一堆困惑，以及一份让人看不懂的产品。</p>
+<p>代码便宜。承诺不便宜。</p>
+<p>下面这条路，把「为了学习而建造」和「为了维护而建造」明确分开：</p>
+<ul>
+<li>先把指标写在前面：「如果 30 天后，提出需求的人里有 15% 仍在每周真正使用它，我们就留下。」把指标写下来，写上日期，在上线之前。</li>
+<li>给它一个砍掉的日期：「如果到（某日）我们还不留下，就砍掉。」默认是砍掉。只要事先计划过，砍掉也很便宜。</li>
+<li>把爆炸半径收小：做标记，放进一个队列，标明「实验」，把话说清楚。</li>
+<li>为砍掉欢呼：特勒在 X 实验室里，以鼓励人们尽早亲手砍掉自己的点子而著名，而不是像多数公司那样，对这件事暗暗皱眉。如果砍掉会影响前途，就不会有人真正去做实验。</li>
+</ul>
+
+<h3 id="next">产品野心四：下一个产品，下一门生意</h3>
+<p>1985 年，英特尔掉进一个深坑。他们起家的核心生意——存储芯片——正在变成大宗商品，进入一条不赚钱的死亡螺旋。于是安迪·格鲁夫（Andy Grove）问戈登·摩尔（Gordon Moore）那个后来成为管理传奇的问题：假如我们被解雇，董事会请来一位新的首席执行官，他会怎么做？摩尔立刻回答：他们会退出存储生意。格鲁夫接着说，大意是：「那我们为什么不站起来，走出这间屋子，再走进来，然后就这么做？」</p>
+<p>英特尔就这样变成了一家微处理器公司。这就是那个 100 倍的问题：一个新团队走进你的市场，会建造什么？不是又一个功能——而是假如你今天起步，会做出的那个新产品？</p>
+
+<figure>
+<img src="images/fig-walkout.webp" width="1600" height="941" alt="手绘：一个人走出房门，再沿一条橙色弧线走回来，指向屋里的一张桌子；上方写 what would a new team build？">
+<figcaption>原文示意图。走出去，再走进来，然后问：一个新团队会建造什么？</figcaption>
+</figure>
+
+<p>去看看那些私下里已经是产品的内部工具（Slack 起步于一家失败游戏工作室的聊天工具，Basecamp 起步于一家网页设计公司的项目工具），也去看看客户绕开你所走的那些路：每周导出的 CSV，Zapier 上的自动化，以及那个在你的产品和另一个产品之间手工搬数据的实习生。每一个变通办法，都是某件有人真正需要、却只做成了半吊子的产品。</p>
+<p>再看看那个会把你赶出这座城的创业公司。设想你今天就是一家创业公司。你会怎样推销那家将把你淘汰出局的公司？设想那家创业公司只有一个小团队，并把 AI 智能体做进了核心。再设想它早期的原型会长什么样。不要做战略幻灯片，做一份代码：一两名工程师，用几周时间做出原型。拿它对照你现有的产品，看看能学到什么。如果你学到的是：有人能做出更好的产品——那就是你今年学到的最重要的一件事。这比眼看着别人发布要好得多。在别人动手之前，先把将要取代你的那家公司做出来。</p>
+<p>当然，你也可以在这里骗过自己。困难的部分仍然很贵：分发、信任、销售、支持，以及一千个关于「什么不要做」的判断。建造从来不是唯一的难处。现在，它只是小得多的那一块。现在，你不必先融一笔钱，也不必拉起一个事业部，就能去探一探：这个新想法，值不值得支付那些昂贵的部分。</p>
+
+<h3 id="stops">到了 10 倍和 100 倍，真正拦住你的是什么</h3>
+<p>建造越便宜，约束就越转向：核验工作、决定什么配得上线，以及砍掉配不上的。智能体在这三件事上都能帮忙，但判断仍然归人所有。这就是我们开头说的那座工厂车间。电机转起来了，地面布局不动，你就会撞上这些墙。</p>
+<table>
+<thead><tr><th>约束</th><th>为什么智能体解决不了</th><th>怎么办</th></tr></thead>
+<tbody>
+<tr><td>顾客的注意力</td><td>人一次只能消化那么多。功能多十倍，并不值十倍的价钱，往往更不值钱。</td><td>按完整的版本发出去，而不是不断地细水长流。让智能体既打磨也修剪，而不只是生产。</td></tr>
+<tr><td>决策的节奏</td><td>如果组织按季度做决定，建造更快只意味着更多做完的工作在等批准。</td><td>让决策靠近工作本身。事先约定截止标准，让实验来做决定。</td></tr>
+<tr><td>公司的其余部分</td><td>工程到了 10 倍，支持、文档、销售和法务还停在 1 倍，瓶颈只是被推到了下游。</td><td>把这些职能一起带上。智能体可以随功能一起起草文档、写支持话术、做赋能材料。</td></tr>
+<tr><td>互相踩踏</td><td>二十条并行的线落在同一块表面上，会彼此踩脚。</td><td>把所有权和接口说清楚。集成检查要持续做，而不是留到最后。</td></tr>
+<tr><td>品味</td><td>知道什么不该做，并不会因此变容易。它只会变得更值钱。</td><td>把省下的时间，花在只有人才能做的那些决定上。</td></tr>
+</tbody>
+</table>
+<p class="caption">译自原文表格。</p>
+
+<p>精益生产里有一个很好的词，正好用来形容上表的第二行：库存。东西做完了，却还没发出去。让它在那里搁着、不去任何地方，直到过期，可不是什么好事。许多走上这条路的团队，即将发现自己其实是在经营一座仓库。</p>
+
+<figure>
+<img src="images/fig-inventory.webp" width="1600" height="978" alt="手绘三层货架，堆满箱子，中间一个用橙色描出，旁边写 inventory：done, not shipped。">
+<figcaption>原文示意图。做完却还没发出去的工作，就是库存。</figcaption>
+</figure>
+
+<p>我最常想起的是最后那一行。建造昂贵的时候，稀缺已经替我们做掉了很多决定。我们没有把所有东西都做出来，这说得通。现在我们不必再依靠稀缺。我们需要新的办法来强迫自己守纪律，而这些办法，都根植于有判断力的人，以及动用这种判断力的勇气。</p>
+<p>你选择不去做的那些东西，才构成产品。</p>
+
+<h3 id="zero">每一个零都要挣来</h3>
+<p>为每一种约束只追踪一个信号：核验看回退率，决策看从证据到决定花了多久，砍掉看那些没达到阈值的实验里，有多大比例真的按时被砍掉。</p>
+<p>回退率是你的劣质产出仪表，所以先盯住它。</p>
+
+<figure>
+<img src="images/fig-reverts.webp" width="1600" height="941" alt="折线图：横轴是 2x 到 100x，纵轴是回退率。一条几乎持平的黑线标着 checks built，一条向上虚线标着橙色的 checks skipped。">
+<figcaption>原文示意图。一次只加一个零，并盯住回退率。</figcaption>
+</figure>
+
+<p>如果你正在加一个零，而回退率往上爬，就退回一档，把跳过的检查补上。加零的速度，不能快过检查跟得上的速度。</p>
+
+<h3 id="impossible">列一份「不可能清单」</h3>
+<p>在仓库里放一份 <code>IMPOSSIBLE.md</code>：智能体试过却失败的事，写上任务、提示词、上下文，以及失败的那项检查。当有人问「AI 真的能跨出这一步吗」，你能给出的最好回答，就是这份不可能清单，以及它怎样演变。模型每隔几个月就会变。如果有人很有把握地说「这个智能体做不了 X」，三个月后他多半会错。下一次重跑不可能清单时，换一份更好的输入，也换一项更好的检查——许多所谓不可能，其实只是规格不够清楚。</p>
+<p>不可能清单检验的是两道估计——你的，和模型的——对照实际发生的事。模型和你的检查在进步，就再跑一遍，让野心随着结果一起升高。</p>
+<p>下面是我会用来推动一份计划的提示词：</p>
+<blockquote>
+<p>这是我们下个季度的路线图：[roadmap]。这是我们排好优先级的积压：[backlog]。</p>
+<p>假定现在把东西做出来已经便宜了 10 倍，但我们的评审能力、用户注意力和决策流程都没有变。认真对待这一点，你会怎样改写这份路线图？有哪些不在上面的事，其实可以去试？把每一项估时都除以 30。要按那个速度做到，得具备什么？请按真正的约束、继承来的约束、核验缺口分类。哪些我们正在争论的决定，其实应该拿去测试？最便宜的测试是什么，成功标准和截止日期又是什么？要在这个速度上安全上线，我们还需要什么？哪些事该停掉？不要为了迁就我们现在的速度，把答案加水稀释。</p>
+<p>假如你是一家今天才起步、只用最新 AI 工具的两人创业公司，要去抢我们产品的客户：你会从哪里开始，会故意不做什么，我们的用户今天在忍受、而你会去掉的又是什么？其中哪些我们自己能在两周内做出来，又有什么会拦住我们？</p>
+</blockquote>
+<p class="caption">译自原文提示词。需要直接粘贴英文时，可用下面这一段。</p>
+<pre><code>Here's our roadmap for next quarter: [roadmap]. Here's our prioritized backlog: [backlog].
+
+Assume it's now 10x cheaper to build things, but we have the same review capacity, the same amount of user attention and the same decision-making process. Taking that seriously, how would you rewrite the roadmap? What could we try that isn't on it? Divide each estimate by 30. What would have to be true to hit that, sorted into real constraints, inherited constraints and verification gaps? Which decisions are we debating that we should test instead, and what's the cheapest test, with success criteria and kill dates? What would we need to ship safely at this pace? What should we stop doing? Don't water the answer down to fit our current pace.
+
+If you were a two-person startup starting today with the latest AI tools, going after our product's customers, where would you start, what would you deliberately not build, and what do our users put up with today that you'd get rid of? Which of those could we build ourselves in two weeks, and what would stop us?</code></pre>
+
+<h3 id="move">把机器挪开</h3>
+<p>尽快挑一个项目，最好是那个你一直因为显得太大而往后推的。把估时除以一个数字，比如 30。然后问：要在那个日期做到，得具备什么？把挡在路上的每件事写下来。</p>
+<p>今天就开始做这些事。其中一部分之所以在那里，只是因为从前建造很慢。试着跳过那些步骤去做这个项目。剩下的，会是你还没有的检查。先把那些检查建起来。然后把目标交给智能体，一并给出护栏、清楚的完成标准，以及检查它工作的办法。看它能走多远。</p>
+<p>如果成了，就试一件更大的。如果不成，就找出原因。</p>
+<p>也许目标含糊，也许检查缺失，也许模型现在还做不到。能修的先修，其余写进 <code>IMPOSSIBLE.md</code>，等下一个模型出来再试。盯住回退率、决策要花多久，以及该砍的是不是按时砍掉。如果回退率开始往上爬，先修好检查，再加下一个零。</p>
+<p>电动机帮了工厂，可许多厂的布局仍围着旧轴。要把电机用得更透，他们必须把机器挪开。</p>
+<p>你的计划，多半是在建造还很贵的时候做出来的。在让智能体把它做得更快之前，先问一句：如果是今天，你还会定下同一份计划吗？如果不会，就从那里开始。</p>
+<p>我知道自己是站在一家 AI 实验室里写这些，而大多数人还得考虑代币预算。我不是在建议你把预算烧光。从现有计划里，挑一件最能教你「智能体到底能做什么」的有野心的任务，从那里开始。</p>
+
+<figure>
+<img src="images/pangram.webp" width="850" height="290" alt="Pangram 检测卡片：Fully Human-Written，AI 1%，AI-assisted 0%，Human 99%，并写 Analysis by Pangram suggests that this text was written by a human。">
+<figcaption>原文附图：Pangram 的文本检测结果（AI 1% / 人写 99%）。以下为原文自报的检测结果，检测器本身会误判，只当作作者的自我声明来看。</figcaption>
+</figure>
+
+<h2 id="original">英文原文</h2>
+<p class="caption">以下为 X 接口给出的文章纯文本。文中表格与示意图见上方中译；指向 Felix Rieseberg 一文的那句，接口文本有残缺，未在此处臆补。</p>
+<p>The 10-100x more ambitious version of your goals may be more achievable with today&#x27;s models than you think. You may be holding yourself back. That&#x27;s because you need to overcome not just your own but also the model&#x27;s estimate of its capabilities. If you do, you will rarely be blocked by its ability to do the work; you&#x27;ll be blocked by the need to verify it, make decisions about it, or kill it. So the essay is mostly about these.</p>
+<h3>The engine and the motor</h3>
+<p>Starting around 1900, US factories began swapping steam engines for electric motors. But many kept the old layout which was line shafts and belts running through the building and multiple floors to keep every machine close to a shaft. Productivity didn&#x27;t change much!</p>
+<p>It wasn&#x27;t until the 1920s that factories were widely built around the motor (one per machine), single stories, and layouts designed for the workflow. The economic historian Paul David uses this example in his 1990 paper The Dynamo and the Computer to explain why computers were also failing to turn up in productivity stats.</p>
+<p>If you put a new motor in the same building as the old engine, you get the same old results.</p>
+<p>The common take is about process. David&#x27;s explanation is partly economic: it often didn&#x27;t pay to replace a plant that still worked. The factory owners weren&#x27;t stupid. But I think there&#x27;s a lesson about courage here for us, because trying a new design now costs far less than rebuilding a factory. Swapping the engine still feels like the obvious choice, and a completely new design still feels unreasonable. Every week, I see teams do the same with agents: &quot;We&#x27;ll get a 3x speedup, this is going to take 30 days instead of 90.&quot; They keep the same plan, same three features, but faster. They give the agent the same small task they&#x27;d give an intern, and judge it by its performance on that.</p>
+<p>Astro Teller, who runs X, Alphabet&#x27;s moonshot factory, has been saying for years that a 10x improvement is often easier than a 10% one. A 10% improvement is in the same framework, but a 10x is a different framework. There was a time when this was advice for a few moonshot teams. It&#x27;s now normal for any team building a product. So the essay says plainly: be more ambitious than feels reasonable with agents. Often, you can get the 10x or 100x version of your goal with today&#x27;s models, but both you and the model think it won&#x27;t work. We&#x27;ll explore why and what you have to build to make sure it doesn&#x27;t end up as scaled-up slop.</p>
+<p>10x production is easy these days, but I&#x27;d say 10x validated production is the goal now. By validation, I mean doing well on three things: verifying that the work is right, deciding whether it&#x27;s worth shipping and killing it when it isn&#x27;t. colleague Felix Rieseberg&#x27;s essay, How to be more ambitious: A tutorial for humans with models)</p>
+<h3>You&#x27;re usually the limiting factor</h3>
+<p>There&#x27;s a pattern I&#x27;ve seen dozens of times. Someone asks an agent to do something small, benign and bounded. The agent does well, so they feel good and ask it to do another small, benign task. Six months later, they describe the agent as &quot;good for small stuff.&quot; Your agent is only &#x27;good for small stuff&#x27; because that&#x27;s all you&#x27;ve asked it to do.</p>
+<p>We tend to hobble our agents by being under ambitious with the tasks we give them. The job we give an agent is the ceiling for what we can discover about its ability. If we only ever ask for something small, we won&#x27;t discover the ability to build the more ambitious features or products. If we don&#x27;t try to discover that ability, it looks like it doesn&#x27;t exist.</p>
+<p>Pretend your agent is a superintelligence. It doesn&#x27;t matter if you believe it&#x27;s true, just run that superintelligent version of the task. If you assume they have super intelligence (whether you believe that or not), more often than not they can surprise you at what they can complete.</p>
+<p>The model&#x27;s own estimates are another thing to watch out for. Models learned what work is from humans, so at times they just recite our memory of how long things take. The same inheritance makes models modest about scope. Sometimes it&#x27;s an intelligent thing to do, but often it&#x27;s just the reflex of cautious humans who wrote the texts they learned from. You should push models further than even they might suggest they can go. So there are two estimates to get past both yours and the model&#x27;s. Give the agent the bigger goal, guardrails, and a clear definition of done. Don&#x27;t script the steps. Let a real thought out check help decide.</p>
+<h3>Slop also scales</h3>
+<p>This subject is awkwardly symmetric: any factor that reduces the cost of getting things right also reduces the cost of getting things wrong - and, actually, more than reduces it, because no one is validating anything. There is plenty of evidence that slop is now 1000x cheaper to build than it was two years ago.</p>
+<p>Ambition sets the target you&#x27;re after and verification helps the agent know how well its reached it.</p>
+<p>In fact, we&#x27;ve seen this before. It was some decades after the invention of the printing press that books became cheap, but it took the same amount of time for confident gibberish to also become cheap. And then it took another couple centuries to build the infrastructure for validating good books (editors, trustworthy publishers, eventually peer-reviewed scientific publications) — the bottleneck moved from production to validation.</p>
+<p>For product teams, validation means more than the tests passing:</p>
+<p>Many of the &quot;AI just produces slop&quot; complaints I hear are from orgs who don&#x27;t have a spec for what &quot;good&quot; is, so there&#x27;s nothing to check the result against and the model guesses.</p>
+<p>If an agent wrote fifty reasonable-looking features for you, how many of those would you be able to ship to production this Friday and say &quot;this is my product, I stand by it&quot;? Not fifty. That&#x27;s your real velocity.</p>
+<h3>The ladder: 2x, 5x, 10x, 100x</h3>
+<p>When I get asked how to be more ambitious, I ask the person to choose a multiplier. Not as a productivity statement, but as a question: if this was 2x, 5x, 10x or 100x cheaper to make, what would I do? What is helpful about using multipliers is that they break at different points.</p>
+<p>You can&#x27;t get to 5x if you just double down on the 2x approach. You have to change something. What that something is is a sign of where the bottleneck actually is.</p>
+<p>The bottleneck column is really a plot of the next few years of software. Two rows line up with Felix&#x27;s framing: 2x (doing the same thing faster) is his Speed, and 100x (asking different questions) is close to his Range.</p>
+<p>Every zero is a new bottleneck to go hunt. Ambition is the habit of finding the bottleneck.</p>
+<p>A few takeaways from the table above:</p>
+<p>Most people I talk to are at 2x but they think they&#x27;re at 10x. I don&#x27;t mean this as a criticism. 2x is real and important, and that&#x27;s where everyone starts. But if a team is at 2x but thinks they&#x27;re at 10x, they&#x27;ll never build the verification needed to be at 10x, then conclude that AI just produces slop.</p>
+<p>Start with the hardest version you can check. You can skip rungs, but you can&#x27;t skip the checks. A team that jumps straight to twenty experiments but doesn&#x27;t have a way to coordinate them will get eaten alive by coordination problems. A team that tries 10x but doesn&#x27;t have automated validation will get eaten alive by review problems.</p>
+<p>The top two rows are the product world. 2x and 5x are just a faster pair of hands. At 10x, the plan changes. At 100x, the company changes. It&#x27;s a product problem, not an engineering problem.</p>
+<h3>Why not tomorrow?</h3>
+<p>When people talk about ambitious things, it usually translates to a &quot;respectable&quot; discount. &quot;With AI, we can build this in 30 days instead of 90.&quot; Everyone nods. It sounds ambitious, but it&#x27;s usually a 3x efficiency gain on a human-typing approach, and nobody questions why it can&#x27;t be done in three days.</p>
+<p>Estimates are a recollection of the past. Everything you&#x27;ve ever heard about &quot;how long something takes&quot; is a series of stories based on how many sprints it took to do the same thing before, which were based on how long it takes a human to type. But if implementation costs go down, your estimates don&#x27;t update automatically; they just get discounted.</p>
+<p>Here&#x27;s an exercise you can use on any individual estimate. Take the estimate and divide by 30: three months becomes three days, three weeks becomes tomorrow. Don&#x27;t commit to this estimate, instead ask yourself &quot;what would it take to make this happen by (date)?&quot; Write down all the answers, and notice that they fall into three categories:</p>
+<p>Let&#x27;s take a very boring example: adding SSO to support enterprise customers. The project is scoped for a quarter. Divided by 30, it&#x27;s clear that the development portion isn&#x27;t the constraint - an agent can have a working integration with a test IdP in a day. The real constraints are security review and coordination with your enterprise customers&#x27; IT admins. You can start on those today. The assumed constraint is a two-round design doc process, designed for a feature you couldn&#x27;t prototype. The missing verification is automated tests against real IdP sandboxes. It might take two weeks instead of three days, but it definitely isn&#x27;t a quarter, and now you know why.</p>
+<p>The Empire State Building took about thirteen months to build. In fact, the steel framework went up several floors a week. That wasn&#x27;t because of some super-human engineering feat; it was because the entire project was designed for speed. Materials were carefully timed to arrive on-site when they were needed. Components were pre-cut and designed for a fast assembly. Work was coordinated so that workers weren&#x27;t waiting on each other. Speed was a property of the plan, not of the people.</p>
+<p>A few caveats. First, don&#x27;t see this as a commitment; it&#x27;s an experiment. Try the &quot;tomorrow&quot; version under the radar. At minimum, it will show you where the three weeks of work was. It&#x27;s better than you can hope for with most estimates. Second, remember that speed matters because of what it means. If you can ship in a day instead of a month, you&#x27;ll have a month of real users, not a month of speculating.</p>
+<p>Speed isn&#x27;t the point. It gets you evidence sooner, so you can decide sooner what to keep and what to kill.</p>
+<h3>Product ambition 1: Clear out your agreed-upon backlog</h3>
+<p>All product teams have a backlog. The backlog is a prioritized list of items that have been specified, estimated, and agreed upon. Your backlog is a list of things you already decided were worth doing, and then didn&#x27;t. It was a capacity issue, and that capacity changed.</p>
+<p>Instead of asking &quot;which three can we do next?&quot;, the ambitious question is &quot;what would it take to ship the top fifty items on our backlog in a month?&quot; Once you really think about it, you&#x27;ll see a lot of things that stand in the way of next month&#x27;s top fifty. Fifty code reviews. Vague specifications (&quot;improve onboarding&quot;). Conflicting requirements. Customers who can&#x27;t absorb fifty changes. None of these are &quot;write the code.&quot;</p>
+<p>Try organizing your backlog by priority, but also by risk and verification.</p>
+<p>So much of the backlog is the top left. Teams often go years without working on it because it feels too small to bring up in sprint planning. Many companies try to make up for it with a yearly &quot;fixit week&quot;. But with agents and good verification you can make this a nightly habit. The point isn&#x27;t to ship 50 things for the sake of it. It&#x27;s to let good verification carry the 45 routine ones, so your judgment goes to the 5 that need it.</p>
+<h3>Product ambition 2: Experiment 20 times, don&#x27;t argue once</h3>
+<p>We&#x27;ve all been here: a meeting to decide on a new onboarding UX, where there are three ideas under consideration. The designer has created two wireframes, and a senior leader has a hard belief in the third. Four meetings over three weeks end with a decision to ship one of the three. The next sprint is spent building that one, and we never find out if the other two ideas would have been better.</p>
+<p>This model made sense when it took a sprint to build a variant. It makes less sense when it takes an afternoon. When build time &lt; meeting time, don&#x27;t have the meeting.</p>
+<p>It&#x27;s embarrassing to learn, but Ronny Kohavi, who ran personalization at Amazon and Microsoft, says that more than half of the changes Amazon tested didn&#x27;t move the metrics they were trying to move. And these were changes that had already passed the prioritization filter. Booking.com took this level of humility and embedded it in their product culture. As their engineers describe it, they&#x27;re running over a thousand tests at any given time.</p>
+<p>But we aren&#x27;t all Booking.com. In the past, this was a good enough answer. But now that build time is no longer the constraint, the only legitimate objection is &quot;but you probably don&#x27;t have enough traffic to run twenty different A/B tests&quot;. Which is true. So don&#x27;t. But test in a funnel. Use a cheaper test at each stage:</p>
+<p>Build ten real prototypes, not wireframes. They should be real code, with a working UI, real backend interactions, running in a sandbox.</p>
+<p>Dogfood all ten for a day. Chances are you&#x27;ll kill five of them, and probably for reasons you wouldn&#x27;t have imagined from the wireframes.</p>
+<p>Run five real-user tests for each of the remaining. The classic Jakob Nielsen wisdom that you find most usability problems when you test five users still holds up, though he has always been more focused on the cheap iterations than the number five.</p>
+<p>Test the final two or three with a fake-door or small cohort test and track early metrics.</p>
+<p>A/B test the final one against the current version, with the traffic you have.</p>
+<p>Most ideas get cut at the top, in the dogfooding and five-user-test stage. You&#x27;re not a spec-writer anymore. You&#x27;re designing the test funnel, setting the thresholds and success criteria. The prototype is your spec. The learning log becomes your PRD.</p>
+<h3>Product ambition 3: Build what you don&#x27;t know</h3>
+<p>Product orgs often have a list of possible features they might do in the future. Should we have a public API? Should we build a mobile app? Three of our competitors have done a Slack integration, so should we?</p>
+<p>It sits in the planning docs for months or years. In the past, the cost of discovery was nearly equal to the cost of commitment. So we made decisions by arguing and analogizing. &quot;Competitor X has this, so we should do this too.&quot; Analogy, not data. They&#x27;re going all-in for their users. But now, the cost of discovery is almost zero. Just build a decent guess, flag it, show it to the users who asked for it, and you know a week later.</p>
+<p>Being cheap to build means being cheap to know. Now, for the real counter and counter-counter-argument: being cheap to build does not mean being cheap to maintain. Every feature you build, you&#x27;re also adding support ticket volume, documentation, edge cases, security exposure, and one more thing that your users are going to ignore. It&#x27;s rare for a product to be expensive to build, but it&#x27;s common for a product to be expensive to maintain. That means that any organization that builds everything that&#x27;s cheap to build is quickly going to be left with a bunch of features, a bunch of confusion, and a bunch of incomprehensible product.</p>
+<p>Code is cheap. Promises aren&#x27;t.</p>
+<p>Here&#x27;s a path forward that explicitly distinguishes between build for learning and build for maintaining:</p>
+<p>Put your metrics upfront: &quot;If 15% of requesters are actively using this weekly after 30 days, we&#x27;ll keep it.&quot; Document the metric. Date it. Before you launch.</p>
+<p>Put a kill date on it: &quot;If we don&#x27;t keep it by [date], it gets killed.&quot; And by default, it gets killed. If you&#x27;ve planned for it, killing is cheap too.</p>
+<p>Minimize blast radius: Mark it, put it in a cohort, label it &quot;experimental,&quot; make it explicit.</p>
+<p>Celebrate the kill: Teller&#x27;s lab at X is famous for incentivizing people to kill their own ideas early, rather than the norm across companies of quietly frowning on it. If killing is a career-impacting activity, nobody is going to really run an experiment.</p>
+<h3>Product ambition 4: The next product, the next business</h3>
+<p>In 1985, Intel was in a deep hole. Their core business – the memory chip market they&#x27;d started in – was becoming a commodity, an unprofitable death spiral. So Andy Grove asked Gordon Moore the question that is now management legend: if we got fired, and the board hired a new CEO, what would they do? Moore answered instantly: they&#x27;d get out of the memory business. Grove then said basically, &quot;why don&#x27;t we just get up from our desks, walk out of the room, come back in, and do that?&quot;</p>
+<p>And that&#x27;s how Intel became a microprocessor business. That&#x27;s the 100x question: what would a new team in your market build? Not another feature – but a new product if you started today?</p>
+<p>Look at the internal tools that are secretly products (Slack started as a chat tool for a failing game studio, Basecamp as a project tool for a web design agency), and at the workarounds your customers run around you: the Monday CSV export, the Zapier automation, the intern manually porting data between your product and the other one. Every workaround is a half-assed product someone really needed.</p>
+<p>And look at the startup that&#x27;d run you out of town. Imagine you were a startup today. How&#x27;d you pitch the company that&#x27;d take you out of business? Imagine that startup had a small team, and AI agents built into the core. Now imagine what that startup&#x27;s early prototype would look like. Not a strategy slide deck, but a piece of code that you prototype over a few weeks, with one or two engineers. Run that up against your product and see what you learn. If you learn that someone could build a better product, that&#x27;s the single most important thing you learn this year. It&#x27;s way better to learn that than to watch someone&#x27;s launch. Build the company that&#x27;ll replace you before someone else does.</p>
+<p>Obviously you can fool yourself here. It&#x27;s still hard work to do the expensive parts: distribution, trust, sales, support, and a thousand other judgment calls on what not to build. Building was never the only hard part. Now it&#x27;s a much smaller one. Now, you don&#x27;t have to raise money or spin up a division to explore if a new idea is worth the expensive parts.</p>
+<h3>What actually stops you at 10x and 100x</h3>
+<p>As building gets cheaper, the constraint moves to verifying the work, deciding what deserves to ship, and killing what doesn&#x27;t. Agents can help with all three, but people still own the judgment. This is the factory floor we opened with. Spin up the motor, leave the floor alone, and here&#x27;s where you run into the walls.</p>
+<p>Lean manufacturing has a great phrase for the second row: &quot;inventory&quot;. The stuff that&#x27;s done, but hasn&#x27;t shipped yet. Not a great thing to leave sitting there, not going anywhere, until it expires. Many of the teams taking this path are about to find out they&#x27;re actually operating a warehouse.</p>
+<p>The row I think about most is the last one. When it was expensive to build, scarcity did a lot of our decision-making for us. It made sense that we didn&#x27;t build everything. Now we don&#x27;t have to rely on scarcity. We need new ways to force discipline, and they&#x27;re all rooted in humans with judgment, and the guts to use it.</p>
+<p>The stuff you choose not to build is the product.</p>
+<h3>Earning each zero</h3>
+<p>Track one signal for each constraint: revert rate for verification, time from evidence to decision for deciding, and the share of missed-threshold experiments you actually kill on time for killing.</p>
+<p>Revert rate is your slop meter, so watch it first.</p>
+<p>If you&#x27;re adding a zero and the revert rate is climbing, go back a level and build the checks you skipped. Only add zeros as fast as your checks can keep up.</p>
+<h3>Keep an impossible list</h3>
+<p>Keep an IMPOSSIBLE.md in your repo: what your agent tried and failed at, with the task, the prompt, the context and the check that failed. When someone asks you, &quot;but can the AI really make the leap?&quot;, the best thing you can say is your impossible list and how your list has evolved. Models are changing every few months. If someone says confidently &quot;this agent can&#x27;t do X&quot; it&#x27;s likely that in three months they will be wrong. The next time you re-run your impossible list, try a better input and a better check, because many things that are impossible are simply underspecified.</p>
+<p>Your impossible list tests both estimates, yours and the model&#x27;s, against what actually happened. As models and your checks improve, rerun it and let your ambition rise with the results.</p>
+<p>Some prompts I&#x27;d use to push a plan:</p>
+<h3>Move the machines</h3>
+<p>Pick a project soon, ideally one you&#x27;ve been putting off because it seems too big. Take the estimate and divide it by a number like 30. Then ask what would have to be true to hit that date. Write down everything in the way.</p>
+<p>Start on those today. Some of it will be there because building used to be slow. Try the project without those steps. The rest will be checks you don&#x27;t have yet. Build those first. Then give the agent the goal, along with guardrails, a clear definition of done and a way to check its work. See how far it gets.</p>
+<p>If it works, try something bigger! If it doesn&#x27;t, find out why.</p>
+<p>Maybe the goal was vague, the checks were missing or the model can&#x27;t do it yet. Fix what you can, add the rest to IMPOSSIBLE.md, and try again when the next model comes out. Keep an eye on your revert rate, how long decisions take, and whether you kill things on time. If reverts start climbing, fix your checks before you add another zero.</p>
+<p>Electric motors helped factories, but many still had layouts built around the old shafts. To get more out of the motors, they had to move the machines.</p>
+<p>Your plan was probably made when building was expensive. Before you ask an agent to do it faster, ask if you&#x27;d still make the same plan today. If you wouldn&#x27;t, start there.</p>
+<p>I know I&#x27;m writing this from the perspective of someone at an AI lab and most folks have to think about a token budget. I&#x27;m not suggesting you burn through these. Pick one ambitious task on your existing plan that would teach you most about what your agent can do and start there.</p>
+
+</main><!-- /za:content -->
+</div>
+<footer class="za-foot">
+<!-- za:foot --><div class="za-foot-orig"><p>译自 Addy Osmani（<a href="https://x.com/addyosmani" rel="noopener">@addyosmani</a>）的 X 长文「Your Ambition is your Agent's Bottleneck.」。原帖：<a href="https://x.com/addyosmani/status/2128026328871952420" rel="noopener">x.com/addyosmani/status/2128026328871952420</a>。本页为全文中译并附英文原文；示意图为作者原作。下架请求：<a href="https://github.com/BreakDimbo/zh-blog-mirrors/issues/new?title=Removal%20request">提交 issue</a>。</p></div><!-- /za:foot -->
+<div class="za-foot-std" data-za-gen>
+<p>非官方中文镜像 / 翻译 / 评述，仅供阅读学习；原文与配图版权归原作者及权利人所有。原文：<a href="https://x.com/addyosmani/status/2128026328871952420" rel="noopener">x.com/addyosmani/status/2128026328871952420</a>。如需删除，请 <a href="https://github.com/BreakDimbo/zh-blog-mirrors/issues/new?title=Removal%20request">提交移除请求</a>。</p>
+<p><span class="mark">zh-blog-mirrors</span> · <a href="../">返回文库首页</a> · <a href="https://github.com/BreakDimbo/zh-blog-mirrors">GitHub</a></p>
+</div>
+</footer>
+</div>
+</body>
+</html>
