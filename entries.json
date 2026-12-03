@@ -1,5 +1,20 @@
 [
   {
+    "slug": "lotte-verheyden-evaluate-agent-skill",
+    "title": "怎样评测一个智能体技能",
+    "desc": "Lotte（@lotte_verheyden）于 2026-12-01 23:27（新加坡时间，UTC+8）在 X 发布长文，主张技能不是提示词：技能靠渐进披露，智能体可能根本不会把它载入，所以评测要把路由和质量分开，并先测路由。本页为全文中译，并附英文原文。文中关于 CLI 技能错误率等说法，均为原文自报。封面与文内图为作者插画、示意图或界面截图。未见开放许可。",
+    "description": "Lotte 主张技能评测不是提示词评测：先测会不会选对技能，再测用上之后是不是真的更好。CLI 技能错误率等为原文自报 ⚠️。",
+    "source": "X 长文 · Lotte @lotte_verheyden",
+    "date": "2026-12-01",
+    "type": "全文中译",
+    "subtitle": "技能不是提示词  ·  全文中译",
+    "original_url": "https://x.com/lotte_verheyden/status/2127786615129206801",
+    "spine": "路由与质量",
+    "summary": "技能靠渐进披露，评测要把路由和质量分开，并先测路由",
+    "kind": "长文",
+    "by": "Lotte @lotte_verheyden"
+  },
+  {
     "slug": "finiyang-ai-game-art-pipeline",
     "title": "一个人靠 AI 搓出有质感的 3D 原创游戏：四步视觉工序",
     "desc": "Fini.Yang（@FiniYang）于 2026-12-02 19:13（新加坡时间，UTC+8）在 X 发布长文，把 AI 游戏美术写成四步：先锁三色比例与物理材质，再一次切出同风图标，给纯代码 3D 补上接触阴影和真实水深，最后用标准 A-Pose 钉死角色。本页为中文长文原文照录，并附导读。文中关于双端过审、包体大小、演示浏览量和模型分工等，均为原文自报。封面为字标；文内插图为作者自己的游戏画面与工序图解。未见开放许可。",

@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>怎样评测一个智能体技能 · Lotte</title>
+<meta name="description" content="Lotte（@lotte_verheyden）X 长文全文中译：技能不是提示词。提示词总在上下文里，技能靠渐进披露，智能体可能根本不会把它载入。评测时要把路由和质量分开，并先测路由。文中关于 CLI 技能错误率等说法均为原文自报。本页附作者原图与英文原文。">
+<meta property="og:title" content="怎样评测一个智能体技能 · Lotte">
+<meta property="og:description" content="技能不是提示词。评测技能时，要把「会不会选对」和「用上之后是不是真的更好」分开。Lotte 的 X 长文全文中译。">
+<meta property="og:image" content="images/cover.webp">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600&family=Cormorant+Garamond:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/article.css"><script defer src="../assets/article.js"></script>
+
+<!-- zbm-nav:head --><link rel="stylesheet" href="../assets/nav.css"><script defer src="../assets/nav.js"></script><!-- /zbm-nav:head -->
+<!-- re:head --><script>(function(d){var r=d.documentElement,q=location.search,on=/[?&]re=on\b/.test(q),off=/[?&]re=off\b/.test(q);if(!off)on=true;try{var t=localStorage.getItem("zbm-theme");if(t==="light"||t==="dark")r.setAttribute("data-theme",t);localStorage.removeItem("zbm-re");if(/[?&]re=on\b/.test(q))localStorage.removeItem("zbm-re2");else if(off)localStorage.setItem("zbm-re2","off");else on=localStorage.getItem("zbm-re2")!=="off"}catch(e){}if(!("noModule" in d.createElement("script")))on=false;r.setAttribute("data-re",on?"on":"off");if(!on)return;var b="../assets/reading-effect/",l=d.createElement("link");l.rel="stylesheet";l.setAttribute("blocking","render");l.href=b+"reading-effect.css";d.head.appendChild(l);var m=d.createElement("script");m.type="module";m.src=b+"reading-effect.js";d.head.appendChild(m);r.classList.add("re-js");setTimeout(function(){if(!r.classList.contains("re-ready"))r.classList.remove("re-js")},8000)})(document)</script><!-- /re:head -->
+</head>
+<body class="za">
+<!-- zbm-nav --><a class="zbm-nav" data-zbm-nav href="../" aria-label="返回录像带书店首页"><span class="zbm-arrow" aria-hidden="true">←</span><span>录像带书店</span></a><!-- /zbm-nav -->
+<!-- za:article v1 -->
+<div class="za-page">
+<header class="za-head">
+<p class="za-kicker" data-za-gen><span>全文中译</span><time datetime="2026-12-01">2026.12.01</time></p>
+<h1 class="za-title">怎样评测一个智能体技能</h1>
+<p class="za-sub" lang="en" data-za-gen>技能不是提示词  ·  全文中译</p>
+<p class="za-meta" data-za-gen><span>来源 · X 长文 · Lotte @lotte_verheyden</span><span>收录 · 2026-12-01</span><span><a href="https://x.com/lotte_verheyden/status/2127786615129206801" rel="noopener">查看原文 ↗</a></span></p>
+<!-- za:origin --><div class="za-origin"><p class="source">作者：<a href="https://x.com/lotte_verheyden" rel="noopener">Lotte @lotte_verheyden</a> · 原帖：<a href="https://x.com/lotte_verheyden/status/2127786615129206801" rel="noopener">x.com/lotte_verheyden/status/2127786615129206801</a>（X Article，2026-12-01 23:27，新加坡时间 UTC+8）。作者本人长文，全文中译并附英文原文；封面插画、示意图与界面截图为作者原作。版权处理：作者本人作品，全文中译。</p></div><!-- /za:origin -->
+</header>
+<div class="za-layout"><aside class="za-toc" data-za-gen hidden></aside>
+<!-- za:content --><main class="za-content">
+
+<div class="related-guide"><strong>一句话：</strong>技能不是提示词。提示词总在上下文里，技能则靠渐进披露，智能体可能根本不会把它载入。所以评测技能时，要把「会不会选对技能」和「用上之后是不是真的更好」分开测；先测路由，再测质量。</div>
+
+<figure>
+<img class="cover" src="images/cover.webp" width="1200" height="480" alt="浅色底插画：一座长满苔藓的浮岛上，点阵组成一棵树，一只带触手的白色水母角色牵出一条黄色折线。">
+<figcaption>原文封面（© Lotte / Langfuse 文内插画）。苔岛上的点阵树，和一只牵着黄线的水母状角色。</figcaption>
+</figure>
+
+<p>Lotte（@lotte_verheyden，简介写着在 Langfuse 与 ClickHouse 做 AI 工程，以下为原文自报）在 2026 年 12 月 1 日发表了这篇长文。她的判断很干脆：技能和系统提示词不是一类东西，因此技能评测也不能照搬提示词评测。技能使用渐进披露，智能体一开始上下文里只有 frontmatter，只有它认为有用时才会载入 SKILL.md 和其他文件；评测时如果假定它已经知道技能内容，测到的就不是真实行为。文中关于他们自己的 CLI 技能曾出现 25% 的幻觉参数率、90% 的运行陷入「No server URL found」重试循环、两行修改即修好等说法，均为原文自报。本站已收录的 <a href="../sermakarevich-evals-guide/">Sergii Makarevych《Evals：怎样知道一个 AI 系统到底管不管用》</a>同样主张先读 traces 做错误分析，再决定评什么；<a href="../anthropics-cwc-workshops/">Anthropic 的 Code with Claude 工作坊</a>则把「改一次、跑同一套评测」写成开发节奏。Lotte 补上的是技能这一层：先把路由和质量拆开，并且先测路由。</p>
+
+<nav class="toc"><strong>目录</strong><ol>
+<li><a href="#full">全文中译</a>
+<ol>
+<li><a href="#not-prompts">技能评测为什么不是提示词评测</a></li>
+<li><a href="#separate">把技能路由和技能质量分开</a></li>
+<li><a href="#routing">评测技能路由</a></li>
+<li><a href="#quality">评测技能质量</a></li>
+<li><a href="#sequence">怎样安排顺序，才不会被指标带跑</a></li>
+</ol>
+</li>
+<li><a href="#original">英文原文</a></li>
+</ol></nav>
+
+<h2 id="full">全文中译</h2>
+<p class="caption">译自 Lotte《How to evaluate an agent skill》（X Article，2026-12-01）。小标题沿用原文结构。原文个别句子有衍字或漏词，译文按文意补足，不改其主张。</p>
+
+<p>智能体技能很有用，它能让你把细致的指令，以结构化的方式交给智能体。可一旦说到技能，该怎么评测它们呢？</p>
+<p>人们很容易用评测系统提示词的办法，去评测一项技能。但技能不是提示词，技能评测也不是提示词评测。下面我们来看看，这对你的技能评测安排意味着什么。</p>
+
+<h3 id="not-prompts">技能评测为什么不是提示词评测</h3>
+<p>评测一项智能体技能，和评测一条提示词，有两个根本差别：</p>
+<p><strong>1. 渐进披露</strong></p>
+<p>提示词总会立刻出现在智能体的上下文里。技能则不同，它使用渐进披露：智能体一开始上下文里只有 frontmatter，只有当它认为有用时，才会载入 SKILL.md（以及任何其他文件）。</p>
+<p>这意味着，和提示词不同，你不能想当然地评测，并假定智能体已经知道技能的内容。</p>
+
+<figure>
+<img src="images/fig-prompt-vs-skill.webp" width="1200" height="802" alt="对照图：左侧 Prompt 一列黄条始终占据智能体上下文，贯穿全部迭代；右侧 Skill 先只有 frontmatter，智能体决定使用技能后载入 SKILL.md，再在后续迭代中载入 reference 文件。">
+<figcaption>原文示意图。提示词从一开始就在上下文里；技能则按需逐层载入。</figcaption>
+</figure>
+
+<p><strong>2. 智能体行为往往更复杂</strong></p>
+<p>决定把某件事放进技能，本身就意味着：它已经复杂到没法全部塞进一条始终完整出现在上下文里的长字符串。</p>
+<p>因此，评测一项技能，也就是在评测更复杂的行为。这会把重点转到一类特定的评测上。</p>
+
+<h3 id="separate">把技能路由和技能质量分开</h3>
+<p>在动手写评分器之前，你需要把两个经常缠在一起的问题分开：</p>
+<p>交给智能体自己决定时，它会不会选对技能？</p>
+<p>智能体用上这项技能时，技能本身是不是真的有帮助？</p>
+<p>所以，每次你改技能，都要测这两件事：</p>
+
+<table>
+<thead>
+<tr><th>评测</th><th>安排</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>技能路由</strong></td><td>所有技能都可用（检查是否选对技能，且没有互相干扰）</td></tr>
+<tr><td><strong>技能质量（提升幅度）</strong></td><td><code>Forced skill</code> 对照基线（<code>No skill</code>，或上一版技能）</td></tr>
+</tbody>
+</table>
+
+<p>那该怎么评这两件事？</p>
+
+<h3 id="routing">评测技能路由</h3>
+<p>路由评测检验的是：当智能体自己做主时，会不会载入正确的技能（文件）。</p>
+<p>要测这一点，可以建一个数据集：每一条都把一条提示词加环境，与应当被载入上下文的技能文件配对（作为 expected_output）。当你把技能关联到 traces 上，技能文件被载入上下文这件事会被记在 trace 里，于是可以用基于代码的评分器来检查。</p>
+
+<figure>
+<img src="images/fig-routing-dataset.webp" width="1200" height="532" alt="流程图：数据集条目含 input、metadata 和 expected output，送入 run agent，得到 trace，再用基于代码的评分器对照应当使用的技能文件。">
+<figcaption>原文示意图。用数据集跑智能体，再在 trace 上用代码评分器检查是否载入了该用的技能文件。</figcaption>
+</figure>
+
+<p><strong>1. 技能级的触发与共存</strong></p>
+<p>先测技能的 frontmatter 是否足够清楚：该用的时候智能体会载入它，不该用的时候会放过它。</p>
+<p>技能库越大，这件事就越难，也越重要：每一项新技能都会来抢注意力，所以新加一项技能，可能改变已有技能的路由行为。</p>
+
+<figure>
+<img src="images/fig-coexistence.webp" width="1199" height="628" alt="从 Agent 连出多条线到 Skill A 至 Skill I。新增的 Skill I 以蓝线标出，另有一条红实线和一条红虚线，虚线指向 Skill C，示意新技能可能干扰已有路由。">
+<figcaption>原文示意图。新技能加入后，不但多了一条该走的路，也可能改掉原来指向其他技能的路由。</figcaption>
+</figure>
+
+<p><strong>2. 技能内部路由（其他技能文件）</strong></p>
+<p>较大的技能会用多个文件和渐进披露，把上下文体积压下去。例如，我们的 Langfuse 技能把核心规则和路由索引放在 SKILL.md 里，再把具体工作流交给 references：</p>
+
+<figure>
+<img src="images/fig-skill-tree.webp" width="1200" height="472" alt="目录树：skills/langfuse 下有 SKILL.md，以及 references 文件夹中的 setting-up-evals.md、cost-optimization.md、judge-calibration.md 等。">
+<figcaption>原文示意图。Langfuse 技能把核心规则留在 SKILL.md，把具体工作流放进 references。</figcaption>
+</figure>
+
+<p>这些子文件是否被载入上下文，需要逐项测试。下面是我们用来测试 Langfuse 技能的数据集里的两条例子：</p>
+
+<figure>
+<img src="images/fig-dataset-items.webp" width="828" height="328" alt="两行数据集：一条输入是即将发布的 Langfuse 平台大版本、不要让现有配置出问题，期望载入 v4-project-migration.md；另一条输入是根据近期 traces 找出智能体主要失败方式，期望载入 error-analysis.md。">
+<figcaption>原文界面截图。两条示例分别期望载入迁移说明和错误分析说明。</figcaption>
+</figure>
+
+<h3 id="quality">评测技能质量</h3>
+<p>除了技能路由，还要测：用上这项技能，是不是真的让智能体变好了。</p>
+<p>为了把技能质量从路由里单独拿出来，运行时强制智能体使用该技能，再把结果对照基线（不用技能，或上一版技能）。这和一般的智能体测试很像。</p>
+<p>跑完这些实验，该评什么？没有放之四海皆准的答案。不过人们在评测技能时，常见两类指标：</p>
+<ul>
+<li>结果与轨迹（质量）指标</li>
+<li>轨迹效率指标</li>
+</ul>
+<p>要为自己的智能体找到一套指标，一个好起点是我们学院里的 <a href="https://langfuse.com/academy/evaluate" rel="noopener">Evaluate</a> 部分。</p>
+
+<p><strong>1. 任务结果与轨迹</strong></p>
+<p>因为技能针对的是多步工作，具体的结果检查和轨迹检查往往说得通。你要测的精确指标，来自阅读 traces（错误分析），并取决于你的用例。例如：</p>
+<p>编程</p>
+<ul>
+<li>能否无错误地编译？（结果）</li>
+<li>测试套件是否通过？（结果）</li>
+<li>是否符合预期的代码模式？（结果）</li>
+<li>工作区干净，没有多余的临时文件？（结果）</li>
+</ul>
+<p>命令行 / API 操作</p>
+<ul>
+<li>没有附带写入（结果）</li>
+<li>遵守工具用法，没有走捷径（轨迹）</li>
+</ul>
+<p>被写进技能的团队工作流</p>
+<ul>
+<li>步骤顺序（轨迹）</li>
+<li>输出格式（结果）</li>
+</ul>
+<p>几点建议：</p>
+<p>按约束分别打分（不要做一个笼统的总分）。给具体的子检查打分（builds_cleanly、uses_production_label、no_collateral_writes），这样你能立刻看到是哪条要求破了。</p>
+<p>按用户风险选择 pass@k 还是 pass^k。智能体可以反复尝试的工作流，用 pass@k（k 次里至少成功一次）；像生产环境迁移、合规审查这类动作，用 pass^k（每一次试验都要成功）。</p>
+
+<p><strong>2. 轨迹效率与成本</strong></p>
+<p>质量评测仍可能掩盖严重的摩擦，因为强力的前沿模型常常能从写坏的指令里自己缓过来。也要追踪智能体把活干完时是否够高效：</p>
+<p>工具错误率：每次运行里的非零退出码、4xx 响应、失败的工具 span 等。</p>
+<p>在我们自己的 CLI 技能迭代里，追踪 CLI 错误率抓住了 25% 的幻觉参数率，以及一个「No server URL found」重试循环，出现在 90% 的运行里。两处都用对 SKILL.md 的两行修改修好了。以下均为原文自报。</p>
+<p>2. 走捷径比率：追踪智能体何时抛弃技能推荐的路径（例如从你们的 CLI 退回到原始的 curl，或改去网上搜索）。</p>
+<p>3. Token 成本、轮次、墙钟时间（只统计通过的运行）：这些指标要区分成功与失败的运行（失败的运行往往看起来很便宜，因为智能体早早放弃了）。</p>
+<p>在生产环境里，你还可以追踪路由错误的成本。智能体载入了错误的技能，或漏掉了该用的技能时，多出来的 token、延迟和变差的结果会很快累积起来，也能告诉你哪些路由失败值得先修。</p>
+
+<h3 id="sequence">怎样安排顺序，才不会被指标带跑</h3>
+<p>把路由、轨迹效率和多约束结果评分放在一起看，很容易把评测套件做过头，或者更糟，去优化一个有缺陷的指标。</p>
+<p>首先，确保你在智能体的 traces 里记录了技能使用情况。始终追踪：有哪些技能可用、技能何时被载入上下文、究竟载入了哪些文件。<a href="https://langfuse.com/docs/skill-management/overview" rel="noopener">Langfuse 的技能管理</a>会替你做这件事。</p>
+<p>正如 <a href="https://langfuse.com/academy/evaluate/choosing-what-to-evaluate" rel="noopener">Choosing what to evaluate</a> 和 <a href="https://langfuse.com/blog/2026-06-09-ai-is-eating-ai-engineering" rel="noopener">AI is eating the AI engineering loop</a> 里写的，你的指标集应当从观察智能体 traces 里长出来：</p>
+<ul>
+<li>先读 traces。只是观察智能体怎么做事，你就会学到很多，并对自己希望事情如何发展形成一个判断。</li>
+<li>先加上路由评测。技能如果根本没被载入，其余都是噪音。</li>
+<li>再叠上结果和轨迹评测。这些应当大量受到错误分析结论的启发。</li>
+<li>模型升级时，重新跑一遍「不用技能」的基线。更新的模型会吸收掉较旧的技能，这样你才知道该丢掉什么。</li>
+</ul>
+
+<h2 id="original">英文原文</h2>
+<p class="caption">The original X Article, including the author&#x27;s figures. Obvious typos in the source text are left as they appeared.</p>
+
+<p>Agent skills are great, they enable you to give nuanced instructions to your agent, in a structured way. But when it comes to skills, how do you evaluate them?</p>
+<p>It is tempting to evaluate a skill the same way you evaluate a system prompt. But skills are not prompts, and skill evals are not prompt evals. Let&#x27;s walk through what that means for your skill eval setup.</p>
+
+<h3>Why skill evals are not prompt evals</h3>
+<p>Evaluating an agent skill differs from evaluating a prompt in two fundamental ways:</p>
+<p><strong>1. Progressive disclosure</strong></p>
+<p>Prompts are always immediately in an agent&#x27;s context. A skill, on the other hand, uses progressive disclosure: the agent starts with only the frontmatter in context, and loads SKILL.md (and any other files) only if it deems them useful.</p>
+<p>This means that, unlike for prompts, you can&#x27;t just blindly evaluate assuming the agent was aware of the skill content.</p>
+
+<figure>
+<img src="images/fig-prompt-vs-skill.webp" width="1200" height="802" alt="Diagram comparing a prompt that occupies the agent context across all iterations with a skill that loads frontmatter, then SKILL.md, then a reference file on demand.">
+<figcaption>Original figure. Prompts are always in context; skills are loaded progressively.</figcaption>
+</figure>
+
+<p><strong>2. Agent behavior is (often) more complex</strong></p>
+<p>The decision to put something into a skill implies a that it was too complex to fit everything into one long string that&#x27;s always completely in the agent&#x27;s context.</p>
+<p>Evaluating a skill therefore means evaluating more complex behavior. This shifts the focus to a specific kind of evals.</p>
+
+<h3>Separate skill routing from skill quality</h3>
+<p>Before writing evaluators, you need to separate two questions that often get tangled together:</p>
+<p>Does the agent pick the right skill when left on its own?</p>
+<p>Does the skill itself actually help when the agent uses it?</p>
+<p>This means you will test two things every time you edit your skill:</p>
+
+<table>
+<thead>
+<tr><th>Eval</th><th>Setup</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>Skill routing</strong></td><td>All skills available (check the right skill is picked, with no interference)</td></tr>
+<tr><td><strong>Skill quality (lift)</strong></td><td><code>Forced skill</code> vs. baseline (<code>No skill</code> or previous version)</td></tr>
+</tbody>
+</table>
+
+<p>So how do you evaluate these?</p>
+
+<h3>Evaluating skill routing</h3>
+<p>Routing evals test whether the agent loads the right skill (files) when left on its own.</p>
+<p>To test this, create a dataset where each item pairs a prompt + environment with the skill file that should be loaded into content (as expected_output). When you link skills to traces, loading a skill file into context will be recorded on a trace, so you can use a code-based evaluator to check this.</p>
+
+<figure>
+<img src="images/fig-routing-dataset.webp" width="1200" height="532" alt="Flow diagram: a dataset item with input, metadata and expected output is sent to run agent, producing a trace that a code-based evaluator checks.">
+<figcaption>Original figure. A dataset run is checked against the expected skill file on the trace.</figcaption>
+</figure>
+
+<p><strong>1. Skill-level triggering and coexistence</strong></p>
+<p>First, test whether the frontmatter of the skill is clear enough for the agent to load your skill when it should, and leave it alone when it shouldn&#x27;t.</p>
+<p>This gets harder (and more important) as your skill library grows: every new skill competes for attention, so adding a new skill can change routing behavior for existing skills.</p>
+
+<figure>
+<img src="images/fig-coexistence.webp" width="1199" height="628" alt="An agent connected to many skills. A new Skill I is highlighted, with an extra dashed line suggesting it may also interfere with Skill C.">
+<figcaption>Original figure. A new skill can both add a route and change existing ones.</figcaption>
+</figure>
+
+<p><strong>2. Intra-skill routing (other skill files)</strong></p>
+<p>Larger skills use multiple files and progressive disclosure to keep context size low. For example, our Langfuse skill keeps core rules and a routing index in SKILL.md and delegates workflows to references:</p>
+
+<figure>
+<img src="images/fig-skill-tree.webp" width="1200" height="472" alt="File tree for skills/langfuse, with SKILL.md and a references folder containing setting-up-evals.md, cost-optimization.md and judge-calibration.md.">
+<figcaption>Original figure. The Langfuse skill keeps core rules in SKILL.md and workflows in references.</figcaption>
+</figure>
+
+<p>Loading of these sub-files into context needs to be tested individually. Here&#x27;s an example of 2 items in the dataset we use to test our Langfuse skill:</p>
+
+<figure>
+<img src="images/fig-dataset-items.webp" width="828" height="328" alt="Two dataset rows: a platform-version migration prompt expects v4-project-migration.md; a trace-based error-analysis prompt expects error-analysis.md.">
+<figcaption>Original screenshot. Two items from the author&#x27;s Langfuse skill routing dataset.</figcaption>
+</figure>
+
+<h3>Evaluating skill quality</h3>
+<p>Next to skill routing, also test whether using the skill actually improves your agent.</p>
+<p>To isolate skill quality from routing, force the agent to use the skill during the run, and compare the results against a baseline (either no skill, or the previous version of the skill). This is similar to any form of agent testing in general.</p>
+<p>Once you run these experiments, how do you decide what to evaluate? There isn&#x27;t one true-for-all answer. But there are two categories of eval metrics that we often see when people are evaluating skills:</p>
+<ul>
+<li>outcome &amp; trajectory (quality) metrics</li>
+<li>trajectory efficiency metrics</li>
+</ul>
+<p>Generally, a good starting point for coming to a metric set for your specific agent is the Evaluate section in our academy.</p>
+
+<p><strong>1. Task outcome &amp; trajectory</strong></p>
+<p>Because skills target multi-step work, concrete outcome and trajectory checks often make sense. The exact metrics you&#x27;ll measure come from reading your traces (error analysis) and depend on your use case. Some examples:</p>
+<p>Coding</p>
+<ul>
+<li>does the compile without errors? (outcome)</li>
+<li>does the test suite pass? (outcome)</li>
+<li>expected code patterns (outcome)</li>
+<li>clean workspace, no stray temp files (outcome)</li>
+</ul>
+<p>CLI/API operations</p>
+<ul>
+<li>no collateral writes (outcome)</li>
+<li>tool adherence, no workarounds (trajectory)</li>
+</ul>
+<p>Encoded team workflows</p>
+<ul>
+<li>step order (trajectory)</li>
+<li>output format (outcome)</li>
+</ul>
+<p>Some tips:</p>
+<p>Score per constraint (avoid one monolithic score). Grade concrete sub-checks (builds_cleanly, uses_production_label, no_collateral_writes) so you can immediately see which requirement breaks.</p>
+<p>Pick pass@k vs. pass^k based on user risk. Use pass@k (succeeding at least once in k attempts) for workflows where the agent can iterate. Use pass^k (succeeding across every trial) for actions like production migrations/compliance reviews.</p>
+
+<p><strong>2. Trajectory efficiency &amp; cost</strong></p>
+<p>Quality evals can still hide severe friction, because strong frontier models often recover from broken instructions. Try to track whether your agent gets the job done efficiently as well:</p>
+<p>Tool error rate: non-zero exit codes, 4xx responses, failed tool spans, etc. per run.</p>
+<p>In our own CLI skill iterations, tracking CLI error rate caught a 25% hallucinated-flag rate and a No server URL found retry loop hitting 90% of runs. Both were fixed with two-line edits to SKILL.md.</p>
+<p>2. Workaround rate: Track when the agent abandons the skill&#x27;s recommended path (for example, dropping from your CLI to raw curl, or falling back to web search).</p>
+<p>3. Token cost, turns, and wall-clock time (passing runs only): for these metrics, make a distinction between successful vs. failed runs (failed runs often look cheap because the agent gave up early).</p>
+<p>In production, you can also track the cost of misrouted skills. When an agent loads the wrong skill or misses a needed one, the extra tokens, latency, and degraded outcomes add up quickly and show which routing failures are worth fixing first.</p>
+
+<h3>How to sequence this without Goodharting yourself</h3>
+<p>Looking at routing, trajectory efficiency, and multi-constraint outcome graders together, it is easy to over-engineer your evaluation suite, or worse, optimize against a flawed metric.</p>
+<p>First of all, make sure you are recording skill usage in your agent&#x27;s traces. Always track which skills are available, when a skill gets loaded into context and which files get loaded exactly. Skill management in Langfuse does this for you.</p>
+<p>As covered in Choosing what to evaluate and AI is eating the AI engineering loop, your metric set should emerge from observing your agent&#x27;s traces:</p>
+<ul>
+<li>Start by reading traces. You will learn a lot from just observing how your agent is behaving and form an opinion on how you&#x27;d prefer things to go.</li>
+<li>Add routing evals first. Everything else is noise if the skill never gets loaded.</li>
+<li>Layer in outcome and trajectory evals. These should be heavily inspired by the outcome of your error analysis.</li>
+<li>Re-run your no-skill baseline when models upgrade. Newer models absorb older skills, so you know what to drop.</li>
+</ul>
+
+</main><!-- /za:content -->
+</div>
+<footer class="za-foot">
+<!-- za:foot --><div class="za-foot-orig"><p>译自 Lotte（<a href="https://x.com/lotte_verheyden" rel="noopener">@lotte_verheyden</a>）的 X 长文「How to evaluate an agent skill」。原帖：<a href="https://x.com/lotte_verheyden/status/2127786615129206801" rel="noopener">x.com/lotte_verheyden/status/2127786615129206801</a>。本页为全文中译并附英文原文；封面插画、示意图与界面截图为作者原作。下架请求：<a href="https://github.com/BreakDimbo/zh-blog-mirrors/issues/new?title=Removal%20request">提交 issue</a>。</p></div><!-- /za:foot -->
+<div class="za-foot-std" data-za-gen>
+<p>非官方中文镜像 / 翻译 / 评述，仅供阅读学习；原文与配图版权归原作者及权利人所有。原文：<a href="https://x.com/lotte_verheyden/status/2127786615129206801" rel="noopener">x.com/lotte_verheyden/status/2127786615129206801</a>。如需删除，请 <a href="https://github.com/BreakDimbo/zh-blog-mirrors/issues/new?title=Removal%20request">提交移除请求</a>。</p>
+<p><span class="mark">zh-blog-mirrors</span> · <a href="../">返回文库首页</a> · <a href="https://github.com/BreakDimbo/zh-blog-mirrors">GitHub</a></p>
+</div>
+</footer>
+</div>
+</body>
+</html>
