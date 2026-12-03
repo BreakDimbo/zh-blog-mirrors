@@ -12,6 +12,8 @@ EVERY NEW entries.json ENTRY NEEDS (besides slug/title/desc/date/type/source/...
              "一天修好你的人生"。
   "summary": 一句话简介（≤ 28 字左右），用于悬停标签卡、盒面和搜索。例："把 TDD 等工程纪律写成 Agent Skill，配确定性质量门"。
 Optional:
+  "shelf":   强制指定所在书架（projects / essays / howto / works / sites / more）；一般不用写，书架按 kind 自动归类
+             （见 tools/build_hub_shelf.py 里的 SHELVES；新的 kind 请加到那里，否则落在“其他”架并打印提示）。
   "kind":    书背底部小标签，2 字：项目/长文/教程/画廊/站点/作品/合集/课程/笔记/工具/产品/论文/资讯/提示词。
   "by":      书背小字署名（如 "@kaomei"、"Anthropic"）；缺省时从 source 推断。
 Missing spine/summary fall back to a derived short title / desc and print a warning; see the

@@ -21,7 +21,9 @@ Spine / preview fields in entries.json (see also the note at the top of tools/bu
            no hooks/questions, no trailing '…'. Missing -> derived from the title (with a warning).
   summary  REQUIRED for new entries. One line (<= ~28 characters) shown in the hover card under the title.
            Missing -> first clause of desc (with a warning).
-  kind     optional, 2-3 chars, what the thing is: 项目 / 长文 / 教程 / 画廊 / 站点 / 作品 / 合集 / 课程 /
+  shelf    optional: force the shelf ("按类别" row + filter chip) of an entry. One of the ids in SHELVES below
+           (projects / essays / howto / works / sites / more). Normally NOT needed: the shelf follows `kind`.
+  kind     optional (but it decides the shelf), 2-3 chars, what the thing is: 项目 / 长文 / 教程 / 画廊 / 站点 / 作品 / 合集 / 课程 /
            笔记 / 工具 / 产品 / 论文 / 资讯 / 提示词. Missing -> derived from type.
   by       optional, short credit in small type on the spine (e.g. '@voidJan', 'Anthropic').
            Missing -> first @handle in source, else the GitHub owner, else the first segment of source."""
@@ -206,6 +208,38 @@ def build_textures(force=False):
 if _HAVE_TEX:
     build_textures(force='--textures' in sys.argv)
 
+# ---------- shelf categories ("按类别" shelves + filter chips) ----------
+# A shelf answers "what is on it?", so the shelves follow each entry's `kind` (the two-character word printed on the
+# cassette spine), not the legacy `type` (which describes how the page was handled -- 导读 / 全文镜像 / 翻译 ... --
+# and had grown to 17 overlapping values). New entries need no extra field: their `kind` decides the shelf.
+#   - an entry may force a shelf with an optional  "shelf": "<id>"  in entries.json (ids below);
+#   - an unknown / missing `kind` lands on the last shelf 'more' instead of breaking the build (a note is printed).
+# Shelves keep this order; an empty shelf is not drawn. `en` is the small English sub-label, `desc` the one-line
+# note printed under the shelf name (keep it <= ~24 Chinese characters).
+SHELVES = [
+    {'id': 'projects', 'name': '项目与工具', 'en': 'Projects & Tools', 'desc': '开源仓库、工具与产品的中文导读。',
+     'kinds': ['项目', '工具', '产品']},
+    {'id': 'essays', 'name': '长文与研究', 'en': 'Essays & Research', 'desc': '作者长文的中译与照录，兼收论文、资讯与演讲。',
+     'kinds': ['长文', '论文', '研究', '综述', '资讯', '演讲', '评测', '验证', '笔记', '导读', '文档']},
+    {'id': 'howto', 'name': '教程与方法', 'en': 'Tutorials & Methods', 'desc': '手把手的做法、提示词方法与课程笔记。',
+     'kinds': ['教程', '方法', '课程', '提示词']},
+    {'id': 'works', 'name': '作品与演示', 'en': 'Works & Demos', 'desc': '可以直接打开来看的创作、动效与短片。',
+     'kinds': ['作品', '演示', '短片']},
+    {'id': 'sites', 'name': '站点与资源', 'en': 'Sites & Resources', 'desc': '值得收藏的站点、素材库、合集与画廊。',
+     'kinds': ['站点', '资源', '合集', '画廊', '数据']},
+    {'id': 'more', 'name': '其他', 'en': 'More', 'desc': '暂未归入以上分类的收录。', 'kinds': []},
+]
+KIND_SHELF = {k: sh['id'] for sh in SHELVES for k in sh['kinds']}
+SHELF_IDS = {sh['id'] for sh in SHELVES}
+
+def shelf_of(e, kind):
+    sid = (e.get('shelf') or '').strip()
+    if sid in SHELF_IDS:
+        return sid
+    if sid:
+        print(f'warning: {e["slug"]} has unknown "shelf": "{sid}" (use one of {sorted(SHELF_IDS)}); falling back to its kind', file=sys.stderr)
+    return KIND_SHELF.get(kind, 'more')
+
 ORDER = {e['slug']: n + 1 for n, e in enumerate(sorted(E, key=lambda x: (x['date'], x['slug'])))}
 data, missing = [], []
 for e in E:
@@ -230,31 +264,26 @@ for e in E:
         'col': col, 'lt': light, 'v': seed % 3, 'f': bool(e.get('featured')),
         'sp': sp, 'sv': svlen(sp), 'sm': summary_of(e), 'k': e.get('kind') or KIND_OF_TYPE.get(e['type'], e['type'][:2]),
         'by': by_of(e), 'no': ORDER[e['slug']], 'pp': paper_tone(seed),
+        'cat': shelf_of(e, e.get('kind') or KIND_OF_TYPE.get(e['type'], e['type'][:2])),
         'sk': round(((seed >> 11) % 11 - 5) * 0.09, 2), 'wo': (seed >> 15) % 128, 'pv': (seed >> 19) % 3,
     })
 if missing:
     print(f'note: {len(missing)} entr{"y" if len(missing) == 1 else "ies"} without spine/summary (derived fallback used): '
           + ', '.join(missing) + ' -- please add "spine" and "summary" to entries.json', file=sys.stderr)
 
-types = []
-for e in E:
-    if e['type'] not in types:
-        types.append(e['type'])
-counts = {t: sum(1 for e in E if e['type'] == t) for t in types}
-types.sort(key=lambda t: -counts[t])
-# shelves for the 'by type' grouping: small categories (< 5 tapes) share one shelf, separated by a bookend
-shelves, small = [], []
-for t in types:
-    (small if counts[t] < 5 else shelves).append(t)
-shelves = [[t] for t in shelves] + ([small] if small else [])
+counts = {sh['id']: sum(1 for d in data if d['cat'] == sh['id']) for sh in SHELVES}
+shelves = [dict(id=sh['id'], name=sh['name'], en=sh['en'], desc=sh['desc'], n=counts[sh['id']]) for sh in SHELVES if counts[sh['id']]]
+if counts['more']:
+    print('note: kinds without a shelf (put on 其他): ' + ', '.join(sorted({d['k'] for d in data if d['cat'] == 'more'}))
+          + ' -- add them to SHELVES in tools/build_hub_shelf.py or set "shelf" on the entry', file=sys.stderr)
 
 def list_item(e):
     return (f'<li data-s="{esc(e["slug"])}"><a href="{P}{esc(e["slug"])}/"><time datetime="{e["date"]}">{e["date"].replace("-", ".")}</time>'
             f'<span class="lt">{esc(e["title"])}</span><span class="lm">{esc(e["type"])} · {esc(e.get("source", ""))}</span></a></li>')
 
 chips = '<button type="button" data-f="" aria-pressed="true">全部<sup>%d</sup></button>' % len(E) + ''.join(
-    f'<button type="button" data-f="{esc(t)}" aria-pressed="false">{esc(t)}<sup>{counts[t]}</sup></button>' for t in types)
-payload = json.dumps({'items': data, 'types': types, 'shelves': shelves}, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+    f'<button type="button" data-f="{sh["id"]}" aria-pressed="false">{esc(sh["name"])}<sup>{sh["n"]}</sup></button>' for sh in shelves)
+payload = json.dumps({'items': data, 'shelves': shelves}, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 
 TITLE = '录像带书店 · Tape Store'
 DESC = '精选海外技术与创作长文的中文镜像、翻译、导读与评述，长期托管于 GitHub Pages。'

@@ -76,13 +76,35 @@ h1 em{font:italic 400 .56em/1 var(--latin);color:var(--mute);letter-spacing:.01e
 /* ---------- shelves: wall, board, light ---------- */
 .shelves{padding:8px 0 0}
 .shelf{margin:clamp(34px,4.4vw,56px) 0 0}
-.sh{display:flex;align-items:baseline;gap:14px;margin:0 0 16px}
-.sh .no{font:italic 400 17px/1 var(--latin);color:var(--mute);min-width:1.6em}
-.sh h2{font:600 19px/1.2 var(--serif);margin:0;letter-spacing:.06em}
-.sh .cnt{font-size:12px;color:var(--mute);letter-spacing:.08em}
-.sh .arr{margin-left:auto;display:flex;gap:6px}
-.sh .arr button{appearance:none;background:none;border:1px solid var(--rule);border-radius:999px;width:30px;height:30px;color:var(--mute);cursor:pointer;transition:color .3s,border-color .3s,transform .5s var(--ease)}
-.sh .arr button:hover{color:var(--ink);border-color:var(--mute)}.sh .arr button:active{transform:scale(.94)}
+/* shelf heading. NB: class `.shh`, not `.sh` -- `.sh` is the cassette's shading layer (`.sh,.sl{opacity:0}` below),
+   which used to hide this heading (name, count, arrows) entirely. */
+.shh{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:baseline;column-gap:14px;margin:0 0 14px}
+.shh .no{font:italic 400 19px/1 var(--latin);color:var(--acc);min-width:1.7em;font-variant-numeric:lining-nums}
+.shh .ti{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;min-width:0}
+.shh h2{font:600 20px/1.25 var(--serif);margin:0;letter-spacing:.06em}
+.shh .en{font:italic 400 15.5px/1 var(--latin);color:var(--mute);letter-spacing:.01em}
+.shh .cnt{font-size:12px;color:var(--mute);letter-spacing:.08em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.shh .note{grid-column:2 / -1;margin:5px 0 0;font:400 13px/1.7 var(--serif);color:var(--mute);letter-spacing:.03em}
+.shh .arr{margin-left:6px;display:flex;gap:6px;align-self:center}
+.shh .arr button{appearance:none;background:none;border:1px solid var(--rule);border-radius:999px;width:30px;height:30px;color:var(--mute);cursor:pointer;transition:color .3s,border-color .3s,transform .5s var(--ease)}
+.shh .arr button:hover{color:var(--ink);border-color:var(--mute)}.shh .arr button:active{transform:scale(.94)}
+/* shelf-edge label: a paper card in a thin steel clip, hung on the front of the glass plate (same paper, ink and
+   dimming as the spine labels). It belongs to the shelf, not to the row, so it stays put while the row scrolls.
+   Static light only: contact shadow below the card, a lit top arris on the clip -- nothing glows or reacts to hover. */
+.plate{position:absolute;z-index:3;left:max(18px,calc(48px - 6px));top:calc(100% - 7px);height:30px;display:flex;align-items:center;gap:9px;padding:0 13px 0 11px;margin:0;pointer-events:none;color:#3a332b;white-space:nowrap;
+ transform-origin:14px 0;border-radius:0 0 1.5px 1.5px;
+ background:url(%%TEX%%paper.webp) 30px 6px/128px,#ece4d3;background-blend-mode:multiply;
+ box-shadow:0 0 0 .5px rgba(58,51,43,.28),0 1px 1.5px rgba(0,0,0,.16),3px 9px 12px -8px var(--shadow)}
+.plate::before{content:"";position:absolute;left:-1px;right:-1px;top:0;height:7px;border-radius:1px;
+ background:linear-gradient(180deg,var(--ge0) 0,var(--ge1) 1px,var(--ge3) 60%,var(--ge5) 100%);box-shadow:0 1px 1.5px rgba(0,0,0,.22)}
+.plate::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(160deg,rgba(255,252,244,.32),rgba(255,252,244,.08)),var(--labdim)}
+.plate>*{position:relative;z-index:1}
+.plate b{font:italic 400 15px/1 var(--latin);color:#7a5f33;min-width:1.2em;margin-top:6px}
+.plate i{font:600 13.5px/1 var(--serif);font-style:normal;letter-spacing:.1em;margin-top:6px}
+.plate em{font:500 10.5px/1 var(--sans);font-style:normal;letter-spacing:.08em;color:#6d6356;margin-top:6px;padding-left:9px;border-left:.5px solid rgba(58,51,43,.4);font-variant-numeric:tabular-nums}
+.js .plate{opacity:0}
+.js .plate.on{opacity:1;animation:plate-hang 1.5s cubic-bezier(.25,.8,.3,1) .35s both}
+@keyframes plate-hang{0%{opacity:0;transform:translate3d(0,-5px,0) rotate(-2.6deg)}18%{opacity:1}42%{transform:rotate(1.1deg)}68%{transform:rotate(-.4deg)}100%{opacity:1;transform:none}}
 /* ---------- glass shelf r2: one thick low-iron float-glass plate, floating in the paper ----------
    No back pane, no frosted box: the books stand on the plate in the page itself (Apple HIG: glass is not for the
    content layer -- the shelf is an OBJECT made of glass, not a UI panel). Every layer is a static gradient, no
@@ -281,19 +303,20 @@ footer a{border-bottom:1px solid var(--rule);transition:color .3s,border-color .
 footer .mark{font:italic 400 18px/1 var(--latin);text-align:right}
 footer .pv{display:block;margin-top:10px;font:italic 400 14px/1.6 var(--latin)}
 @media (max-width:980px){header.hero{grid-template-columns:1fr;align-items:start}.today{max-width:560px}}
-@media (max-width:720px){:root{--S:44px;--H:226px;--C:140px;--PT:56px;--LH:125px}
+@media (max-width:720px){.shh{grid-template-columns:auto minmax(0,1fr) auto;column-gap:10px}.shh h2{font-size:18px}.shh .en{font-size:14.5px}.shh .note{font-size:12.5px}.plate{left:20px;height:28px;gap:7px;padding:0 11px 0 9px}.plate i{font-size:12.5px}
+:root{--S:44px;--H:226px;--C:140px;--PT:56px;--LH:125px}
  header.hero{padding:30px 0 22px;gap:24px}.intro{font-size:14.5px;margin-top:14px}.eyebrow{margin-bottom:16px}.howto{margin-top:12px;font-size:14px}
  .td-l a{padding:10px 0 9px}.td-t{font-size:15px}.td-s{font-size:13px}
  :root{--GT:12px;--GE:14px;--GB:8px;--GI:6px}
  .bar{position:static;gap:12px}.bar .l,.bar .r{width:100%}.seg{padding-right:0;border-right:0;width:100%}.search{width:auto;flex:1}
- .track{padding:var(--PT) 24px 0;height:calc(var(--H) + var(--PT));-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%)}.sh .arr{display:none}
+ .track{padding:var(--PT) 24px 0;height:calc(var(--H) + var(--PT));-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%)}.shh .arr{display:none}
  .sp{padding:11px 0 9px}.sp .au{display:none}.sp .lb{width:calc(100% - 11px)}.tape.v1 .sp .lb{width:calc(100% - 12px)}.cv .ct{font-size:11.5px}.peek{display:none}
  .bookend{height:150px}.bookend.div{height:120px}.stack{width:140px;transform:scale(.82);transform-origin:0 100%;margin-right:-30px}.card{width:100px;height:128px}
  .case-in{grid-template-columns:1fr;gap:22px}.case-fig{margin:0 0 0 12px}
  footer{grid-template-columns:1fr}footer .mark{text-align:left}h1 em{display:block;margin:12px 0 0}
  .flat a{grid-template-columns:1fr}.flat time{grid-row:auto}}
 @media (hover:none){.howto .k{display:none}}@media (hover:none) and (pointer:coarse){.peek{display:none}}@media (hover:hover){.howto .t{display:none}}
-@media (prefers-reduced-motion:reduce){*,*::after,*::before{transition:none!important;animation:none!important}.js .rise{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::after,*::before{transition:none!important;animation:none!important}.js .rise{opacity:1;transform:none}.js .plate{opacity:1}}
 /* ink-fish (vendored in assets/ink-fish, mounted at the end of the script): the pond is fixed to the viewport
    under all content; its ink follows the page's --ink (light / dark / data-theme) */
 body{--ink-fish-ink:var(--ink)}
@@ -361,7 +384,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
 function clamp(v,a,b){return v<a?a:v>b?b:v}
 function f(n){return Math.round(n*100)/100}
 function pad(n){return ('00'+n).slice(-3)}
-IT.forEach(function(e,i){e.i=i;e.text=(e.sp+' '+e.sm+' '+e.k+' '+e.by+' '+e.t+' '+e.sub+' '+e.desc+' '+e.src+' '+e.ty).toLowerCase()});
+IT.forEach(function(e,i){e.i=i;e.text=(e.sp+' '+e.sm+' '+e.k+' '+e.by+' '+e.t+' '+e.sub+' '+e.desc+' '+e.src+' '+e.ty+' '+SH(e.cat).name).toLowerCase()});
 
 /* ---------- damped springs (semi-implicit Euler, fixed 8ms substeps), rAF only while something moves ---------- */
 var SP={hover:[200,25],leave:[175,23.5],pull:[150,19.5],turn:[118,15.5],back:[205,19],part:[180,23],enter:[112,17],snap:[150,24],ui:[170,22],out:[300,32],ptr:[70,15.5]};
@@ -444,15 +467,18 @@ function tape(e){var md=e.d.slice(5).replace('-','.');
      :'<span class="fc cv pc">'+poster(e)+'<i class="sh"></i></span>')+
  '<span class="fc sp"><i class="sk"></i><i class="dt">'+md+'</i><b class="lb"><span class="tt">'+esc(e.sp)+'</span>'+(e.by?'<span class="au">'+esc(e.by)+'</span>':'')+'</b><i class="mk">'+esc(e.k||MK[e.ty]||e.ty.charAt(0))+'</i><i class="oc l"></i><i class="oc r"></i><i class="sl"></i><i class="sh"></i></span>'+
  '</span></button>'}
+var MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function SH(id){return D.shelves.filter(function(x){return x.id===id})[0]||{name:'',en:'',desc:''}}
 function groups(){var g=[],m={};
- if(group==='type'){(D.shelves||D.types.map(function(t){return [t]})).forEach(function(ts){g.push({name:ts.join(' · '),parts:ts.map(function(t){return {ty:t,items:IT.filter(function(e){return e.ty===t})}})})})}
- else{IT.forEach(function(e){var k=e.d.slice(0,7);if(!m[k]){m[k]={name:+k.slice(0,4)+' 年 '+(+k.slice(5))+' 月',parts:[{items:[]}]};g.push(m[k])}m[k].parts[0].items.push(e)})}
+ if(group==='type'){D.shelves.forEach(function(sh){g.push({name:sh.name,en:sh.en,desc:sh.desc,parts:[{items:IT.filter(function(e){return e.cat===sh.id})}]})})}
+ else{IT.forEach(function(e){var k=e.d.slice(0,7);if(!m[k]){m[k]={name:+k.slice(0,4)+' 年 '+(+k.slice(5))+' 月',en:MON[+k.slice(5)-1]+' '+k.slice(0,4),desc:'',parts:[{items:[]}]};g.push(m[k])}m[k].parts[0].items.push(e)})}
  g.forEach(function(x){x.n=x.parts.reduce(function(a,p){return a+p.items.length},0)});return g}
 function shelfHTML(g,n){var body=g.parts.map(function(p,k){return (k?'<span class="slot bookend div" data-g="'+k+'" aria-hidden="true"><i class="ty">'+esc(p.ty)+'</i></span>':'')+p.items.map(function(e){return tape(e).replace('class="tape slot','data-g="'+k+'" class="tape slot')}).join('')}).join('')+
  '<span class="slot bookend" aria-hidden="true"></span>'+
- (g.n<14?'<span class="slot stack" aria-hidden="true"><i></i><i></i><i></i></span><span class="slot card" aria-hidden="true"><span class="in"><b>'+(ROMAN[n]||n+1)+'</b><span>'+esc(g.name)+'</span><em>shelf '+(NUM[n]||n+1)+'</em></span></span>':'');
- return '<section class="shelf" aria-labelledby="sh-'+n+'"><div class="sh"><span class="no" aria-hidden="true">'+(ROMAN[n]||n+1)+'</span><h2 id="sh-'+n+'">'+esc(g.name)+'</h2><span class="cnt"><span class="c">'+g.n+'</span> 卷</span><span class="arr"><button type="button" data-d="-1" aria-label="向左翻">←</button><button type="button" data-d="1" aria-label="向右翻">→</button></span></div>'+
- '<div class="unit"><div class="track" role="group" aria-label="'+esc(g.name)+'">'+body+'</div><div class="board"></div><div class="ledge"></div><div class="peek" aria-hidden="true"><span class="pc"><b></b><span></span></span></div></div></section>'}
+ (g.n<14?'<span class="slot stack" aria-hidden="true"><i></i><i></i><i></i></span><span class="slot card" aria-hidden="true"><span class="in"><b>'+(ROMAN[n]||n+1)+'</b><span>'+esc(g.name)+'</span><em>'+esc(g.en||'shelf '+(NUM[n]||n+1))+'</em></span></span>':'');
+ return '<section class="shelf" aria-labelledby="sh-'+n+'"><div class="shh"><span class="no" aria-hidden="true">'+(ROMAN[n]||n+1)+'</span><div class="ti"><h2 id="sh-'+n+'">'+esc(g.name)+'</h2><span class="en" lang="en">'+esc(g.en||'')+'</span></div><span class="cnt"><span class="c">'+g.n+'</span> 卷</span><span class="arr"><button type="button" data-d="-1" aria-label="向左翻：'+esc(g.name)+'">←</button><button type="button" data-d="1" aria-label="向右翻：'+esc(g.name)+'">→</button></span>'+(g.desc?'<p class="note">'+esc(g.desc)+'</p>':'')+'</div>'+
+ '<div class="unit"><div class="track" role="group" aria-label="'+esc(g.name+'，共 '+g.n+' 卷')+'">'+body+'</div><div class="board"></div><div class="ledge"></div><div class="plate" aria-hidden="true"><b>'+(ROMAN[n]||n+1)+'</b><i>'+esc(g.name)+'</i><em><span class="c">'+g.n+'</span> 卷</em></div><div class="peek" aria-hidden="true"><span class="pc"><b></b><span></span></span></div></div></section>'}
+
 
 /* ---------- first appearance: the books are placed on the shelf, one by one, from its right end ----------
    Each visible slot (in shelf order) starts just past the track's visible right edge and is slid left into its
@@ -544,6 +570,8 @@ function bindDrag(tr){var el=tr.el,st=null;
 doc.addEventListener('click',function(e){if(performance.now()-suppress<80&&e.target.closest('.track')){e.stopPropagation();e.preventDefault()}},true);
 
 /* ---------- render / filter ---------- */
+/* the shelf-edge label hangs itself once, the first time it scrolls into view */
+var pio='IntersectionObserver' in W?new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('on');pio.unobserve(en.target)}})},{threshold:.6}):null;
 function render(){var keep=pulled&&IT[+pulled.dataset.i];closeCase(true,true);
  shelvesEl.parentNode.insertBefore(caseEl,shelvesEl.nextSibling);
  if(io)tracks.forEach(function(tr){io.unobserve(tr.el.parentNode)});
@@ -551,7 +579,7 @@ function render(){var keep=pulled&&IT[+pulled.dataset.i];closeCase(true,true);
  tracks=$$('.track',shelvesEl).map(function(el){return new Track(el)});placed=true;
  apply(true);measure();
  tracks.forEach(function(tr){tr.slots.forEach(function(s){if(s.T){if(!tr.seen)s.b.p.o=0;wTape(s.b)}else{if(!tr.seen)s.b.p.o=0;wProp(s.b)}});if(io)io.observe(tr.el.parentNode)});
- fitSpines();if(keep)pull(tapeOf(keep.s),true)}
+ fitSpines();$$('.plate',shelvesEl).forEach(function(p){if(pio)pio.observe(p);else p.classList.add('on')});if(keep)pull(tapeOf(keep.s),true)}
 /* safety net for the CSS font fit: if a spine topic still overflows its label (font metrics differ per
    platform), shrink just that one; never ellipsize -- long topics should be shortened in entries.json */
 function fitSpines(){$$('.tape:not([hidden]) .tt',shelvesEl).forEach(function(x){x.style.fontSize='';var c=x.clientHeight,s=x.scrollHeight;
@@ -561,12 +589,12 @@ function load(t){var im=$('.im[data-src]',t);if(im&&!im.firstChild){var g=new Im
 function visibleTapes(tr){return $$('.tape',tr).filter(function(t){return !t.hidden})}
 function rove(tr,t){$$('.tape',tr).forEach(function(x){x.tabIndex=x===t?0:-1})}
 function apply(first){var s=q.value.trim().toLowerCase(),n=0,old=[];
- IT.forEach(function(e){e.ok=(!filt||e.ty===filt)&&(!s||e.text.indexOf(s)>-1);if(e.ok)n++});
+ IT.forEach(function(e){e.ok=(!filt||e.cat===filt)&&(!s||e.text.indexOf(s)>-1);if(e.ok)n++});
  tracks.forEach(function(tr){tr.slots.forEach(function(x){old.push([x,x.el.hidden,x.ol])})});
  tracks.forEach(function(tr){var cnt={};
   tr.slots.forEach(function(x){if(x.T){x.el.hidden=!IT[+x.el.dataset.i].ok;if(!x.el.hidden)cnt[x.g]=(cnt[x.g]||0)+1}});
   tr.slots.forEach(function(x){if(x.div){var a=0,b=0;for(var k in cnt){if(+k<x.g)a+=cnt[k];else b+=cnt[k]}x.el.hidden=!(a&&b)}});
-  var sh=tr.el.closest('.shelf'),v=visibleTapes(tr.el);sh.hidden=!v.length;$('.c',sh).textContent=v.length;
+  var sh=tr.el.closest('.shelf'),v=visibleTapes(tr.el);sh.hidden=!v.length;$$('.c',sh).forEach(function(c){c.textContent=v.length});
   var cur=$('.tape[tabindex="0"]',tr.el);if(!cur||cur.hidden)rove(tr.el,v[0])});
  $$('#flat li').forEach(function(li){var e=IT.filter(function(x){return x.s===li.dataset.s})[0];li.hidden=!(e&&e.ok)});
  emptyEl.hidden=n>0;if(pulled&&pulled.hidden)closeCase();
