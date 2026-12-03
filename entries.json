@@ -1,5 +1,20 @@
 [
   {
+    "slug": "wrong-nebula-forma",
+    "title": "「Forma」：给智能体用的纯 Rust 无头三维建模引擎",
+    "desc": "wrong-nebula/forma 项目导读：用纯 Rust 写成、给智能体用的无头三维建模引擎，提供 Forma-Pipe 语言、命令行、WASM 和 MCP。仓库为 GPL-3.0-or-later（LICENSE 为 GNU GPLv3 正文，2026-12-03 核对）。本页为项目导读，附录为 README 全文中译、英文原文与 LICENSE 原文。封面为字标，并转载仓库 README 配图。体积、耗时、通过率等数字均为原文自报；仓库简介与题图仍写 1.2 MB，正文则写原生约 1.7–1.8 MB。",
+    "description": "给智能体用的纯 Rust 无头三维建模引擎，提供 CLI、WASM 和 MCP。仓库 GPL-3.0-or-later。导读 + README 中译。体积与评测为原文自报。",
+    "source": "GitHub · wrong-nebula/forma（GPL-3.0-or-later）",
+    "date": "2026-12-03",
+    "type": "导读 + README 中译",
+    "subtitle": "wrong-nebula/forma · 导读 + README 全文中译",
+    "original_url": "https://github.com/wrong-nebula/forma",
+    "spine": "轻量三维建模引擎",
+    "summary": "用纯 Rust 做成给智能体用的无头三维建模引擎",
+    "kind": "项目",
+    "by": "wrong-nebula"
+  },
+  {
     "slug": "mattshumer-something-big-is-happening",
     "title": "「Something Big Is Happening」：有件大事正在发生",
     "desc": "Matt Shumer（@mattshumer_）于 2026-02-11 00:16（新加坡时间，UTC+8）在 X 发布长文《Something Big Is Happening》。他认为眼下还处在「这未免说得太夸张了」的阶段，但变化可能比新冠疫情更大；并自报自己已经不必再做岗位里的技术工作。作者本人长文全文中译并附英文原文。本页不转载原文封面图，封面为字标。文中关于模型能力、评测数据、岗位预测与引用他人的说法，均为原文自报。未见开放许可。作者亦在 https://shumer.dev/something-big-is-happening 发布同题文本（页面标注日期为 2026-02-09）。",

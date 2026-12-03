@@ -1,0 +1,1592 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>「Forma」：给智能体用的纯 Rust 无头三维建模引擎</title>
+<meta name="description" content="wrong-nebula/forma 项目导读：纯 Rust 无头三维建模引擎，提供 Forma-Pipe 语言、命令行、WASM 和 MCP。仓库为 GPL-3.0-or-later。本页为项目导读，附录为 README 全文中译、英文原文与 LICENSE 原文。封面为字标。体积、耗时、通过率等数字均为原文自报。">
+<meta property="og:title" content="「Forma」：给智能体用的纯 Rust 无头三维建模引擎">
+<meta property="og:description" content="纯 Rust 无头三维建模引擎，给智能体用 CLI、WASM 和 MCP。仓库 GPL-3.0-or-later。导读 + README 中译。">
+<meta property="og:image" content="images/cover.webp">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600&family=Cormorant+Garamond:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/article.css"><script defer src="../assets/article.js"></script>
+
+<!-- zbm-nav:head --><link rel="stylesheet" href="../assets/nav.css"><script defer src="../assets/nav.js"></script><!-- /zbm-nav:head -->
+<!-- re:head --><script>(function(d){var r=d.documentElement,q=location.search,on=/[?&]re=on\b/.test(q),off=/[?&]re=off\b/.test(q);if(!off)on=true;try{var t=localStorage.getItem("zbm-theme");if(t==="light"||t==="dark")r.setAttribute("data-theme",t);localStorage.removeItem("zbm-re");if(/[?&]re=on\b/.test(q))localStorage.removeItem("zbm-re2");else if(off)localStorage.setItem("zbm-re2","off");else on=localStorage.getItem("zbm-re2")!=="off"}catch(e){}if(!("noModule" in d.createElement("script")))on=false;r.setAttribute("data-re",on?"on":"off");if(!on)return;var b="../assets/reading-effect/",l=d.createElement("link");l.rel="stylesheet";l.setAttribute("blocking","render");l.href=b+"reading-effect.css";d.head.appendChild(l);var m=d.createElement("script");m.type="module";m.src=b+"reading-effect.js";d.head.appendChild(m);r.classList.add("re-js");setTimeout(function(){if(!r.classList.contains("re-ready"))r.classList.remove("re-js")},8000)})(document)</script><!-- /re:head -->
+</head>
+<body class="za">
+<!-- zbm-nav --><a class="zbm-nav" data-zbm-nav href="../" aria-label="返回录像带书店首页"><span class="zbm-arrow" aria-hidden="true">←</span><span>录像带书店</span></a><!-- /zbm-nav -->
+<!-- za:article v1 -->
+<div class="za-page">
+<header class="za-head">
+<p class="za-kicker" data-za-gen><span>导读 + README 中译</span><time datetime="2026-12-03">2026.12.03</time></p>
+<h1 class="za-title">「Forma」：给智能体用的纯 Rust 无头三维建模引擎</h1>
+<p class="za-sub" lang="en" data-za-gen>wrong-nebula/forma · 导读 + README 全文中译</p>
+<p class="za-meta" data-za-gen><span>来源 · GitHub · wrong-nebula/forma（GPL-3.0-or-later）</span><span>收录 · 2026-12-03</span><span><a href="https://github.com/wrong-nebula/forma" rel="noopener">查看原文 ↗</a></span></p>
+<!-- za:origin --><div class="za-origin"><p class="source">作者：wrong-nebula · 仓库：<a href="https://github.com/wrong-nebula/forma" rel="noopener">wrong-nebula/forma</a>（<a href="https://github.com/wrong-nebula/forma/blob/main/LICENSE" rel="noopener">GPL-3.0-or-later</a>，LICENSE 为 GNU GPLv3 文本） · 核对：2026-12-03（新加坡时间） · <a href="https://github.com/BreakDimbo/zh-blog-mirrors/issues/new?title=Removal%20request">移除请求</a></p></div><!-- /za:origin -->
+</header>
+<div class="za-layout"><aside class="za-toc" data-za-gen hidden></aside>
+<!-- za:content --><main class="za-content">
+
+<p class="lede">Forma 是 <a href="https://github.com/wrong-nebula/forma" rel="noopener">wrong-nebula/forma</a> 里的一套纯 Rust 无头三维建模引擎，面向要做零件、做布尔、再导出网格的人工智能智能体。它提供命令行、WebAssembly 包（npm 上的 <code>forma-3d</code>）和 MCP 服务，并用一种叫 <code>Forma-Pipe</code> 的声明式管线语言来写模型。仓库以 GPL-3.0-or-later 许可发布，工作区版本为 <code>0.4.2</code>。</p>
+
+<div class="notice"><strong>版权说明：</strong>仓库以 GNU 通用公共许可证第 3 版或任何更新的版本（<code>GPL-3.0-or-later</code>）发布。本页为项目导读，附录为 README 全文中译、英文原文，以及 LICENSE 原文。封面为字标；文中插图来自仓库 README 的配图。未使用第三方人物照片。</div>
+
+<figure>
+<img class="cover" src="images/cover.webp" width="1600" height="900" alt="浅米色底上的字标封面：左侧一个很大的衬线汉字「形」，右侧写着「给智能体用的轻量三维建模引擎」，并列出 Forma-Pipe、纯 Rust 网格内核与 MCP、以及 GPL-3.0-or-later。">
+<figcaption>字标封面。本页未使用人物照片。</figcaption>
+</figure>
+
+<nav class="toc"><strong>目录</strong><ol>
+<li><a href="#what">这是什么</a></li>
+<li><a href="#agents">给智能体怎么用</a></li>
+<li><a href="#structure">仓库怎么组织</a></li>
+<li><a href="#benchmarks">评测数字</a></li>
+<li><a href="#license-note">许可与版本</a></li>
+<li><a href="#related">相关阅读</a></li>
+<li><a href="#readme-zh">附录 A：README 全文中译</a></li>
+<li><a href="#readme-en">附录 B：README 英文原文</a></li>
+<li><a href="#license">附录 C：LICENSE（GNU GPLv3）原文</a></li>
+</ol></nav>
+
+<h2 id="what">这是什么</h2>
+<p>README 把 Forma 写成一套给智能体用的无头三维多面体建模引擎：用一个纯 Rust 程序，去承担无头 Blender 里网格建模、布尔运算和工作室预览这一段工作。它不是对 Blender 的逐行重写，也没有把角色绑定、动画或整套 PBR / EEVEE 级渲染放进核心；这些被明确划到配套应用里。</p>
+<p>模型用 <code>Forma-Pipe</code> 来写，例如 <code>box | bevel | shell | cut</code>。选择边和面时，用的是 <code>vertical</code>、<code>top_rim</code> 这类语义名称，而不是整数顶点序号。内核按 README 的说法是双精度多面体网格，默认做严格的流形检查；导出包括 <code>.glb</code>、<code>.step</code>、<code>.3mf</code>、<code>.stl</code>、<code>.obj</code>、<code>.svg</code> 和 <code>.png</code>。<code>.step</code> 被写成「由平面片组成的水密实体，没有解析圆柱或 NURBS」。GitHub 仓库简介里把它称作 “B-rep modeling engine”，与 README 所用的 “polyhedral mesh”（多面体网格）并不完全是同一套说法。</p>
+<p>内置的工作室渲染器按 README 的说明可以一次输出前视、右视、俯视和轴测四个视图，不需要 GPU；另外还有带尺寸标注的 SVG 工程蓝图。</p>
+<figure>
+<img src="images/hero.webp" width="1280" height="720" alt="仓库 README 题图：左侧对比无头 Blender 与 Forma-Pipe 写法兰盘的方式，右侧是六件 Forma 生成的零件预览。">
+<figcaption>仓库 README 题图。图中横幅仍写 1.2 MB，与正文里的体积说法不一致；图中数字均为原文自报。</figcaption>
+</figure>
+
+<h2 id="agents">给智能体怎么用</h2>
+<p>README 列出四条入口：MCP、命令行、仓库根目录的 <code>SKILL.md</code>，以及 <code>grammar/forma_pipe.gbnf</code> 约束解码。MCP 服务暴露四个工具：<code>eval</code>、<code>inspect</code>、<code>tx</code>、<code>export</code>。作者把这四个工具的模式合计写成 789 个 <code>o200k</code> 词元，并要求保持在 800 以下。可用 npm 免安装调用：</p>
+<pre><code>{
+  "mcpServers": {
+    "forma": {
+      "command": "npx",
+      "args": ["-y", "-p", "forma-3d", "forma-3d-mcp"]
+    }
+  }
+}</code></pre>
+<p>也可以直接调用 <code>forma eval --strict</code>、<code>forma render</code> 和 <code>forma draw</code>。<code>--strict</code> 会在结果非流形时回滚。事务工具 <code>tx</code> 提供检查点、回滚、撤销和重置。</p>
+<figure>
+<img src="images/quad.webp" width="1280" height="672" alt="仓库配图：法兰盘的前视、右视、俯视和轴测四视图，右侧列出语义选择器和一次空间差分。">
+<figcaption>仓库 README 中的四视图工作室预览与语义选择器说明。配图为仓库原有插图。</figcaption>
+</figure>
+
+<h2 id="structure">仓库怎么组织</h2>
+<p>工作区成员为六个 crate：<code>forma-core</code>（网格内核、布尔、导入导出和预览渲染）、<code>forma-lang</code>（<code>Forma-Pipe</code> 语言）、<code>forma-cli</code>（命令行，二进制名 <code>forma</code>）、<code>forma-mcp</code>、<code>forma-wasm</code>，以及需单独启用的 <code>forma-server</code>。默认构建不包括 <code>forma-server</code>。npm 包名是 <code>forma-3d</code>，版本与 Cargo 工作区一致，均为 <code>0.4.2</code>。</p>
+<p>贡献指南还写了四条预算：核心原生体积保持在约 1.7–1.8 MB、WASM 约 0.8 MB；MCP 少于 800 个 <code>o200k</code> 词元；默认保持水密；较大的领域流程放到可选 crate。路线图里，3D 打印（<code>forma-print</code>）和虚幻引擎 / OpenUSD（<code>forma-ue</code>）属于计划中的可选插件；完整的 PBR / EEVEE 类渲染、绑定和动画则划到独立配套应用。</p>
+
+<h2 id="benchmarks">评测数字</h2>
+<p>以下体积、耗时、内存、词元、通过率、费用和对照表格中的数字，以及仓库说明里相对无头 Blender 的性能对比，均为原文自报。本页没有重新编译二进制，也没有复现评测。</p>
+<p>README 写：在 12 个模型、10 个实验室的对照里，Forma 的 Pass@3 为 95.5%，<code>bpy</code> 为 79.1%；补全词元合计从 294,661 降到 84,551。冷启动求值并导出 GLB，作者写成 16.9 ms，对照无头 Blender 5.3 的 1,306.8 ms。完整方法指向仓库里的 <a href="https://github.com/wrong-nebula/forma/blob/main/docs/EXTENDED_BENCHMARK_REPORT.md" rel="noopener">EXTENDED_BENCHMARK_REPORT.md</a> 与 <a href="https://github.com/wrong-nebula/forma/blob/main/docs/VERIFICATION_REPORT.md" rel="noopener">VERIFICATION_REPORT.md</a>。</p>
+<p>体积说法前后并不一致。GitHub 仓库简介和 README 题图仍写 1.2 MB；README 标题、对照表、路线图和贡献指南则写原生约 1.7–1.8 MB、WASM 约 0.8 MB。本页按正文采用后一组数字，并在此注明差异。</p>
+<figure>
+<img src="images/benchmarks.webp" width="1280" height="720" alt="仓库 README 中的评测对照图：Forma 与无头 Blender 5.3 在通过率、词元和体积交并比上的对比。">
+<figcaption>仓库 README 中的评测图。图中数据均为原文自报。</figcaption>
+</figure>
+
+<h2 id="license-note">许可与版本</h2>
+<p>根目录 <code>LICENSE</code> 是 GNU 通用公共许可证第 3 版正文。README、<code>Cargo.toml</code> 的工作区字段和 <code>package.json</code> 都将许可写成 <code>GPL-3.0-or-later</code>。GitHub 仓库页侧栏在 2026-12-03（新加坡时间）显示的 SPDX 为 <code>GPL-3.0</code>（名称：GNU General Public License v3.0）。</p>
+<p>创建者在 npm 包中写作 wrong-nebula。GitHub 仓库页显示该库创建于 2026-12-02 18:09 UTC（新加坡时间 2026-12-03 02:09），默认分支为 <code>main</code>。</p>
+
+<h2 id="related">相关阅读</h2>
+<ul>
+<li><a href="../addyosmani-agent-skills/">Addy Osmani：给编码智能体的工程技能包</a></li>
+<li><a href="../lotte-verheyden-evaluate-agent-skill/">怎样评测一个智能体技能</a></li>
+<li><a href="../nyxera-blueprint/">Blueprint：用代码在 Blender 里建成可以走进去的房子</a></li>
+<li><a href="../leonxlnx-escapement/">Escapement：用 Python 驱动无头 Blender 做成的钟表短片</a></li>
+</ul>
+
+<h2 id="readme-zh">附录 A：README 全文中译</h2>
+<p>依据 2026-12-03（新加坡时间）读取的根目录 <code>README.md</code>。文中体积、耗时、内存、词元、通过率和评测表格均为原文自报。插图使用仓库原有配图的 WebP 转写。</p>
+<h1>Forma</h1>
+<p><strong>约 1.7 MB 的原生程序 / 约 0.8 MB 的 WASM：用纯 Rust 写成、给智能体用的无头三维多面体建模引擎——提供命令行、WASM 和 MCP 服务。</strong></p>
+<p align="center">
+  <img src="images/hero.webp" alt="Forma — 给智能体用的纯 Rust 无头建模引擎" width="100%" />
+</p>
+
+<p>Forma 要替换的，是无头 Blender 里面向智能体的三维网格建模、布尔运算和工作室预览这一段工作流。它用一个纯 Rust 二进制，替代约 953 MB 的桌面技术栈，以及脆弱的 <code>bpy</code> 脚本；换成紧凑的声明式管线语言（<code>Forma-Pipe</code>）、语义化的边/面选择器、默认严格的流形 CSG 布尔、事务性快照，以及内置、不需要 GPU 的工作室渲染器。</p>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th style="text-align: right;">原版无头 Blender 5.3（<code>bpy</code>）</th>
+<th style="text-align: right;"><strong>Forma</strong></th>
+<th style="text-align: right;">改进</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>冷启动求值 + 导出 GLB</strong></td>
+<td style="text-align: right;">1,306.8 ms</td>
+<td style="text-align: right;"><strong>16.9 ms</strong>（批量法兰为 <code>5.4 ms</code>）</td>
+<td style="text-align: right;"><strong>约 77 倍至 89 倍</strong></td>
+</tr>
+<tr>
+<td><strong>补全词元（12 个模型平均）</strong></td>
+<td style="text-align: right;">共计 294,661</td>
+<td style="text-align: right;"><strong>共计 84,551</strong></td>
+<td style="text-align: right;"><strong>少 3.49 倍</strong>（最高 <strong>15.5 倍</strong>）</td>
+</tr>
+<tr>
+<td><strong>通过率（12 个模型 / 10 个实验室）</strong></td>
+<td style="text-align: right;">79.1%（<code>bpy</code>）</td>
+<td style="text-align: right;"><strong>95.5% – 100%</strong></td>
+<td style="text-align: right;"><strong>+16.4 个百分点</strong></td>
+</tr>
+<tr>
+<td><strong>二进制 / 安装体积</strong></td>
+<td style="text-align: right;">953 MB</td>
+<td style="text-align: right;">原生 <strong>约 1.7–1.8 MB</strong>（WASM <strong>约 0.8 MB</strong>）</td>
+<td style="text-align: right;"><strong>约小 530 倍</strong></td>
+</tr>
+<tr>
+<td><strong>峰值内存 RSS</strong></td>
+<td style="text-align: right;">223 MB</td>
+<td style="text-align: right;"><strong>约 6–14 MB</strong>（macOS <code>6.1 MB</code> / Linux <code>13.5 MB</code>）</td>
+<td style="text-align: right;"><strong>内存约少 16 倍至 36 倍</strong></td>
+</tr>
+<tr>
+<td><strong>MCP 工具模式预算</strong></td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;"><strong>789 个 <code>o200k</code> 词元</strong>（4 个工具）</td>
+<td style="text-align: right;">严格 <strong>少于 800</strong></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>功能</h2>
+<ul>
+<li><strong>声明式 <code>Forma-Pipe</code> 语言：</strong> 把图元和操作干净地串起来（<code>box | bevel | shell | cut</code>），并用语义选择器（<code>vertical</code>、<code>top_rim</code>、<code>bottom_rim</code>、<code>outer_rim</code>、<code>top</code>、<code>sides</code>）——不必再依赖脆弱的整数顶点序号。</li>
+<li><strong>快速、水密的纯 Rust 内核：</strong> 双精度多面体网格内核（水密的流形多边形/三角形）；用 BVH 局部化布尔，并在多孔洞图案上自动分块、必要时回退；用链路条件做共面网格简化；保环倒角、抽壳/加厚、感知折痕的 Catmull-Clark 细分曲面、<code>pipe</code>、<code>loft</code>（<code>segs</code> 为 8 到 128）、螺旋 <code>thread</code>、<code>sweep</code>、<code>text3d</code>，以及 <code>pattern_linear</code> / <code>pattern_radial</code>。</li>
+<li><strong>空间约束与查询：</strong> 关系式摆放（<code>| on(base)</code>、<code>| align(axis, min|center|max, val)</code>）、精确的三维 <code>clearance(a, b)</code>、二维 <code>section(part, z)</code> 的环与面积查询，以及欧拉亏格（<code>g</code>）诊断。</li>
+<li><strong>不需要 GPU 的渲染与蓝图：</strong> 内置四视图（<code>Front / Right / Top / Iso</code>）工作室 PNG 渲染器，带轻量 SSAO、深度轮廓和纯 Rust 的 Deflate 压缩（约 4 ms 内得到约 20–75 KB 的 PNG）；另有带尺寸标注、1200×900 的矢量 SVG 工程蓝图（<code>forma draw</code>）。</li>
+<li><strong>通用导入、减面与导出：</strong> 纯 Rust 的 <code>.glb</code>（glTF 2.0，Y 向上）、<code>.obj</code> 和 <code>.stl</code> 导入器（<code>load("item.glb")</code>）；保持拓扑的 QEM 网格减面（<code>| decimate(0.5)</code>）；原生 <code>.glb</code>（PBR + LSCM/三平面 UV）、分面的 ISO 10303-21 <code>.step</code>（水密的平面片实体；没有解析圆柱或 NURBS）、<code>.3mf</code>、<code>.stl</code>、<code>.obj</code>、<code>.svg</code>、<code>.png</code>，以及 <code>.blend</code>（通过可选的 Blender 桥接）。</li>
+<li><strong>可选的无头服务（<code>forma-server</code>）：</strong> 单独的、需主动启用的 HTTP/1.1 工作进程 crate（<code>cargo build --release -p forma-server</code>，体积紧凑的静态二进制，草稿 <code>Dockerfile</code> 小于 5 MB），对核心的 <code>forma</code> 命令行、<code>forma-mcp</code> 或 <code>forma-3d</code> 的 npm/WASM 包没有影响。</li>
+</ul>
+<hr />
+<h2>快速开始</h2>
+<h3>方式 1 —— 通过 npm 免安装（跨平台 WASM）</h3>
+<pre><code class="language-bash">npx -y forma-3d eval --strict --out flange.glb --render flange.png --draw flange.svg &lt;&lt;'EOF'
+flange = box(4, 2, 0.4)
+  | mat(&quot;brushed_steel&quot;, color=(0.55, 0.68, 0.85), metallic=0.9, roughness=0.25)
+  | cut(cyl(0.5, 1))
+  | cut(cyl(0.25, 1), at=[(-1.4,-0.5,0), (-1.4,0.5,0), (1.4,-0.5,0), (1.4,0.5,0)])
+section(flange, 0.0)
+EOF
+</code></pre>
+<h3>方式 2 —— 编译原生 Rust 二进制（约 1.7–1.8 MB）</h3>
+<pre><code class="language-bash">git clone https://github.com/wrong-nebula/forma.git
+cd forma
+cargo build --release
+./target/release/forma eval --strict --out flange.glb --render flange.png --draw flange.svg script.forma
+</code></pre>
+<p align="center">
+  <img src="images/quad.webp" alt="内置纯 Rust 四视图工作室渲染" width="100%" />
+</p>
+
+<hr />
+<h2>写给人工智能智能体</h2>
+<p>Forma 设计成可以通过 <strong>MCP</strong>、<strong>命令行</strong>、<strong>Agent Skills</strong> 或 <strong>GBNF 约束解码</strong>直接给智能体使用：</p>
+<ul>
+<li><strong>LLM 智能体技能：</strong> <a href="https://github.com/wrong-nebula/forma/blob/main/SKILL.md" rel="noopener"><code>SKILL.md</code></a></li>
+<li><strong>机器可读索引：</strong> <a href="https://github.com/wrong-nebula/forma/blob/main/llms.txt" rel="noopener"><code>llms.txt</code></a></li>
+<li><strong>完整的智能体集成指南：</strong> <a href="https://github.com/wrong-nebula/forma/blob/main/AGENTS.md" rel="noopener"><code>AGENTS.md</code></a></li>
+<li><strong>约束解码文法：</strong> <a href="https://github.com/wrong-nebula/forma/blob/main/grammar/forma_pipe.gbnf" rel="noopener"><code>grammar/forma_pipe.gbnf</code></a>（<code>forma spec --gbnf</code>）</li>
+</ul>
+<h3>MCP 服务设置（<code>forma-mcp</code> / <code>npx -p forma-3d forma-3d-mcp</code>）</h3>
+<p>把 Forma 的 MCP 服务（4 个工具：<code>eval</code>、<code>inspect</code>、<code>tx</code>、<code>export</code>——合计 <strong>789 个 <code>o200k</code> 词元</strong>）加到任何 MCP 客户端里：</p>
+<pre><code class="language-json">{
+  &quot;mcpServers&quot;: {
+    &quot;forma&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [&quot;-y&quot;, &quot;-p&quot;, &quot;forma-3d&quot;, &quot;forma-3d-mcp&quot;]
+    }
+  }
+}
+</code></pre>
+<p>也可以从任何能用 shell 的智能体直接调用：</p>
+<pre><code class="language-bash">forma spec                                       # 约 355 词元的语言参考
+forma eval --strict --out out.glb script.forma   # 事务性求值 + 约 100 词元的空间差分
+forma render --out preview.png script.forma      # 四视图工作室 PNG（约 4 ms，不需要 GPU）
+forma draw --out blueprint.svg script.forma      # 带尺寸标注的矢量工程蓝图
+</code></pre>
+<hr />
+<h2>npm 包（<code>forma-3d</code>）</h2>
+<p>从 npm（<a href="https://www.npmjs.com/package/forma-3d" rel="noopener"><strong>npmjs.com/package/forma-3d</strong></a>）直接安装或运行 Forma 这个无依赖的 WebAssembly 引擎，可用于 macOS、Linux、Windows，或在 JavaScript/TypeScript 里使用：</p>
+<pre><code class="language-bash">npm install forma-3d          # JS/TS ESM + WASM 库 + 命令行 + MCP 服务
+npx -y forma-3d eval --strict --out part.glb script.forma
+npx -y -p forma-3d forma-3d-mcp  # 标准输入输出的 MCP 服务
+</code></pre>
+<pre><code class="language-js">import { evalPipe, exportMesh, renderPng } from &quot;forma-3d&quot;;
+
+const obs = await evalPipe(`flange = box(4, 2, 0.4) | cut(cyl(0.5, 1))`, { strict: true });
+const glb = await exportMesh(`flange = box(4, 2, 0.4) | cut(cyl(0.5, 1))`, &quot;glb&quot;);
+const png = await renderPng(`flange = box(4, 2, 0.4) | cut(cyl(0.5, 1))`, 512);
+</code></pre>
+<hr />
+<h2>评测</h2>
+<p>所有模型都在原版无头 <strong>Blender 5.3.0（<code>bpy</code>）</strong> 与 <strong>Forma（<code>Forma-Pipe</code>）</strong> 上做了对照，覆盖 6 项跨类别、尺寸必须精确的任务（<code>flange_plate</code>、<code>pipe_tee</code>、<code>beveled_enclosure</code>、<code>hex_nut</code>、<code>subdiv_mug</code>、<code>pedestal_bowl</code>），并用 <code>trimesh</code> 与 <code>scipy</code> 独立核验（Chamfer 距离、Hausdorff-99、广义卷绕数体积交并比、水密 / 零非流形检查，以及 16 层平面可切片性）。</p>
+<p align="center">
+  <img src="images/benchmarks.webp" alt="12 个模型的评测结果：Forma 对照原版 Blender 5.3" width="100%" />
+</p>
+
+<h3>1. 跨实验室结果——12 个模型、10 个实验室（<code>low</code> 推理）</h3>
+<table>
+<thead>
+<tr>
+<th>模型</th>
+<th style="text-align: right;"><code>bpy</code> 通过（P@1 / P@3）</th>
+<th style="text-align: right;"><strong>Forma 通过（P@1 / P@3）</strong></th>
+<th style="text-align: right;"><code>bpy</code> 词元（API / 补全）</th>
+<th style="text-align: right;"><strong>Forma 词元（API / 补全）</strong></th>
+<th style="text-align: right;"><code>bpy</code> 平均 IoU</th>
+<th style="text-align: right;"><strong>Forma 平均 IoU</strong></th>
+<th style="text-align: right;">补全词元减少</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>anthropic/claude-opus-5.5</code></td>
+<td style="text-align: right;">4/6 · 6/6</td>
+<td style="text-align: right;"><strong>6/6 · 6/6</strong></td>
+<td style="text-align: right;">15,139 / 9,333</td>
+<td style="text-align: right;"><strong>6,140 / 731</strong></td>
+<td style="text-align: right;">0.973</td>
+<td style="text-align: right;"><strong>0.980</strong></td>
+<td style="text-align: right;"><strong>12.77 倍</strong></td>
+</tr>
+<tr>
+<td><code>anthropic/claude-haiku-5.5</code></td>
+<td style="text-align: right;">4/6 · 5/6</td>
+<td style="text-align: right;"><strong>3/6 · 6/6</strong>*</td>
+<td style="text-align: right;">36,296 / 25,815</td>
+<td style="text-align: right;"><strong>18,159 / 8,474</strong></td>
+<td style="text-align: right;">0.807</td>
+<td style="text-align: right;"><strong>0.978</strong></td>
+<td style="text-align: right;"><strong>3.05 倍</strong></td>
+</tr>
+<tr>
+<td><code>google/gemini-4-neon</code></td>
+<td style="text-align: right;">4/6 · 6/6</td>
+<td style="text-align: right;"><strong>5/6 · 6/6</strong></td>
+<td style="text-align: right;">28,447 / 20,867</td>
+<td style="text-align: right;"><strong>12,938 / 7,388</strong></td>
+<td style="text-align: right;">0.970</td>
+<td style="text-align: right;"><strong>0.974</strong></td>
+<td style="text-align: right;"><strong>2.82 倍</strong></td>
+</tr>
+<tr>
+<td><code>google/gemini-4-hydrogen</code></td>
+<td style="text-align: right;">3/6 · 5/6</td>
+<td style="text-align: right;"><strong>5/6 · 6/6</strong></td>
+<td style="text-align: right;">27,794 / 18,297</td>
+<td style="text-align: right;"><strong>10,157 / 5,020</strong></td>
+<td style="text-align: right;">0.818</td>
+<td style="text-align: right;"><strong>0.989</strong></td>
+<td style="text-align: right;"><strong>3.64 倍</strong></td>
+</tr>
+<tr>
+<td><code>openai/gpt-6.2-astra</code></td>
+<td style="text-align: right;">4/6 · 6/6</td>
+<td style="text-align: right;"><strong>4/6 · 6/6</strong></td>
+<td style="text-align: right;">9,914 / 5,787</td>
+<td style="text-align: right;"><strong>6,798 / 950</strong></td>
+<td style="text-align: right;">0.970</td>
+<td style="text-align: right;"><strong>0.978</strong></td>
+<td style="text-align: right;"><strong>6.09 倍</strong></td>
+</tr>
+<tr>
+<td><code>openai/gpt-6.2-sol</code></td>
+<td style="text-align: right;">4/6 · 6/6</td>
+<td style="text-align: right;"><strong>4/6 · 6/6</strong></td>
+<td style="text-align: right;">10,333 / 6,239</td>
+<td style="text-align: right;"><strong>7,126 / 1,243</strong></td>
+<td style="text-align: right;">0.968</td>
+<td style="text-align: right;"><strong>0.972</strong></td>
+<td style="text-align: right;"><strong>5.02 倍</strong></td>
+</tr>
+<tr>
+<td><code>qwen/qwen4-max</code></td>
+<td style="text-align: right;">2/6 · 4/6</td>
+<td style="text-align: right;"><strong>4/6 · 6/6</strong></td>
+<td style="text-align: right;">43,265 / 36,827</td>
+<td style="text-align: right;"><strong>19,161 / 12,133</strong></td>
+<td style="text-align: right;">0.651</td>
+<td style="text-align: right;"><strong>0.965</strong></td>
+<td style="text-align: right;"><strong>3.04 倍</strong></td>
+</tr>
+<tr>
+<td><code>z-ai/glm-5.4</code></td>
+<td style="text-align: right;">5/6 · 6/6</td>
+<td style="text-align: right;"><strong>3/6 · 6/6</strong></td>
+<td style="text-align: right;">9,380 / 6,151</td>
+<td style="text-align: right;"><strong>11,632 / 2,696</strong></td>
+<td style="text-align: right;">0.960</td>
+<td style="text-align: right;"><strong>0.985</strong></td>
+<td style="text-align: right;"><strong>2.28 倍</strong></td>
+</tr>
+<tr>
+<td><code>x-ai/grok-4.7</code></td>
+<td style="text-align: right;">5/6 · 6/6</td>
+<td style="text-align: right;"><strong>4/6 · 6/6</strong></td>
+<td style="text-align: right;">88,001 / 76,397</td>
+<td style="text-align: right;"><strong>30,024 / 14,558</strong></td>
+<td style="text-align: right;">0.966</td>
+<td style="text-align: right;"><strong>0.972</strong></td>
+<td style="text-align: right;"><strong>5.25 倍</strong></td>
+</tr>
+<tr>
+<td><code>deepseek/deepseek-v4.1-flash</code></td>
+<td style="text-align: right;">1/6 · 1/6</td>
+<td style="text-align: right;"><strong>3/6 · 4/6</strong></td>
+<td style="text-align: right;">61,812 / 56,599</td>
+<td style="text-align: right;"><strong>37,825 / 29,120</strong></td>
+<td style="text-align: right;">0.167</td>
+<td style="text-align: right;"><strong>0.661</strong></td>
+<td style="text-align: right;"><strong>1.94 倍</strong></td>
+</tr>
+<tr>
+<td><code>tencent/hy4-flash</code>（<code>none</code>）</td>
+<td style="text-align: right;">1/6 · 1/6</td>
+<td style="text-align: right;"><strong>3/6 · 5/6</strong></td>
+<td style="text-align: right;">52,799 / 22,079</td>
+<td style="text-align: right;"><strong>10,497 / 1,574</strong></td>
+<td style="text-align: right;">0.159</td>
+<td style="text-align: right;"><strong>0.924</strong></td>
+<td style="text-align: right;"><strong>14.03 倍</strong></td>
+</tr>
+<tr>
+<td><code>mistralai/mistral-large-4-0</code>†</td>
+<td style="text-align: right;">0/1 · 1/1</td>
+<td style="text-align: right;"><strong>1/1 · 1/1</strong></td>
+<td style="text-align: right;">12,666 / 10,270</td>
+<td style="text-align: right;"><strong>1,331 / 664</strong></td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;"><strong>1.000</strong></td>
+<td style="text-align: right;"><strong>15.47 倍</strong></td>
+</tr>
+<tr>
+<td><strong>合计（67 次成对试验）</strong></td>
+<td style="text-align: right;"><strong>55.2% · 79.1%</strong></td>
+<td style="text-align: right;"><strong>67.2% · 95.5%</strong></td>
+<td style="text-align: right;"><strong>395,846 / 294,661</strong></td>
+<td style="text-align: right;"><strong>171,788 / 84,551</strong></td>
+<td style="text-align: right;"><strong>0.768</strong></td>
+<td style="text-align: right;"><strong>0.944</strong></td>
+<td style="text-align: right;"><strong>3.49 倍</strong></td>
+</tr>
+</tbody>
+</table>
+<p><em>*在随后的 v0.2 及以上版本修复了保环倒角之后，<code>claude-haiku-5.5</code> 提升到 </em><em>6/6（100%）Pass@1</em><em>（10,920 个 API 词元），重新测试的 4 个模型全部达到 </em><em>24/24（100%）Pass@2</em><em>（平均 IoU <code>0.980</code>）。</em><br />
+<em>†完成了 1 项成对任务（<code>flange_plate</code>：Forma 一次通过，对比 <code>bpy</code> 三轮）后，上游服务商返回了 HTTP 400。</em></p>
+<h3>2. 推理力度缩放（<code>claude-haiku-5.5</code>、<code>gpt-6.2-sol</code>、<code>gemini-4-hydrogen</code>、<code>qwen4-max</code>）</h3>
+<table>
+<thead>
+<tr>
+<th>推理级别</th>
+<th style="text-align: right;">成对任务</th>
+<th style="text-align: right;"><code>bpy</code> Pass@3</th>
+<th style="text-align: right;"><strong>Forma Pass@3</strong></th>
+<th style="text-align: right;"><code>bpy</code> API / 费用</th>
+<th style="text-align: right;"><strong>Forma API / 费用</strong></th>
+<th style="text-align: right;"><code>bpy</code> IoU</th>
+<th style="text-align: right;"><strong>Forma IoU</strong></th>
+<th style="text-align: right;">费用降低</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><code>none</code></strong></td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">83.3%</td>
+<td style="text-align: right;"><strong>91.7%</strong></td>
+<td style="text-align: right;">53,812 / \$0.100</td>
+<td style="text-align: right;"><strong>22,453 / \$0.012</strong></td>
+<td style="text-align: right;">0.792</td>
+<td style="text-align: right;"><strong>0.925</strong></td>
+<td style="text-align: right;"><strong>8.57 倍</strong></td>
+</tr>
+<tr>
+<td><strong><code>low</code></strong></td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">83.3%</td>
+<td style="text-align: right;"><strong>100.0%</strong></td>
+<td style="text-align: right;">117,688 / \$0.402</td>
+<td style="text-align: right;"><strong>54,603 / \$0.132</strong></td>
+<td style="text-align: right;">0.811</td>
+<td style="text-align: right;"><strong>0.976</strong></td>
+<td style="text-align: right;"><strong>3.05 倍</strong></td>
+</tr>
+<tr>
+<td><strong><code>medium</code></strong></td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">83.3%</td>
+<td style="text-align: right;"><strong>100.0%</strong></td>
+<td style="text-align: right;">178,275 / \$0.693</td>
+<td style="text-align: right;"><strong>56,488 / \$0.202</strong></td>
+<td style="text-align: right;">0.834</td>
+<td style="text-align: right;"><strong>0.975</strong></td>
+<td style="text-align: right;"><strong>3.44 倍</strong></td>
+</tr>
+<tr>
+<td><strong><code>high</code></strong></td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">83.3%</td>
+<td style="text-align: right;"><strong>95.8%</strong></td>
+<td style="text-align: right;">269,423 / \$1.285</td>
+<td style="text-align: right;"><strong>80,107 / \$0.326</strong></td>
+<td style="text-align: right;">0.864</td>
+<td style="text-align: right;"><strong>0.941</strong></td>
+<td style="text-align: right;"><strong>3.95 倍</strong></td>
+</tr>
+</tbody>
+</table>
+<h3>3. 完整 12 项任务套件摘要（4 个模型族，144 次试验）</h3>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th style="text-align: right;">原版 Blender 5.3（<code>bpy</code>）</th>
+<th style="text-align: right;"><strong>Forma（<code>Forma-Pipe</code>）</strong></th>
+<th style="text-align: right;">收益</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Pass@1 / Pass@3</strong></td>
+<td style="text-align: right;">68.8% / 85.4%</td>
+<td style="text-align: right;"><strong>81.2% / 97.9%</strong></td>
+<td style="text-align: right;"><strong>+12.5 个百分点</strong></td>
+</tr>
+<tr>
+<td><strong>代码词元中位数（<code>o200k</code>）</strong></td>
+<td style="text-align: right;">644</td>
+<td style="text-align: right;"><strong>115</strong></td>
+<td style="text-align: right;"><strong>短 5.60 倍</strong></td>
+</tr>
+<tr>
+<td><strong>平均体积交并比</strong></td>
+<td style="text-align: right;">0.8421</td>
+<td style="text-align: right;"><strong>0.9814</strong></td>
+<td style="text-align: right;"><strong>+0.1393</strong></td>
+</tr>
+<tr>
+<td><strong>全部 12 个规范网格（构建 + <code>.glb</code>）</strong></td>
+<td style="text-align: right;">约 15,600 ms</td>
+<td style="text-align: right;"><strong>合计 61.2 ms（每个网格 5.1 ms）</strong></td>
+<td style="text-align: right;"><strong>12/12 <code>WT=ok NM=0</code></strong></td>
+</tr>
+<tr>
+<td><strong>模糊测试与确定性</strong></td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;"><strong>11,000 次操作，用时 2.46 秒（每次 0.22 ms）</strong></td>
+<td style="text-align: right;"><strong>0 次 panic · 0 个 NaN · 字节级相同的 <code>.glb</code></strong></td>
+</tr>
+</tbody>
+</table>
+<p>完整日志与方法见 <a href="https://github.com/wrong-nebula/forma/blob/main/docs/EXTENDED_BENCHMARK_REPORT.md" rel="noopener"><code>docs/EXTENDED_BENCHMARK_REPORT.md</code></a> · <a href="https://github.com/wrong-nebula/forma/blob/main/docs/VERIFICATION_REPORT.md" rel="noopener"><code>docs/VERIFICATION_REPORT.md</code></a>。</p>
+<hr />
+<h2>贡献与路线图</h2>
+<p>欢迎贡献。可以从这里开始：</p>
+<ul>
+<li><strong>贡献指南：</strong> <a href="https://github.com/wrong-nebula/forma/blob/main/CONTRIBUTING.md" rel="noopener"><code>CONTRIBUTING.md</code></a>——构建与测试命令、crate 布局、不可妥协的二进制 / 词元 / 流形预算，以及设计评审流程。</li>
+<li><strong>公开路线图：</strong> <a href="https://github.com/wrong-nebula/forma/blob/main/ROADMAP.md" rel="noopener"><code>ROADMAP.md</code></a>——今天已经能用的部分、计划中的核心改进、按需启用且不增加核心体积的插件，以及配套应用的边界。</li>
+<li><strong>蓝图与 RFC：</strong> <a href="https://github.com/wrong-nebula/forma/blob/main/contribute/README.md" rel="noopener"><code>contribute/</code></a>——<a href="https://github.com/wrong-nebula/forma/blob/main/contribute/forma-print.md" rel="noopener"><code>forma-print</code></a>（3D 打印的可制造性与多色 <code>.3mf</code>）、<a href="https://github.com/wrong-nebula/forma/blob/main/contribute/forma-ue.md" rel="noopener"><code>forma-ue</code></a>（UE5 / OpenUSD）、<a href="https://github.com/wrong-nebula/forma/blob/main/contribute/craftsmanship.md" rel="noopener"><code>craftsmanship</code></a> 和 <a href="https://github.com/wrong-nebula/forma/blob/main/contribute/retopo.md" rel="noopener"><code>retopo</code></a> 的详细规格。</li>
+</ul>
+<hr />
+<h2>许可</h2>
+<p>GNU 通用公共许可证第 3 版或任何更新的版本（<code>GPL-3.0-or-later</code>）——见 <a href="https://github.com/wrong-nebula/forma/blob/main/LICENSE" rel="noopener"><code>LICENSE</code></a>。</p>
+<h2 id="readme-en">附录 B：README 英文原文</h2>
+<p>以下为 2026-12-03 读取的 README 原文。插图使用与附录 A 相同的仓库配图转写。</p>
+<h1>Forma</h1>
+<p><strong>A ~1.7 MB native / ~0.8 MB WASM pure-Rust headless 3D polyhedral modeling engine built for AI agents — CLI, WASM, and MCP server.</strong></p>
+<p align="center">
+  <img src="images/hero.webp" alt="Forma — Pure-Rust Rewrite of Headless Blender for AI Agents" width="100%" />
+</p>
+
+<p>Forma replaces headless Blender's 3D mesh modeling, boolean, and studio-preview workflow for AI agents with a single pure-Rust binary—trading the 953 MB desktop stack and brittle <code>bpy</code> scripting for a compact declarative pipe language (<code>Forma-Pipe</code>), semantic edge/face selectors, strict-by-default manifold CSG booleans, transactional snapshots, and a built-in zero-GPU studio renderer.</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th style="text-align: right;">Stock Headless Blender 5.3 (<code>bpy</code>)</th>
+<th style="text-align: right;"><strong>Forma</strong></th>
+<th style="text-align: right;">Improvement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Cold-Start Eval + GLB Export</strong></td>
+<td style="text-align: right;">1,306.8 ms</td>
+<td style="text-align: right;"><strong>16.9 ms</strong> (<code>5.4 ms</code> batch flange)</td>
+<td style="text-align: right;"><strong>~77×–89× faster</strong></td>
+</tr>
+<tr>
+<td><strong>Completion Tokens (12-model avg)</strong></td>
+<td style="text-align: right;">294,661 total</td>
+<td style="text-align: right;"><strong>84,551 total</strong></td>
+<td style="text-align: right;"><strong>3.49× fewer</strong> (up to <strong>15.5×</strong>)</td>
+</tr>
+<tr>
+<td><strong>Pass Rate (12 models / 10 labs)</strong></td>
+<td style="text-align: right;">79.1% (<code>bpy</code>)</td>
+<td style="text-align: right;"><strong>95.5% – 100%</strong></td>
+<td style="text-align: right;"><strong>+16.4 pp</strong></td>
+</tr>
+<tr>
+<td><strong>Binary / Install Footprint</strong></td>
+<td style="text-align: right;">953 MB</td>
+<td style="text-align: right;"><strong>~1.7–1.8 MB</strong> native (<strong>~0.8 MB</strong> WASM)</td>
+<td style="text-align: right;"><strong>~530× smaller</strong></td>
+</tr>
+<tr>
+<td><strong>Peak Memory RSS</strong></td>
+<td style="text-align: right;">223 MB</td>
+<td style="text-align: right;"><strong>~6–14 MB</strong> (<code>6.1 MB</code> macOS / <code>13.5 MB</code> Linux)</td>
+<td style="text-align: right;"><strong>~16×–36× less RAM</strong></td>
+</tr>
+<tr>
+<td><strong>MCP Tool Schema Budget</strong></td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;"><strong>789 <code>o200k</code> tokens</strong> (4 tools)</td>
+<td style="text-align: right;">Strictly <code>&lt; 800</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>Features</h2>
+<ul>
+<li><strong>Declarative <code>Forma-Pipe</code> Language:</strong> Chain primitives and ops cleanly (<code>box | bevel | shell | cut</code>) with semantic selectors (<code>vertical</code>, <code>top_rim</code>, <code>bottom_rim</code>, <code>outer_rim</code>, <code>top</code>, <code>sides</code>)—zero fragile integer vertex indices.</li>
+<li><strong>Fast, Watertight Pure-Rust Kernel:</strong> Double-precision polyhedral mesh kernel (watertight manifold polygons/triangles), BVH-localized booleans with automatic batch chunking &amp; fallback for multi-hole patterns, Link-Condition coplanar mesh simplification, ring-preserving bevels, shell/solidify, crease-aware Catmull-Clark subsurf, <code>pipe</code>, <code>loft</code> (<code>segs</code> 8..128), helical <code>thread</code>, <code>sweep</code>, <code>text3d</code>, and <code>pattern_linear</code>/<code>pattern_radial</code>.</li>
+<li><strong>Spatial Constraints &amp; Queries:</strong> Relational placement (<code>| on(base)</code>, <code>| align(axis, min|center|max, val)</code>), exact 3D <code>clearance(a, b)</code>, 2D <code>section(part, z)</code> loop/area queries, and Euler genus (<code>g</code>) diagnostics.</li>
+<li><strong>Zero-GPU Rendering &amp; Blueprints:</strong> Built-in 4-view (<code>Front / Right / Top / Iso</code>) studio PNG renderer with SSAO-lite + depth silhouettes + pure-Rust Deflate compression (<code>~20–75 KB</code> PNG in ~4 ms), plus dimensioned 1200×900 vector SVG technical blueprints (<code>forma draw</code>).</li>
+<li><strong>Universal Import, Decimation &amp; Export:</strong> Pure-Rust <code>.glb</code> (glTF 2.0 Y-up), <code>.obj</code>, and <code>.stl</code> importers (<code>load("item.glb")</code>), topology-preserving QEM mesh decimation (<code>| decimate(0.5)</code>), native <code>.glb</code> (PBR + LSCM/triplanar UVs), faceted ISO 10303-21 <code>.step</code> (watertight planar-face solid; no analytic cylinders/NURBS), <code>.3mf</code>, <code>.stl</code>, <code>.obj</code>, <code>.svg</code>, <code>.png</code>, and <code>.blend</code> (via optional Blender bridge).</li>
+<li><strong>Optional Headless Server (<code>forma-server</code>):</strong> Separate opt-in HTTP/1.1 worker crate (<code>cargo build --release -p forma-server</code>, compact static binary, <code>&lt; 5 MB</code> scratch <code>Dockerfile</code>) with zero impact on the core <code>forma</code> CLI, <code>forma-mcp</code>, or <code>forma-3d</code> npm/WASM bundle.</li>
+</ul>
+<hr />
+<h2>Quickstart</h2>
+<h3>Option 1 — Zero-Install via npm (Cross-Platform WASM)</h3>
+<pre><code class="language-bash">npx -y forma-3d eval --strict --out flange.glb --render flange.png --draw flange.svg &lt;&lt;'EOF'
+flange = box(4, 2, 0.4)
+  | mat(&quot;brushed_steel&quot;, color=(0.55, 0.68, 0.85), metallic=0.9, roughness=0.25)
+  | cut(cyl(0.5, 1))
+  | cut(cyl(0.25, 1), at=[(-1.4,-0.5,0), (-1.4,0.5,0), (1.4,-0.5,0), (1.4,0.5,0)])
+section(flange, 0.0)
+EOF
+</code></pre>
+<h3>Option 2 — Build Native Rust Binary (~1.7–1.8 MB)</h3>
+<pre><code class="language-bash">git clone https://github.com/wrong-nebula/forma.git
+cd forma
+cargo build --release
+./target/release/forma eval --strict --out flange.glb --render flange.png --draw flange.svg script.forma
+</code></pre>
+<p align="center">
+  <img src="images/quad.webp" alt="Built-In Pure-Rust 4-View Studio Renders" width="100%" />
+</p>
+
+<hr />
+<h2>For AI Agents</h2>
+<p>Forma is designed for drop-in agent use via <strong>MCP</strong>, <strong>CLI</strong>, <strong>Agent Skills</strong>, or <strong>GBNF constrained decoding</strong>:</p>
+<ul>
+<li><strong>LLM Agent Skill:</strong> <a href="https://github.com/wrong-nebula/forma/blob/main/SKILL.md" rel="noopener"><code>SKILL.md</code></a></li>
+<li><strong>Machine-readable index:</strong> <a href="https://github.com/wrong-nebula/forma/blob/main/llms.txt" rel="noopener"><code>llms.txt</code></a></li>
+<li><strong>Full agent integration guide:</strong> <a href="https://github.com/wrong-nebula/forma/blob/main/AGENTS.md" rel="noopener"><code>AGENTS.md</code></a></li>
+<li><strong>Constrained-decoding grammar:</strong> <a href="https://github.com/wrong-nebula/forma/blob/main/grammar/forma_pipe.gbnf" rel="noopener"><code>grammar/forma_pipe.gbnf</code></a> (<code>forma spec --gbnf</code>)</li>
+</ul>
+<h3>MCP Server Setup (<code>forma-mcp</code> / <code>npx -p forma-3d forma-3d-mcp</code>)</h3>
+<p>Add Forma's MCP server (4 tools: <code>eval</code>, <code>inspect</code>, <code>tx</code>, <code>export</code> — <strong>789 <code>o200k</code> tokens</strong> total) to any MCP client:</p>
+<pre><code class="language-json">{
+  &quot;mcpServers&quot;: {
+    &quot;forma&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [&quot;-y&quot;, &quot;-p&quot;, &quot;forma-3d&quot;, &quot;forma-3d-mcp&quot;]
+    }
+  }
+}
+</code></pre>
+<p>Or invoke directly from any shell-capable agent:</p>
+<pre><code class="language-bash">forma spec                                       # ~355-token language reference
+forma eval --strict --out out.glb script.forma   # transactional eval + ~100-tok spatial diff
+forma render --out preview.png script.forma      # 4-view studio PNG (~4 ms, zero GPU)
+forma draw --out blueprint.svg script.forma      # dimensioned vector engineering blueprint
+</code></pre>
+<hr />
+<h2>npm Package (<code>forma-3d</code>)</h2>
+<p>Install or run Forma's zero-dependency WebAssembly engine directly from npm (<a href="https://www.npmjs.com/package/forma-3d" rel="noopener"><strong>npmjs.com/package/forma-3d</strong></a>) on macOS, Linux, Windows, or in JavaScript/TypeScript:</p>
+<pre><code class="language-bash">npm install forma-3d          # JS/TS ESM + WASM library + CLI + MCP server
+npx -y forma-3d eval --strict --out part.glb script.forma
+npx -y -p forma-3d forma-3d-mcp  # stdio MCP server
+</code></pre>
+<pre><code class="language-js">import { evalPipe, exportMesh, renderPng } from &quot;forma-3d&quot;;
+
+const obs = await evalPipe(`flange = box(4, 2, 0.4) | cut(cyl(0.5, 1))`, { strict: true });
+const glb = await exportMesh(`flange = box(4, 2, 0.4) | cut(cyl(0.5, 1))`, &quot;glb&quot;);
+const png = await renderPng(`flange = box(4, 2, 0.4) | cut(cyl(0.5, 1))`, 512);
+</code></pre>
+<hr />
+<h2>Benchmarks</h2>
+<p>All models were evaluated head-to-head on stock headless <strong>Blender 5.3.0 (<code>bpy</code>)</strong> vs <strong>Forma (<code>Forma-Pipe</code>)</strong> across 6 cross-category exact-dimension tasks (<code>flange_plate</code>, <code>pipe_tee</code>, <code>beveled_enclosure</code>, <code>hex_nut</code>, <code>subdiv_mug</code>, <code>pedestal_bowl</code>), verified independently with <code>trimesh</code> + <code>scipy</code> (Chamfer distance, Hausdorff-99, Generalized Winding Number Volumetric IoU, watertight/0-non-manifold checks, and 16-layer planar sliceability).</p>
+<p align="center">
+  <img src="images/benchmarks.webp" alt="12-Model Benchmark Results: Forma vs Stock Blender 5.3" width="100%" />
+</p>
+
+<h3>1. Cross-Lab Results — 12 Models Across 10 Labs (<code>low</code> reasoning)</h3>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th style="text-align: right;"><code>bpy</code> Pass (P@1 / P@3)</th>
+<th style="text-align: right;"><strong>Forma Pass (P@1 / P@3)</strong></th>
+<th style="text-align: right;"><code>bpy</code> Tokens (API / Comp)</th>
+<th style="text-align: right;"><strong>Forma Tokens (API / Comp)</strong></th>
+<th style="text-align: right;"><code>bpy</code> Mean IoU</th>
+<th style="text-align: right;"><strong>Forma Mean IoU</strong></th>
+<th style="text-align: right;">Comp Token Reduction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>anthropic/claude-opus-5.5</code></td>
+<td style="text-align: right;">4/6 · 6/6</td>
+<td style="text-align: right;"><strong>6/6 · 6/6</strong></td>
+<td style="text-align: right;">15,139 / 9,333</td>
+<td style="text-align: right;"><strong>6,140 / 731</strong></td>
+<td style="text-align: right;">0.973</td>
+<td style="text-align: right;"><strong>0.980</strong></td>
+<td style="text-align: right;"><strong>12.77×</strong></td>
+</tr>
+<tr>
+<td><code>anthropic/claude-haiku-5.5</code></td>
+<td style="text-align: right;">4/6 · 5/6</td>
+<td style="text-align: right;"><strong>3/6 · 6/6</strong>*</td>
+<td style="text-align: right;">36,296 / 25,815</td>
+<td style="text-align: right;"><strong>18,159 / 8,474</strong></td>
+<td style="text-align: right;">0.807</td>
+<td style="text-align: right;"><strong>0.978</strong></td>
+<td style="text-align: right;"><strong>3.05×</strong></td>
+</tr>
+<tr>
+<td><code>google/gemini-4-neon</code></td>
+<td style="text-align: right;">4/6 · 6/6</td>
+<td style="text-align: right;"><strong>5/6 · 6/6</strong></td>
+<td style="text-align: right;">28,447 / 20,867</td>
+<td style="text-align: right;"><strong>12,938 / 7,388</strong></td>
+<td style="text-align: right;">0.970</td>
+<td style="text-align: right;"><strong>0.974</strong></td>
+<td style="text-align: right;"><strong>2.82×</strong></td>
+</tr>
+<tr>
+<td><code>google/gemini-4-hydrogen</code></td>
+<td style="text-align: right;">3/6 · 5/6</td>
+<td style="text-align: right;"><strong>5/6 · 6/6</strong></td>
+<td style="text-align: right;">27,794 / 18,297</td>
+<td style="text-align: right;"><strong>10,157 / 5,020</strong></td>
+<td style="text-align: right;">0.818</td>
+<td style="text-align: right;"><strong>0.989</strong></td>
+<td style="text-align: right;"><strong>3.64×</strong></td>
+</tr>
+<tr>
+<td><code>openai/gpt-6.2-astra</code></td>
+<td style="text-align: right;">4/6 · 6/6</td>
+<td style="text-align: right;"><strong>4/6 · 6/6</strong></td>
+<td style="text-align: right;">9,914 / 5,787</td>
+<td style="text-align: right;"><strong>6,798 / 950</strong></td>
+<td style="text-align: right;">0.970</td>
+<td style="text-align: right;"><strong>0.978</strong></td>
+<td style="text-align: right;"><strong>6.09×</strong></td>
+</tr>
+<tr>
+<td><code>openai/gpt-6.2-sol</code></td>
+<td style="text-align: right;">4/6 · 6/6</td>
+<td style="text-align: right;"><strong>4/6 · 6/6</strong></td>
+<td style="text-align: right;">10,333 / 6,239</td>
+<td style="text-align: right;"><strong>7,126 / 1,243</strong></td>
+<td style="text-align: right;">0.968</td>
+<td style="text-align: right;"><strong>0.972</strong></td>
+<td style="text-align: right;"><strong>5.02×</strong></td>
+</tr>
+<tr>
+<td><code>qwen/qwen4-max</code></td>
+<td style="text-align: right;">2/6 · 4/6</td>
+<td style="text-align: right;"><strong>4/6 · 6/6</strong></td>
+<td style="text-align: right;">43,265 / 36,827</td>
+<td style="text-align: right;"><strong>19,161 / 12,133</strong></td>
+<td style="text-align: right;">0.651</td>
+<td style="text-align: right;"><strong>0.965</strong></td>
+<td style="text-align: right;"><strong>3.04×</strong></td>
+</tr>
+<tr>
+<td><code>z-ai/glm-5.4</code></td>
+<td style="text-align: right;">5/6 · 6/6</td>
+<td style="text-align: right;"><strong>3/6 · 6/6</strong></td>
+<td style="text-align: right;">9,380 / 6,151</td>
+<td style="text-align: right;"><strong>11,632 / 2,696</strong></td>
+<td style="text-align: right;">0.960</td>
+<td style="text-align: right;"><strong>0.985</strong></td>
+<td style="text-align: right;"><strong>2.28×</strong></td>
+</tr>
+<tr>
+<td><code>x-ai/grok-4.7</code></td>
+<td style="text-align: right;">5/6 · 6/6</td>
+<td style="text-align: right;"><strong>4/6 · 6/6</strong></td>
+<td style="text-align: right;">88,001 / 76,397</td>
+<td style="text-align: right;"><strong>30,024 / 14,558</strong></td>
+<td style="text-align: right;">0.966</td>
+<td style="text-align: right;"><strong>0.972</strong></td>
+<td style="text-align: right;"><strong>5.25×</strong></td>
+</tr>
+<tr>
+<td><code>deepseek/deepseek-v4.1-flash</code></td>
+<td style="text-align: right;">1/6 · 1/6</td>
+<td style="text-align: right;"><strong>3/6 · 4/6</strong></td>
+<td style="text-align: right;">61,812 / 56,599</td>
+<td style="text-align: right;"><strong>37,825 / 29,120</strong></td>
+<td style="text-align: right;">0.167</td>
+<td style="text-align: right;"><strong>0.661</strong></td>
+<td style="text-align: right;"><strong>1.94×</strong></td>
+</tr>
+<tr>
+<td><code>tencent/hy4-flash</code> (<code>none</code>)</td>
+<td style="text-align: right;">1/6 · 1/6</td>
+<td style="text-align: right;"><strong>3/6 · 5/6</strong></td>
+<td style="text-align: right;">52,799 / 22,079</td>
+<td style="text-align: right;"><strong>10,497 / 1,574</strong></td>
+<td style="text-align: right;">0.159</td>
+<td style="text-align: right;"><strong>0.924</strong></td>
+<td style="text-align: right;"><strong>14.03×</strong></td>
+</tr>
+<tr>
+<td><code>mistralai/mistral-large-4-0</code>†</td>
+<td style="text-align: right;">0/1 · 1/1</td>
+<td style="text-align: right;"><strong>1/1 · 1/1</strong></td>
+<td style="text-align: right;">12,666 / 10,270</td>
+<td style="text-align: right;"><strong>1,331 / 664</strong></td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;"><strong>1.000</strong></td>
+<td style="text-align: right;"><strong>15.47×</strong></td>
+</tr>
+<tr>
+<td><strong>Aggregate (67 paired trials)</strong></td>
+<td style="text-align: right;"><strong>55.2% · 79.1%</strong></td>
+<td style="text-align: right;"><strong>67.2% · 95.5%</strong></td>
+<td style="text-align: right;"><strong>395,846 / 294,661</strong></td>
+<td style="text-align: right;"><strong>171,788 / 84,551</strong></td>
+<td style="text-align: right;"><strong>0.768</strong></td>
+<td style="text-align: right;"><strong>0.944</strong></td>
+<td style="text-align: right;"><strong>3.49×</strong></td>
+</tr>
+</tbody>
+</table>
+<p><em>*On subsequent v0.2+ ring-preserving bevel fixes, <code>claude-haiku-5.5</code> improved to </em><em>6/6 (100%) Pass@1</em><em> (10,920 API tokens) and all 4 re-tested models hit </em><em>24/24 (100%) Pass@2</em><em> (<code>0.980</code> Mean IoU).</em><br />
+<em>†Completed 1 paired task (<code>flange_plate</code>: 1-shot Forma vs 3-turn <code>bpy</code>) before upstream provider returned HTTP 400.</em></p>
+<h3>2. Reasoning-Effort Scaling (<code>claude-haiku-5.5</code>, <code>gpt-6.2-sol</code>, <code>gemini-4-hydrogen</code>, <code>qwen4-max</code>)</h3>
+<table>
+<thead>
+<tr>
+<th>Reasoning Level</th>
+<th style="text-align: right;">Paired Tasks</th>
+<th style="text-align: right;"><code>bpy</code> Pass@3</th>
+<th style="text-align: right;"><strong>Forma Pass@3</strong></th>
+<th style="text-align: right;"><code>bpy</code> API / Cost</th>
+<th style="text-align: right;"><strong>Forma API / Cost</strong></th>
+<th style="text-align: right;"><code>bpy</code> IoU</th>
+<th style="text-align: right;"><strong>Forma IoU</strong></th>
+<th style="text-align: right;">Cost Reduction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><code>none</code></strong></td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">83.3%</td>
+<td style="text-align: right;"><strong>91.7%</strong></td>
+<td style="text-align: right;">53,812 / \$0.100</td>
+<td style="text-align: right;"><strong>22,453 / \$0.012</strong></td>
+<td style="text-align: right;">0.792</td>
+<td style="text-align: right;"><strong>0.925</strong></td>
+<td style="text-align: right;"><strong>8.57×</strong></td>
+</tr>
+<tr>
+<td><strong><code>low</code></strong></td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">83.3%</td>
+<td style="text-align: right;"><strong>100.0%</strong></td>
+<td style="text-align: right;">117,688 / \$0.402</td>
+<td style="text-align: right;"><strong>54,603 / \$0.132</strong></td>
+<td style="text-align: right;">0.811</td>
+<td style="text-align: right;"><strong>0.976</strong></td>
+<td style="text-align: right;"><strong>3.05×</strong></td>
+</tr>
+<tr>
+<td><strong><code>medium</code></strong></td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">83.3%</td>
+<td style="text-align: right;"><strong>100.0%</strong></td>
+<td style="text-align: right;">178,275 / \$0.693</td>
+<td style="text-align: right;"><strong>56,488 / \$0.202</strong></td>
+<td style="text-align: right;">0.834</td>
+<td style="text-align: right;"><strong>0.975</strong></td>
+<td style="text-align: right;"><strong>3.44×</strong></td>
+</tr>
+<tr>
+<td><strong><code>high</code></strong></td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">83.3%</td>
+<td style="text-align: right;"><strong>95.8%</strong></td>
+<td style="text-align: right;">269,423 / \$1.285</td>
+<td style="text-align: right;"><strong>80,107 / \$0.326</strong></td>
+<td style="text-align: right;">0.864</td>
+<td style="text-align: right;"><strong>0.941</strong></td>
+<td style="text-align: right;"><strong>3.95×</strong></td>
+</tr>
+</tbody>
+</table>
+<h3>3. Full 12-Task Suite Summary (4 Model Families, 144 Trials)</h3>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th style="text-align: right;">Stock Blender 5.3 (<code>bpy</code>)</th>
+<th style="text-align: right;"><strong>Forma (<code>Forma-Pipe</code>)</strong></th>
+<th style="text-align: right;">Gain</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Pass@1 / Pass@3</strong></td>
+<td style="text-align: right;">68.8% / 85.4%</td>
+<td style="text-align: right;"><strong>81.2% / 97.9%</strong></td>
+<td style="text-align: right;"><strong>+12.5 pp</strong></td>
+</tr>
+<tr>
+<td><strong>Median Code Tokens (<code>o200k</code>)</strong></td>
+<td style="text-align: right;">644</td>
+<td style="text-align: right;"><strong>115</strong></td>
+<td style="text-align: right;"><strong>5.60× shorter</strong></td>
+</tr>
+<tr>
+<td><strong>Mean Volumetric IoU</strong></td>
+<td style="text-align: right;">0.8421</td>
+<td style="text-align: right;"><strong>0.9814</strong></td>
+<td style="text-align: right;"><strong>+0.1393</strong></td>
+</tr>
+<tr>
+<td><strong>All 12 Canonical Meshes (build + <code>.glb</code>)</strong></td>
+<td style="text-align: right;">~15,600 ms</td>
+<td style="text-align: right;"><strong>61.2 ms total (<code>5.1 ms/mesh</code>)</strong></td>
+<td style="text-align: right;"><strong>12/12 <code>WT=ok NM=0</code></strong></td>
+</tr>
+<tr>
+<td><strong>Fuzz &amp; Determinism</strong></td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;"><strong>11,000 ops in <code>2.46 s</code> (<code>0.22 ms/op</code>)</strong></td>
+<td style="text-align: right;"><strong>0 panics · 0 NaNs · byte-identical <code>.glb</code></strong></td>
+</tr>
+</tbody>
+</table>
+<p>Full logs and methodology: <a href="https://github.com/wrong-nebula/forma/blob/main/docs/EXTENDED_BENCHMARK_REPORT.md" rel="noopener"><code>docs/EXTENDED_BENCHMARK_REPORT.md</code></a> · <a href="https://github.com/wrong-nebula/forma/blob/main/docs/VERIFICATION_REPORT.md" rel="noopener"><code>docs/VERIFICATION_REPORT.md</code></a>.</p>
+<hr />
+<h2>Contributing &amp; Roadmap</h2>
+<p>Contributions are welcome! Start here:</p>
+<ul>
+<li><strong>Contributor Guide:</strong> <a href="https://github.com/wrong-nebula/forma/blob/main/CONTRIBUTING.md" rel="noopener"><code>CONTRIBUTING.md</code></a> — build/test commands, crate layout, non-negotiable binary/token/manifold budgets, and design-review process.</li>
+<li><strong>Public Roadmap:</strong> <a href="https://github.com/wrong-nebula/forma/blob/main/ROADMAP.md" rel="noopener"><code>ROADMAP.md</code></a> — what works today, planned core improvements, opt-in zero-bloat addons, and companion-app boundaries.</li>
+<li><strong>Blueprints &amp; RFCs:</strong> <a href="https://github.com/wrong-nebula/forma/blob/main/contribute/README.md" rel="noopener"><code>contribute/</code></a> — detailed specs for <a href="https://github.com/wrong-nebula/forma/blob/main/contribute/forma-print.md" rel="noopener"><code>forma-print</code></a> (3D printing DFM &amp; multi-color <code>.3mf</code>), <a href="https://github.com/wrong-nebula/forma/blob/main/contribute/forma-ue.md" rel="noopener"><code>forma-ue</code></a> (UE5 / OpenUSD), <a href="https://github.com/wrong-nebula/forma/blob/main/contribute/craftsmanship.md" rel="noopener"><code>craftsmanship</code></a>, and <a href="https://github.com/wrong-nebula/forma/blob/main/contribute/retopo.md" rel="noopener"><code>retopo</code></a>.</li>
+</ul>
+<hr />
+<h2>License</h2>
+<p>GNU General Public License v3.0 or later (<code>GPL-3.0-or-later</code>) — see <a href="https://github.com/wrong-nebula/forma/blob/main/LICENSE" rel="noopener"><code>LICENSE</code></a>.</p>
+<h2 id="license">附录 C：LICENSE（GNU GPLv3）原文</h2>
+<p>依据 2026-12-03（新加坡时间）读取的根目录 <code>LICENSE</code>。项目将许可声明为 <code>GPL-3.0-or-later</code>。</p>
+<pre><code>                    GNU GENERAL PUBLIC LICENSE
+                       Version 3, 29 June 2007
+
+ Copyright (C) 2007 Free Software Foundation, Inc. &lt;https://fsf.org/&gt;
+ Everyone is permitted to copy and distribute verbatim copies
+ of this license document, but changing it is not allowed.
+
+                            Preamble
+
+  The GNU General Public License is a free, copyleft license for
+software and other kinds of works.
+
+  The licenses for most software and other practical works are designed
+to take away your freedom to share and change the works.  By contrast,
+the GNU General Public License is intended to guarantee your freedom to
+share and change all versions of a program--to make sure it remains free
+software for all its users.  We, the Free Software Foundation, use the
+GNU General Public License for most of our software; it applies also to
+any other work released this way by its authors.  You can apply it to
+your programs, too.
+
+  When we speak of free software, we are referring to freedom, not
+price.  Our General Public Licenses are designed to make sure that you
+have the freedom to distribute copies of free software (and charge for
+them if you wish), that you receive source code or can get it if you
+want it, that you can change the software or use pieces of it in new
+free programs, and that you know you can do these things.
+
+  To protect your rights, we need to prevent others from denying you
+these rights or asking you to surrender the rights.  Therefore, you have
+certain responsibilities if you distribute copies of the software, or if
+you modify it: responsibilities to respect the freedom of others.
+
+  For example, if you distribute copies of such a program, whether
+gratis or for a fee, you must pass on to the recipients the same
+freedoms that you received.  You must make sure that they, too, receive
+or can get the source code.  And you must show them these terms so they
+know their rights.
+
+  Developers that use the GNU GPL protect your rights with two steps:
+(1) assert copyright on the software, and (2) offer you this License
+giving you legal permission to copy, distribute and/or modify it.
+
+  For the developers&#x27; and authors&#x27; protection, the GPL clearly explains
+that there is no warranty for this free software.  For both users&#x27; and
+authors&#x27; sake, the GPL requires that modified versions be marked as
+changed, so that their problems will not be attributed erroneously to
+authors of previous versions.
+
+  Some devices are designed to deny users access to install or run
+modified versions of the software inside them, although the manufacturer
+can do so.  This is fundamentally incompatible with the aim of
+protecting users&#x27; freedom to change the software.  The systematic
+pattern of such abuse occurs in the area of products for individuals to
+use, which is precisely where it is most unacceptable.  Therefore, we
+have designed this version of the GPL to prohibit the practice for those
+products.  If such problems arise substantially in other domains, we
+stand ready to extend this provision to those domains in future versions
+of the GPL, as needed to protect the freedom of users.
+
+  Finally, every program is threatened constantly by software patents.
+States should not allow patents to restrict development and use of
+software on general-purpose computers, but in those that do, we wish to
+avoid the special danger that patents applied to a free program could
+make it effectively proprietary.  To prevent this, the GPL assures that
+patents cannot be used to render the program non-free.
+
+  The precise terms and conditions for copying, distribution and
+modification follow.
+
+                       TERMS AND CONDITIONS
+
+  0. Definitions.
+
+  &quot;This License&quot; refers to version 3 of the GNU General Public License.
+
+  &quot;Copyright&quot; also means copyright-like laws that apply to other kinds of
+works, such as semiconductor masks.
+
+  &quot;The Program&quot; refers to any copyrightable work licensed under this
+License.  Each licensee is addressed as &quot;you&quot;.  &quot;Licensees&quot; and
+&quot;recipients&quot; may be individuals or organizations.
+
+  To &quot;modify&quot; a work means to copy from or adapt all or part of the work
+in a fashion requiring copyright permission, other than the making of an
+exact copy.  The resulting work is called a &quot;modified version&quot; of the
+earlier work or a work &quot;based on&quot; the earlier work.
+
+  A &quot;covered work&quot; means either the unmodified Program or a work based
+on the Program.
+
+  To &quot;propagate&quot; a work means to do anything with it that, without
+permission, would make you directly or secondarily liable for
+infringement under applicable copyright law, except executing it on a
+computer or modifying a private copy.  Propagation includes copying,
+distribution (with or without modification), making available to the
+public, and in some countries other activities as well.
+
+  To &quot;convey&quot; a work means any kind of propagation that enables other
+parties to make or receive copies.  Mere interaction with a user through
+a computer network, with no transfer of a copy, is not conveying.
+
+  An interactive user interface displays &quot;Appropriate Legal Notices&quot;
+to the extent that it includes a convenient and prominently visible
+feature that (1) displays an appropriate copyright notice, and (2)
+tells the user that there is no warranty for the work (except to the
+extent that warranties are provided), that licensees may convey the
+work under this License, and how to view a copy of this License.  If
+the interface presents a list of user commands or options, such as a
+menu, a prominent item in the list meets this criterion.
+
+  1. Source Code.
+
+  The &quot;source code&quot; for a work means the preferred form of the work
+for making modifications to it.  &quot;Object code&quot; means any non-source
+form of a work.
+
+  A &quot;Standard Interface&quot; means an interface that either is an official
+standard defined by a recognized standards body, or, in the case of
+interfaces specified for a particular programming language, one that
+is widely used among developers working in that language.
+
+  The &quot;System Libraries&quot; of an executable work include anything, other
+than the work as a whole, that (a) is included in the normal form of
+packaging a Major Component, but which is not part of that Major
+Component, and (b) serves only to enable use of the work with that
+Major Component, or to implement a Standard Interface for which an
+implementation is available to the public in source code form.  A
+&quot;Major Component&quot;, in this context, means a major essential component
+(kernel, window system, and so on) of the specific operating system
+(if any) on which the executable work runs, or a compiler used to
+produce the work, or an object code interpreter used to run it.
+
+  The &quot;Corresponding Source&quot; for a work in object code form means all
+the source code needed to generate, install, and (for an executable
+work) run the object code and to modify the work, including scripts to
+control those activities.  However, it does not include the work&#x27;s
+System Libraries, or general-purpose tools or generally available free
+programs which are used unmodified in performing those activities but
+which are not part of the work.  For example, Corresponding Source
+includes interface definition files associated with source files for
+the work, and the source code for shared libraries and dynamically
+linked subprograms that the work is specifically designed to require,
+such as by intimate data communication or control flow between those
+subprograms and other parts of the work.
+
+  The Corresponding Source need not include anything that users
+can regenerate automatically from other parts of the Corresponding
+Source.
+
+  The Corresponding Source for a work in source code form is that
+same work.
+
+  2. Basic Permissions.
+
+  All rights granted under this License are granted for the term of
+copyright on the Program, and are irrevocable provided the stated
+conditions are met.  This License explicitly affirms your unlimited
+permission to run the unmodified Program.  The output from running a
+covered work is covered by this License only if the output, given its
+content, constitutes a covered work.  This License acknowledges your
+rights of fair use or other equivalent, as provided by copyright law.
+
+  You may make, run and propagate covered works that you do not
+convey, without conditions so long as your license otherwise remains
+in force.  You may convey covered works to others for the sole purpose
+of having them make modifications exclusively for you, or provide you
+with facilities for running those works, provided that you comply with
+the terms of this License in conveying all material for which you do
+not control copyright.  Those thus making or running the covered works
+for you must do so exclusively on your behalf, under your direction
+and control, on terms that prohibit them from making any copies of
+your copyrighted material outside their relationship with you.
+
+  Conveying under any other circumstances is permitted solely under
+the conditions stated below.  Sublicensing is not allowed; section 10
+makes it unnecessary.
+
+  3. Protecting Users&#x27; Legal Rights From Anti-Circumvention Law.
+
+  No covered work shall be deemed part of an effective technological
+measure under any applicable law fulfilling obligations under article
+11 of the WIPO copyright treaty adopted on 20 December 1996, or
+similar laws prohibiting or restricting circumvention of such
+measures.
+
+  When you convey a covered work, you waive any legal power to forbid
+circumvention of technological measures to the extent such circumvention
+is effected by exercising rights under this License with respect to
+the covered work, and you disclaim any intention to limit operation or
+modification of the work as a means of enforcing, against the work&#x27;s
+users, your or third parties&#x27; legal rights to forbid circumvention of
+technological measures.
+
+  4. Conveying Verbatim Copies.
+
+  You may convey verbatim copies of the Program&#x27;s source code as you
+receive it, in any medium, provided that you conspicuously and
+appropriately publish on each copy an appropriate copyright notice;
+keep intact all notices stating that this License and any
+non-permissive terms added in accord with section 7 apply to the code;
+keep intact all notices of the absence of any warranty; and give all
+recipients a copy of this License along with the Program.
+
+  You may charge any price or no price for each copy that you convey,
+and you may offer support or warranty protection for a fee.
+
+  5. Conveying Modified Source Versions.
+
+  You may convey a work based on the Program, or the modifications to
+produce it from the Program, in the form of source code under the
+terms of section 4, provided that you also meet all of these conditions:
+
+    a) The work must carry prominent notices stating that you modified
+    it, and giving a relevant date.
+
+    b) The work must carry prominent notices stating that it is
+    released under this License and any conditions added under section
+    7.  This requirement modifies the requirement in section 4 to
+    &quot;keep intact all notices&quot;.
+
+    c) You must license the entire work, as a whole, under this
+    License to anyone who comes into possession of a copy.  This
+    License will therefore apply, along with any applicable section 7
+    additional terms, to the whole of the work, and all its parts,
+    regardless of how they are packaged.  This License gives no
+    permission to license the work in any other way, but it does not
+    invalidate such permission if you have separately received it.
+
+    d) If the work has interactive user interfaces, each must display
+    Appropriate Legal Notices; however, if the Program has interactive
+    interfaces that do not display Appropriate Legal Notices, your
+    work need not make them do so.
+
+  A compilation of a covered work with other separate and independent
+works, which are not by their nature extensions of the covered work,
+and which are not combined with it such as to form a larger program,
+in or on a volume of a storage or distribution medium, is called an
+&quot;aggregate&quot; if the compilation and its resulting copyright are not
+used to limit the access or legal rights of the compilation&#x27;s users
+beyond what the individual works permit.  Inclusion of a covered work
+in an aggregate does not cause this License to apply to the other
+parts of the aggregate.
+
+  6. Conveying Non-Source Forms.
+
+  You may convey a covered work in object code form under the terms
+of sections 4 and 5, provided that you also convey the
+machine-readable Corresponding Source under the terms of this License,
+in one of these ways:
+
+    a) Convey the object code in, or embodied in, a physical product
+    (including a physical distribution medium), accompanied by the
+    Corresponding Source fixed on a durable physical medium
+    customarily used for software interchange.
+
+    b) Convey the object code in, or embodied in, a physical product
+    (including a physical distribution medium), accompanied by a
+    written offer, valid for at least three years and valid for as
+    long as you offer spare parts or customer support for that product
+    model, to give anyone who possesses the object code either (1) a
+    copy of the Corresponding Source for all the software in the
+    product that is covered by this License, on a durable physical
+    medium customarily used for software interchange, for a price no
+    more than your reasonable cost of physically performing this
+    conveying of source, or (2) access to copy the
+    Corresponding Source from a network server at no charge.
+
+    c) Convey individual copies of the object code with a copy of the
+    written offer to provide the Corresponding Source.  This
+    alternative is allowed only occasionally and noncommercially, and
+    only if you received the object code with such an offer, in accord
+    with subsection 6b.
+
+    d) Convey the object code by offering access from a designated
+    place (gratis or for a charge), and offer equivalent access to the
+    Corresponding Source in the same way through the same place at no
+    further charge.  You need not require recipients to copy the
+    Corresponding Source along with the object code.  If the place to
+    copy the object code is a network server, the Corresponding Source
+    may be on a different server (operated by you or a third party)
+    that supports equivalent copying facilities, provided you maintain
+    clear directions next to the object code saying where to find the
+    Corresponding Source.  Regardless of what server hosts the
+    Corresponding Source, you remain obligated to ensure that it is
+    available for as long as needed to satisfy these requirements.
+
+    e) Convey the object code using peer-to-peer transmission, provided
+    you inform other peers where the object code and Corresponding
+    Source of the work are being offered to the general public at no
+    charge under subsection 6d.
+
+  A separable portion of the object code, whose source code is excluded
+from the Corresponding Source as a System Library, need not be
+included in conveying the object code work.
+
+  A &quot;User Product&quot; is either (1) a &quot;consumer product&quot;, which means any
+tangible personal property which is normally used for personal, family,
+or household purposes, or (2) anything designed or sold for incorporation
+into a dwelling.  In determining whether a product is a consumer product,
+doubtful cases shall be resolved in favor of coverage.  For a particular
+product received by a particular user, &quot;normally used&quot; refers to a
+typical or common use of that class of product, regardless of the status
+of the particular user or of the way in which the particular user
+actually uses, or expects or is expected to use, the product.  A product
+is a consumer product regardless of whether the product has substantial
+commercial, industrial or non-consumer uses, unless such uses represent
+the only significant mode of use of the product.
+
+  &quot;Installation Information&quot; for a User Product means any methods,
+procedures, authorization keys, or other information required to install
+and execute modified versions of a covered work in that User Product from
+a modified version of its Corresponding Source.  The information must
+suffice to ensure that the continued functioning of the modified object
+code is in no case prevented or interfered with solely because
+modification has been made.
+
+  If you convey an object code work under this section in, or with, or
+specifically for use in, a User Product, and the conveying occurs as
+part of a transaction in which the right of possession and use of the
+User Product is transferred to the recipient in perpetuity or for a
+fixed term (regardless of how the transaction is characterized), the
+Corresponding Source conveyed under this section must be accompanied
+by the Installation Information.  But this requirement does not apply
+if neither you nor any third party retains the ability to install
+modified object code on the User Product (for example, the work has
+been installed in ROM).
+
+  The requirement to provide Installation Information does not include a
+requirement to continue to provide support service, warranty, or updates
+for a work that has been modified or installed by the recipient, or for
+the User Product in which it has been modified or installed.  Access to a
+network may be denied when the modification itself materially and
+adversely affects the operation of the network or violates the rules and
+protocols for communication across the network.
+
+  Corresponding Source conveyed, and Installation Information provided,
+in accord with this section must be in a format that is publicly
+documented (and with an implementation available to the public in
+source code form), and must require no special password or key for
+unpacking, reading or copying.
+
+  7. Additional Terms.
+
+  &quot;Additional permissions&quot; are terms that supplement the terms of this
+License by making exceptions from one or more of its conditions.
+Additional permissions that are applicable to the entire Program shall
+be treated as though they were included in this License, to the extent
+that they are valid under applicable law.  If additional permissions
+apply only to part of the Program, that part may be used separately
+under those permissions, but the entire Program remains governed by
+this License without regard to the additional permissions.
+
+  When you convey a copy of a covered work, you may at your option
+remove any additional permissions from that copy, or from any part of
+it.  (Additional permissions may be written to require their own
+removal in certain cases when you modify the work.)  You may place
+additional permissions on material, added by you to a covered work,
+for which you have or can give appropriate copyright permission.
+
+  Notwithstanding any other provision of this License, for material you
+add to a covered work, you may (if authorized by the copyright holders of
+that material) supplement the terms of this License with terms:
+
+    a) Disclaiming warranty or limiting liability differently from the
+    terms of sections 15 and 16 of this License; or
+
+    b) Requiring preservation of specified reasonable legal notices or
+    author attributions in that material or in the Appropriate Legal
+    Notices displayed by works containing it; or
+
+    c) Prohibiting misrepresentation of the origin of that material, or
+    requiring that modified versions of such material be marked in
+    reasonable ways as different from the original version; or
+
+    d) Limiting the use for publicity purposes of names of licensors or
+    authors of the material; or
+
+    e) Declining to grant rights under trademark law for use of some
+    trade names, trademarks, or service marks; or
+
+    f) Requiring indemnification of licensors and authors of that
+    material by anyone who conveys the material (or modified versions of
+    it) with contractual assumptions of liability to the recipient, for
+    any liability that these contractual assumptions directly impose on
+    those licensors and authors.
+
+  All other non-permissive additional terms are considered &quot;further
+restrictions&quot; within the meaning of section 10.  If the Program as you
+received it, or any part of it, contains a notice stating that it is
+governed by this License along with a term that is a further
+restriction, you may remove that term.  If a license document contains
+a further restriction but permits relicensing or conveying under this
+License, you may add to a covered work material governed by the terms
+of that license document, provided that the further restriction does
+not survive such relicensing or conveying.
+
+  If you add terms to a covered work in accord with this section, you
+must place, in the relevant source files, a statement of the
+additional terms that apply to those files, or a notice indicating
+where to find the applicable terms.
+
+  Additional terms, permissive or non-permissive, may be stated in the
+form of a separately written license, or stated as exceptions;
+the above requirements apply either way.
+
+  8. Termination.
+
+  You may not propagate or modify a covered work except as expressly
+provided under this License.  Any attempt otherwise to propagate or
+modify it is void, and will automatically terminate your rights under
+this License (including any patent licenses granted under the third
+paragraph of section 11).
+
+  However, if you cease all violation of this License, then your
+license from a particular copyright holder is reinstated (a)
+provisionally, unless and until the copyright holder explicitly and
+finally terminates your license, and (b) permanently, if the copyright
+holder fails to notify you of the violation by some reasonable means
+prior to 60 days after the cessation.
+
+  Moreover, your license from a particular copyright holder is
+reinstated permanently if the copyright holder notifies you of the
+violation by some reasonable means, this is the first time you have
+received notice of violation of this License (for any work) from that
+copyright holder, and you cure the violation prior to 30 days after
+your receipt of the notice.
+
+  Termination of your rights under this section does not terminate the
+licenses of parties who have received copies or rights from you under
+this License.  If your rights have been terminated and not permanently
+reinstated, you do not qualify to receive new licenses for the same
+material under section 10.
+
+  9. Acceptance Not Required for Having Copies.
+
+  You are not required to accept this License in order to receive or
+run a copy of the Program.  Ancillary propagation of a covered work
+occurring solely as a consequence of using peer-to-peer transmission
+to receive a copy likewise does not require acceptance.  However,
+nothing other than this License grants you permission to propagate or
+modify any covered work.  These actions infringe copyright if you do
+not accept this License.  Therefore, by modifying or propagating a
+covered work, you indicate your acceptance of this License to do so.
+
+  10. Automatic Licensing of Downstream Recipients.
+
+  Each time you convey a covered work, the recipient automatically
+receives a license from the original licensors, to run, modify and
+propagate that work, subject to this License.  You are not responsible
+for enforcing compliance by third parties with this License.
+
+  An &quot;entity transaction&quot; is a transaction transferring control of an
+organization, or substantially all assets of one, or subdividing an
+organization, or merging organizations.  If propagation of a covered
+work results from an entity transaction, each party to that
+transaction who receives a copy of the work also receives whatever
+licenses to the work the party&#x27;s predecessor in interest had or could
+give under the previous paragraph, plus a right to possession of the
+Corresponding Source of the work from the predecessor in interest, if
+the predecessor has it or can get it with reasonable efforts.
+
+  You may not impose any further restrictions on the exercise of the
+rights granted or affirmed under this License.  For example, you may
+not impose a license fee, royalty, or other charge for exercise of
+rights granted under this License, and you may not initiate litigation
+(including a cross-claim or counterclaim in a lawsuit) alleging that
+any patent claim is infringed by making, using, selling, offering for
+sale, or importing the Program or any portion of it.
+
+  11. Patents.
+
+  A &quot;contributor&quot; is a copyright holder who authorizes use under this
+License of the Program or a work on which the Program is based.  The
+work thus licensed is called the contributor&#x27;s &quot;contributor version&quot;.
+
+  A contributor&#x27;s &quot;essential patent claims&quot; are all patent claims
+owned or controlled by the contributor, whether already acquired or
+hereafter acquired, that would be infringed by some manner, permitted
+by this License, of making, using, or selling its contributor version,
+but do not include claims that would be infringed only as a
+consequence of further modification of the contributor version.  For
+purposes of this definition, &quot;control&quot; includes the right to grant
+patent sublicenses in a manner consistent with the requirements of
+this License.
+
+  Each contributor grants you a non-exclusive, worldwide, royalty-free
+patent license under the contributor&#x27;s essential patent claims, to
+make, use, sell, offer for sale, import and otherwise run, modify and
+propagate the contents of its contributor version.
+
+  In the following three paragraphs, a &quot;patent license&quot; is any express
+agreement or commitment, however denominated, not to enforce a patent
+(such as an express permission to practice a patent or covenant not to
+sue for patent infringement).  To &quot;grant&quot; such a patent license to a
+party means to make such an agreement or commitment not to enforce a
+patent against the party.
+
+  If you convey a covered work, knowingly relying on a patent license,
+and the Corresponding Source of the work is not available for anyone
+to copy, free of charge and under the terms of this License, through a
+publicly available network server or other readily accessible means,
+then you must either (1) cause the Corresponding Source to be so
+available, or (2) arrange to deprive yourself of the benefit of the
+patent license for this particular work, or (3) arrange, in a manner
+consistent with the requirements of this License, to extend the patent
+license to downstream recipients.  &quot;Knowingly relying&quot; means you have
+actual knowledge that, but for the patent license, your conveying the
+covered work in a country, or your recipient&#x27;s use of the covered work
+in a country, would infringe one or more identifiable patents in that
+country that you have reason to believe are valid.
+
+  If, pursuant to or in connection with a single transaction or
+arrangement, you convey, or propagate by procuring conveyance of, a
+covered work, and grant a patent license to some of the parties
+receiving the covered work authorizing them to use, propagate, modify
+or convey a specific copy of the covered work, then the patent license
+you grant is automatically extended to all recipients of the covered
+work and works based on it.
+
+  A patent license is &quot;discriminatory&quot; if it does not include within
+the scope of its coverage, prohibits the exercise of, or is
+conditioned on the non-exercise of one or more of the rights that are
+specifically granted under this License.  You may not convey a covered
+work if you are a party to an arrangement with a third party that is
+in the business of distributing software, under which you make payment
+to the third party based on the extent of your activity of conveying
+the work, and under which the third party grants, to any of the
+parties who would receive the covered work from you, a discriminatory
+patent license (a) in connection with copies of the covered work
+conveyed by you (or copies made from those copies), or (b) primarily
+for and in connection with specific products or compilations that
+contain the covered work, unless you entered into that arrangement,
+or that patent license was granted, prior to 28 March 2007.
+
+  Nothing in this License shall be construed as excluding or limiting
+any implied license or other defenses to infringement that may
+otherwise be available to you under applicable patent law.
+
+  12. No Surrender of Others&#x27; Freedom.
+
+  If conditions are imposed on you (whether by court order, agreement or
+otherwise) that contradict the conditions of this License, they do not
+excuse you from the conditions of this License.  If you cannot convey a
+covered work so as to satisfy simultaneously your obligations under this
+License and any other pertinent obligations, then as a consequence you may
+not convey it at all.  For example, if you agree to terms that obligate you
+to collect a royalty for further conveying from those to whom you convey
+the Program, the only way you could satisfy both those terms and this
+License would be to refrain entirely from conveying the Program.
+
+  13. Use with the GNU Affero General Public License.
+
+  Notwithstanding any other provision of this License, you have
+permission to link or combine any covered work with a work licensed
+under version 3 of the GNU Affero General Public License into a single
+combined work, and to convey the resulting work.  The terms of this
+License will continue to apply to the part which is the covered work,
+but the special requirements of the GNU Affero General Public License,
+section 13, concerning interaction through a network will apply to the
+combination as such.
+
+  14. Revised Versions of this License.
+
+  The Free Software Foundation may publish revised and/or new versions of
+the GNU General Public License from time to time.  Such new versions will
+be similar in spirit to the present version, but may differ in detail to
+address new problems or concerns.
+
+  Each version is given a distinguishing version number.  If the
+Program specifies that a certain numbered version of the GNU General
+Public License &quot;or any later version&quot; applies to it, you have the
+option of following the terms and conditions either of that numbered
+version or of any later version published by the Free Software
+Foundation.  If the Program does not specify a version number of the
+GNU General Public License, you may choose any version ever published
+by the Free Software Foundation.
+
+  If the Program specifies that a proxy can decide which future
+versions of the GNU General Public License can be used, that proxy&#x27;s
+public statement of acceptance of a version permanently authorizes you
+to choose that version for the Program.
+
+  Later license versions may give you additional or different
+permissions.  However, no additional obligations are imposed on any
+author or copyright holder as a result of your choosing to follow a
+later version.
+
+  15. Disclaimer of Warranty.
+
+  THERE IS NO WARRANTY FOR THE PROGRAM, TO THE EXTENT PERMITTED BY
+APPLICABLE LAW.  EXCEPT WHEN OTHERWISE STATED IN WRITING THE COPYRIGHT
+HOLDERS AND/OR OTHER PARTIES PROVIDE THE PROGRAM &quot;AS IS&quot; WITHOUT WARRANTY
+OF ANY KIND, EITHER EXPRESSED OR IMPLIED, INCLUDING, BUT NOT LIMITED TO,
+THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+PURPOSE.  THE ENTIRE RISK AS TO THE QUALITY AND PERFORMANCE OF THE PROGRAM
+IS WITH YOU.  SHOULD THE PROGRAM PROVE DEFECTIVE, YOU ASSUME THE COST OF
+ALL NECESSARY SERVICING, REPAIR OR CORRECTION.
+
+  16. Limitation of Liability.
+
+  IN NO EVENT UNLESS REQUIRED BY APPLICABLE LAW OR AGREED TO IN WRITING
+WILL ANY COPYRIGHT HOLDER, OR ANY OTHER PARTY WHO MODIFIES AND/OR CONVEYS
+THE PROGRAM AS PERMITTED ABOVE, BE LIABLE TO YOU FOR DAMAGES, INCLUDING ANY
+GENERAL, SPECIAL, INCIDENTAL OR CONSEQUENTIAL DAMAGES ARISING OUT OF THE
+USE OR INABILITY TO USE THE PROGRAM (INCLUDING BUT NOT LIMITED TO LOSS OF
+DATA OR DATA BEING RENDERED INACCURATE OR LOSSES SUSTAINED BY YOU OR THIRD
+PARTIES OR A FAILURE OF THE PROGRAM TO OPERATE WITH ANY OTHER PROGRAMS),
+EVEN IF SUCH HOLDER OR OTHER PARTY HAS BEEN ADVISED OF THE POSSIBILITY OF
+SUCH DAMAGES.
+
+  17. Interpretation of Sections 15 and 16.
+
+  If the disclaimer of warranty and limitation of liability provided
+above cannot be given local legal effect according to their terms,
+reviewing courts shall apply local law that most closely approximates
+an absolute waiver of all civil liability in connection with the
+Program, unless a warranty or assumption of liability accompanies a
+copy of the Program in return for a fee.
+
+                     END OF TERMS AND CONDITIONS
+
+            How to Apply These Terms to Your New Programs
+
+  If you develop a new program, and you want it to be of the greatest
+possible use to the public, the best way to achieve this is to make it
+free software which everyone can redistribute and change under these terms.
+
+  To do so, attach the following notices to the program.  It is safest
+to attach them to the start of each source file to most effectively
+state the exclusion of warranty; and each file should have at least
+the &quot;copyright&quot; line and a pointer to where the full notice is found.
+
+    &lt;one line to give the program&#x27;s name and a brief idea of what it does.&gt;
+    Copyright (C) &lt;year&gt;  &lt;name of author&gt;
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see &lt;https://www.gnu.org/licenses/&gt;.
+
+Also add information on how to contact you by electronic and paper mail.
+
+  If the program does terminal interaction, make it output a short
+notice like this when it starts in an interactive mode:
+
+    &lt;program&gt;  Copyright (C) &lt;year&gt;  &lt;name of author&gt;
+    This program comes with ABSOLUTELY NO WARRANTY; for details type `show w&#x27;.
+    This is free software, and you are welcome to redistribute it
+    under certain conditions; type `show c&#x27; for details.
+
+The hypothetical commands `show w&#x27; and `show c&#x27; should show the appropriate
+parts of the General Public License.  Of course, your program&#x27;s commands
+might be different; for a GUI interface, you would use an &quot;about box&quot;.
+
+  You should also get your employer (if you work as a programmer) or school,
+if any, to sign a &quot;copyright disclaimer&quot; for the program, if necessary.
+For more information on this, and how to apply and follow the GNU GPL, see
+&lt;https://www.gnu.org/licenses/&gt;.
+
+  The GNU General Public License does not permit incorporating your program
+into proprietary programs.  If your program is a subroutine library, you
+may consider it more useful to permit linking proprietary applications with
+the library.  If this is what you want to do, use the GNU Lesser General
+Public License instead of this License.  But first, please read
+&lt;https://www.gnu.org/licenses/why-not-lgpl.html&gt;.
+</code></pre>
+</main><!-- /za:content -->
+</div>
+<footer class="za-foot">
+<!-- za:foot --><div class="za-foot-orig"><p>译自 wrong-nebula 的 GitHub 仓库 forma。原文：<a href="https://github.com/wrong-nebula/forma">github.com/wrong-nebula/forma</a>。仓库以 GPL-3.0-or-later 发布（LICENSE 为 GNU GPLv3 文本）。本页为项目导读，附录为 README 全文中译、英文原文与 LICENSE 原文。封面为字标，并转载仓库 README 配图。下架请求：<a href="https://github.com/BreakDimbo/zh-blog-mirrors/issues/new?title=Removal%20request">提交 issue</a>。</p></div><!-- /za:foot -->
+<div class="za-foot-std" data-za-gen>
+<p>非官方中文镜像 / 翻译 / 评述，仅供阅读学习；原文与配图版权归原作者及权利人所有。原文：<a href="https://github.com/wrong-nebula/forma" rel="noopener">github.com/wrong-nebula/forma</a>。如需删除，请 <a href="https://github.com/BreakDimbo/zh-blog-mirrors/issues/new?title=Removal%20request">提交移除请求</a>。</p>
+<p><span class="mark">zh-blog-mirrors</span> · <a href="../">返回文库首页</a> · <a href="https://github.com/BreakDimbo/zh-blog-mirrors">GitHub</a></p>
+</div>
+</footer>
+</div>
+</body>
+</html>
