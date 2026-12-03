@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>「Agent Skills」：从规格到上线，二十六份给编码智能体的工程技能</title>
+<meta name="description" content="Addy Osmani 的 agent-skills 项目导读：把资深工程流程写成 26 份给编码智能体用的技能，外加 10 条贯穿开发周期的斜杠命令。仓库为 MIT（Copyright (c) 2025 Addy Osmani）。本页为项目导读，附录为 README 全文中译、英文原文与 LICENSE 原文。封面为字标。仓库页星数、分叉数和「70 多种智能体」等为页面或原文当时所示，会变。">
+<meta property="og:title" content="「Agent Skills」：从规格到上线，二十六份给编码智能体的工程技能">
+<meta property="og:description" content="从规格到上线的 26 份开源工程技能。仓库 MIT。导读 + README 中译。">
+<meta property="og:image" content="images/cover.webp">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600&family=Cormorant+Garamond:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/article.css"><script defer src="../assets/article.js"></script>
+
+<!-- zbm-nav:head --><link rel="stylesheet" href="../assets/nav.css"><script defer src="../assets/nav.js"></script><!-- /zbm-nav:head -->
+<!-- re:head --><script>(function(d){var r=d.documentElement,q=location.search,on=/[?&]re=on\b/.test(q),off=/[?&]re=off\b/.test(q);if(!off)on=true;try{var t=localStorage.getItem("zbm-theme");if(t==="light"||t==="dark")r.setAttribute("data-theme",t);localStorage.removeItem("zbm-re");if(/[?&]re=on\b/.test(q))localStorage.removeItem("zbm-re2");else if(off)localStorage.setItem("zbm-re2","off");else on=localStorage.getItem("zbm-re2")!=="off"}catch(e){}if(!("noModule" in d.createElement("script")))on=false;r.setAttribute("data-re",on?"on":"off");if(!on)return;var b="../assets/reading-effect/",l=d.createElement("link");l.rel="stylesheet";l.setAttribute("blocking","render");l.href=b+"reading-effect.css";d.head.appendChild(l);var m=d.createElement("script");m.type="module";m.src=b+"reading-effect.js";d.head.appendChild(m);r.classList.add("re-js");setTimeout(function(){if(!r.classList.contains("re-ready"))r.classList.remove("re-js")},8000)})(document)</script><!-- /re:head -->
+</head>
+<body class="za">
+<!-- zbm-nav --><a class="zbm-nav" data-zbm-nav href="../" aria-label="返回录像带书店首页"><span class="zbm-arrow" aria-hidden="true">←</span><span>录像带书店</span></a><!-- /zbm-nav -->
+<!-- za:article v1 -->
+<div class="za-page">
+<header class="za-head">
+<p class="za-kicker" data-za-gen><span>导读 + README 中译</span><time datetime="2026-12-03">2026.12.03</time></p>
+<h1 class="za-title">「Agent Skills」：从规格到上线，二十六份给编码智能体的工程技能</h1>
+<p class="za-sub" lang="en" data-za-gen>addyosmani/agent-skills · 导读 + README 全文中译</p>
+<p class="za-meta" data-za-gen><span>来源 · GitHub · addyosmani/agent-skills（Addy Osmani，MIT）</span><span>收录 · 2026-12-03</span><span><a href="https://github.com/addyosmani/agent-skills" rel="noopener">查看原文 ↗</a></span></p>
+<!-- za:origin --><div class="za-origin"><p class="source">作者：Addy Osmani（README 所列协作者：Federico Bartoli、Joan León） · 仓库：<a href="https://github.com/addyosmani/agent-skills" rel="noopener">addyosmani/agent-skills</a>（<a href="https://github.com/addyosmani/agent-skills/blob/main/LICENSE" rel="noopener">MIT License</a>，Copyright (c) 2025 Addy Osmani） · 核对：2026-12-03（新加坡时间） · <a href="https://github.com/BreakDimbo/zh-blog-mirrors/issues/new?title=Removal%20request">移除请求</a></p></div><!-- /za:origin -->
+</header>
+<div class="za-layout"><aside class="za-toc" data-za-gen hidden></aside>
+<!-- za:content --><main class="za-content">
+<p class="lede">Addy Osmani 把资深工程师在生产环境里会坚持的流程，写成一套给编码智能体用的技能包：先写规格，再拆任务，再一小片一小片地实现，用测试证明它成立，最后才评审、上线。仓库名叫 <strong>agent-skills</strong>，以 MIT 许可发布。主线是二十六份技能，外加十条贯穿开发周期的斜杠命令；也可以按你正在做的事情自动启用相应技能。</p>
+
+<div class="notice"><strong>版权说明：</strong>仓库以 MIT 许可发布（Copyright (c) 2025 Addy Osmani）。本页为项目导读，附录为 README 全文中译、英文原文，以及 LICENSE 原文。封面为字标，未使用第三方人物照片。</div>
+
+<figure>
+<img class="cover" src="images/cover.webp" width="1280" height="720" alt="浅米色底上的字标封面：左侧一个很大的衬线数字 26，右侧写着「从规格到上线」和「二十六份给编码智能体的工程技能」，底部是规格、计划、实现、验证、评审、上线六个阶段。">
+<figcaption>字标封面：从规格到上线的六个阶段。本页未使用人物照片。</figcaption>
+</figure>
+
+<nav class="toc"><strong>目录</strong><ol>
+<li><a href="#what">这是什么</a></li>
+<li><a href="#commands">十条命令</a></li>
+<li><a href="#skills">二十六份技能</a></li>
+<li><a href="#install">怎么安装</a></li>
+<li><a href="#how">技能怎样写成</a></li>
+<li><a href="#structure">仓库结构</a></li>
+<li><a href="#license-note">许可与版本</a></li>
+<li><a href="#related">相关阅读</a></li>
+<li><a href="#readme-zh">附录 A：README 全文中译</a></li>
+<li><a href="#readme-en">附录 B：README 英文原文</a></li>
+<li><a href="#license">附录 C：LICENSE（MIT）原文</a></li>
+</ol></nav>
+
+<h2 id="what">这是什么</h2>
+<p><a href="https://github.com/addyosmani/agent-skills" rel="noopener">addyosmani/agent-skills</a> 是一套写给编码智能体的工程技能合集。README 把它概括为「给人工智能编码智能体用的、可直接投入生产的工程技能」：把资深工程师使用的工作流、质量闸门和做法，写成智能体在每个阶段都能一以贯之遵守的步骤。</p>
+<p>它针对的问题也很明确。编码智能体默认会走最短的路，于是规格、测试、安全评审这些让软件可靠的步骤常常被跳过。这套技能要强制执行的，是同一套生产纪律：什么时候写规格，测什么，怎样评审，何时上线。</p>
+<p>技能写在 <code>skills/</code> 目录，每份都是一篇带 YAML 头信息的 <code>SKILL.md</code>。README 写明共有 26 份——25 份贯穿生命周期的技能，外加一份元技能 <code>using-agent-skills</code>，用来判断当前工作该走哪一条工作流。本页打开 <code>main</code> 分支上这 26 份 <code>SKILL.md</code>，文件均存在，与 README 的数字相符。根目录的 <code>plugin.json</code> 将版本写作 <code>0.6.18</code>，项目主页列为 <a href="https://skills.addy.ie" rel="noopener">skills.addy.ie</a>。</p>
+<p>README 还说，这些技能写入了 Google 工程文化里的若干做法，并点名 <span lang="en">Software Engineering at Google</span> 与 Google 的工程实践指南，以及 Hyrum's Law、Beyonce Rule、Chesterton's Fence、主干开发、Shift Left 等概念。出处与具体写法学说均来自 README。</p>
+<p>创建者是 Addy Osmani。README 的团队表还列出协作者 Federico Bartoli 与 Joan León。</p>
+
+<h2 id="commands">十条命令</h2>
+<p>合集提供十条斜杠命令，作为进入相应技能的入口。在 Claude Code 里，它们会作为插件命令安装；若与内置命令重名（例如 <code>/review</code>），README 要求改用带命名空间的形式 <code>/agent-skills:review</code>。</p>
+<table>
+<thead><tr><th>你在做什么</th><th>命令</th><th>关键原则</th></tr></thead>
+<tbody>
+<tr><td>定义要做的是什么</td><td><code>/spec</code></td><td>先写规格，再写代码</td></tr>
+<tr><td>计划怎么做</td><td><code>/plan</code></td><td>任务要小、要原子化</td></tr>
+<tr><td>增量地实现</td><td><code>/build</code></td><td>一次只做一片</td></tr>
+<tr><td>证明它成立</td><td><code>/test</code></td><td>测试即证据</td></tr>
+<tr><td>定下质量标准</td><td><code>/constraints</code></td><td>决定一次，处处执行</td></tr>
+<tr><td>合并前评审</td><td><code>/review</code></td><td>让代码更健康</td></tr>
+<tr><td>审计网页性能</td><td><code>/webperf</code></td><td>先测量，再优化</td></tr>
+<tr><td>审计无障碍</td><td><code>/a11y</code></td><td>自动化只是冒烟测试；手工核验才把审计做完</td></tr>
+<tr><td>简化代码</td><td><code>/code-simplify</code></td><td>清楚比巧妙更重要</td></tr>
+<tr><td>发布到生产环境</td><td><code>/ship</code></td><td>更快反而更安全</td></tr>
+</tbody>
+</table>
+<p>规格写好之后，可以用 <code>/build auto</code>：你批准一次计划，随后它按任务自主推进。README 强调，它去掉的是任务与任务之间的人工介入，而不是核验——每一项任务仍然测试驱动、并且单独提交；遇到失败或有风险的步骤，它会停下来。</p>
+<p>命令之外，技能也可以按当前工作自动启用。例如设计 API 会触发 <code>api-and-interface-design</code>，做界面会触发 <code>frontend-ui-engineering</code>。</p>
+
+<h2 id="skills">二十六份技能</h2>
+<p>命令只是入口。二十六份技能按阶段分成七组。下面的说明摘自 README 的技能表，技能名保持原名，便于对照仓库。</p>
+
+<h3 id="skills-meta">元技能：弄清该用哪一份</h3>
+<table>
+<thead><tr><th>技能</th><th>它做什么</th><th>什么时候用</th></tr></thead>
+<tbody>
+<tr><td><code>using-agent-skills</code></td><td>把到来的工作映射到正确的技能工作流，并定义共用的操作规则</td><td>开始一次会话，或决定该用哪一份技能时</td></tr>
+</tbody>
+</table>
+
+<h3 id="skills-define">定义：先把要做的事情说清楚</h3>
+<table>
+<thead><tr><th>技能</th><th>它做什么</th><th>什么时候用</th></tr></thead>
+<tbody>
+<tr><td><code>interview-me</code></td><td>一次只问一个问题的访谈，挖出用户真正想要的，而不是他们以为自己该要的，直到约 95% 的把握</td><td>需求说不清，或用户说了「interview me / grill me」</td></tr>
+<tr><td><code>idea-refine</code></td><td>结构化的发散/收敛思考，把模糊想法变成具体方案</td><td>你有一个粗糙概念，需要展开</td></tr>
+<tr><td><code>spec-driven-development</code></td><td>在写任何代码之前，先写一份覆盖目标、命令、结构、代码风格、测试和边界的产品需求文档</td><td>开始一个新项目、新功能或重大变更</td></tr>
+<tr><td><code>constraint-driven-development</code></td><td>通过访谈帮你定下带合理默认阈值的质量标准，写出 <code>CONSTRAINTS.md</code>，按成本放置每项检查，并抓住智能体为了变绿而关掉检查或跳过测试的行为</td><td>标准还没写下来，或智能体产出的东西已经多到没人读</td></tr>
+</tbody>
+</table>
+
+<h3 id="skills-plan">计划：拆开来</h3>
+<table>
+<thead><tr><th>技能</th><th>它做什么</th><th>什么时候用</th></tr></thead>
+<tbody>
+<tr><td><code>planning-and-task-breakdown</code></td><td>把规格拆成小而可核验的任务，写清验收标准和依赖顺序</td><td>你已有规格，需要可执行的单元</td></tr>
+</tbody>
+</table>
+
+<h3 id="skills-build">构建：写代码</h3>
+<table>
+<thead><tr><th>技能</th><th>它做什么</th><th>什么时候用</th></tr></thead>
+<tbody>
+<tr><td><code>incremental-implementation</code></td><td>薄的纵向切片——实现、测试、核验、提交。特性开关、安全的默认值、便于回滚的改动</td><td>任何触及不止一个文件的变更</td></tr>
+<tr><td><code>test-driven-development</code></td><td>红-绿-重构，测试金字塔（80/15/5），测试体量，测试里宁可用 DAMP 而不是 DRY，Beyonce Rule，浏览器测试</td><td>实现逻辑、修缺陷，或改行为</td></tr>
+<tr><td><code>context-engineering</code></td><td>在恰当的时候给智能体恰当的信息——规则文件、上下文打包、MCP 集成</td><td>开始一次会话、切换任务，或输出质量下降时</td></tr>
+<tr><td><code>source-driven-development</code></td><td>每一个框架决策都落到官方文档上——核验、引用来源，并标出未经核实的部分</td><td>你希望为任意框架或库写出有权威出处、可引用的代码</td></tr>
+<tr><td><code>doubt-driven-development</code></td><td>对进行中的每一个非平凡决策做对抗性的新鲜上下文评审——主张 → 抽取 → 质疑 → 调和 → 停止，并可在用户授权后升级到跨模型核验</td><td>赌注很高（生产、安全、不可逆），或不熟悉代码，或一份自信的输出现在核验比以后调试更便宜</td></tr>
+<tr><td><code>frontend-ui-engineering</code></td><td>组件架构、设计系统、状态管理、响应式设计、WCAG 2.1 AA 无障碍</td><td>构建或修改面向用户的界面</td></tr>
+<tr><td><code>api-and-interface-design</code></td><td>契约先行，Hyrum's Law，One-Version Rule，错误语义，边界校验</td><td>设计 API、模块边界或公共接口</td></tr>
+</tbody>
+</table>
+
+<h3 id="skills-verify">验证：证明它成立</h3>
+<table>
+<thead><tr><th>技能</th><th>它做什么</th><th>什么时候用</th></tr></thead>
+<tbody>
+<tr><td><code>browser-testing-with-devtools</code></td><td>用 Chrome DevTools MCP 取得现场运行时数据——DOM 检查、控制台日志、网络追踪、性能剖析</td><td>构建或调试任何在浏览器里运行的东西</td></tr>
+<tr><td><code>debugging-and-error-recovery</code></td><td>五步分诊：复现、定位、缩小、修复、防护。停线规则，安全回退</td><td>测试失败、构建损坏，或行为出乎意料</td></tr>
+</tbody>
+</table>
+
+<h3 id="skills-review">评审：合并前的质量闸门</h3>
+<table>
+<thead><tr><th>技能</th><th>它做什么</th><th>什么时候用</th></tr></thead>
+<tbody>
+<tr><td><code>code-review-and-quality</code></td><td>五轴评审，变更体量（约 100 行），严重程度标签（Nit / Optional / FYI），评审速度规范，拆分策略</td><td>合并任何变更之前</td></tr>
+<tr><td><code>code-simplification</code></td><td>Chesterton's Fence，Rule of 500，在精确保持行为的前提下降低复杂度</td><td>代码能跑，但比应有的更难读、更难维护</td></tr>
+<tr><td><code>security-and-hardening</code></td><td>OWASP Top 10 预防，鉴权模式，密钥管理，依赖审计，三层边界体系</td><td>处理用户输入、鉴权、数据存储或外部集成</td></tr>
+<tr><td><code>performance-optimization</code></td><td>测量先行——Core Web Vitals 目标、剖析工作流、打包分析、反模式检测</td><td>已有性能要求，或你怀疑出现了回退</td></tr>
+<tr><td><code>accessibility-engineering</code></td><td>审计既有界面是否符合 WCAG 2.2 AA，并修复发现的问题——axe-core 与 pa11y 命令、键盘与屏幕阅读器测试、按严重程度分诊</td><td>上线前审计页面或组件的无障碍</td></tr>
+</tbody>
+</table>
+
+<h3 id="skills-ship">交付：有把握地部署</h3>
+<table>
+<thead><tr><th>技能</th><th>它做什么</th><th>什么时候用</th></tr></thead>
+<tbody>
+<tr><td><code>git-workflow-and-versioning</code></td><td>主干开发，原子提交，变更体量（约 100 行），把提交当作保存点的模式</td><td>任何代码变更（始终适用）</td></tr>
+<tr><td><code>ci-cd-and-automation</code></td><td>Shift Left，Faster is Safer，特性开关，质量闸门流水线，失败反馈环</td><td>建立或修改构建与部署流水线</td></tr>
+<tr><td><code>deprecation-and-migration</code></td><td>把代码当作负债，强制废弃与建议废弃，迁移模式，清除僵尸代码</td><td>移除旧系统、迁移用户，或下线功能</td></tr>
+<tr><td><code>documentation-and-adrs</code></td><td>架构决策记录、API 文档、行内文档标准——把「为什么」写下来</td><td>做架构决策、改 API，或交付功能</td></tr>
+<tr><td><code>observability-and-instrumentation</code></td><td>结构化日志、RED 指标、OpenTelemetry 追踪、基于症状的告警——边构建边埋点</td><td>添加遥测，或交付任何要在生产环境运行的东西</td></tr>
+<tr><td><code>shipping-and-launch</code></td><td>上线前清单，特性开关生命周期，分阶段放量，回滚程序，监控准备</td><td>准备部署到生产环境</td></tr>
+</tbody>
+</table>
+<p>此外还有五份预置评审人设（<code>code-reviewer</code>、<code>test-engineer</code>、<code>security-auditor</code>、<code>web-performance-auditor</code>、<code>accessibility-auditor</code>），以及七份参考清单，供技能在需要时拉取。本页不转载这些文件的正文，完整列表见附录中的 README。</p>
+
+<h2 id="install">怎么安装</h2>
+<p>README 把最快的路径写成一条命令，借助开放的 <a href="https://github.com/vercel-labs/skills" rel="noopener">skills CLI</a>：</p>
+<pre><code>npx skills add addyosmani/agent-skills            # 安装全部 26 份技能
+npx skills add addyosmani/agent-skills --list     # 安装前先浏览</code></pre>
+<p>也可以加 <code>--skill</code> 只装一份，例如 <code>code-review-and-quality</code>、<code>interview-me</code> 或 <code>test-driven-development</code>。README 提醒：按技能安装只会复制 <code>skills/&lt;name&gt;/</code>，不会带上仓库级的 <code>references/</code> 目录，指向共享清单的路径会找不到；需要那些清单时，应改用整仓集成、克隆仓库，或把清单复制进已安装的技能里。这一可移植性缺口，README 记在 <a href="https://github.com/addyosmani/agent-skills/issues/361" rel="noopener">#361</a>。</p>
+<p>README 写道，该 CLI 可装进 70 多种智能体（并列了 Claude Code、Cursor、Codex、Copilot、Cline 等）。以下为原文自报，本页未逐一核对宿主名单。</p>
+<p>仓库还为若干宿主写了原生安装说明，包括 Claude Code（README 称为推荐方式）、Cursor、Antigravity CLI、Gemini CLI、Windsurf、OpenCode、GitHub Copilot 与 Copilot CLI、Kiro、Codex（README 写明需 Codex CLI v0.122 及以上）以及 Command Code。细节、排错和各宿主的已知限制见仓库 <code>docs/</code> 目录，附录中的 README 中译保留了这些小节。已有代码库若要逐步铺开，README 指向 <code>docs/adoption-guide.md</code>，本页不转载该文。</p>
+
+<h2 id="how">技能怎样写成</h2>
+<p>每一份 <code>SKILL.md</code> 都按同一套骨架来写：头信息里是名称和「什么时候用」的描述，正文则依次是概述、适用时机、分步过程、常见借口与反驳、危险信号，以及必须交出的证据。本页抽看了元技能、规格驱动开发、测试驱动开发和代码评审这几份，结构与 README 的说明相符。</p>
+<p>README 把设计取舍概括为四条。技能是智能体要遵循的工作流，不是给它读的长文；每一份都要有步骤、检查点和退出标准。每一份都带一张反合理化对照表，预先堵住「测试我稍后补」这类借口。核验不可商量，结尾必须是测试通过、构建输出或运行时数据，「看起来对」不够。入口是 <code>SKILL.md</code>，配套参考只在需要时加载，以减少 token 占用——也就是渐进披露。</p>
+<p>仓库另有 <code>docs/comparison.md</code>，把这套技能与 <a href="https://github.com/obra/superpowers" rel="noopener">Superpowers</a>、<a href="https://github.com/mattpocock/skills" rel="noopener">Matt Pocock 的 skills</a> 对照。本页不转载该文。</p>
+
+<h2 id="structure">仓库结构</h2>
+<p>按 README 的项目结构表，可移植的核心留在共享目录里，宿主专用路径则是各工具原生的发现约定，不能随意改名。</p>
+<table>
+<thead><tr><th>层</th><th>路径（README 所写）</th><th>用途</th></tr></thead>
+<tbody>
+<tr><td>共享工作流核心</td><td><code>skills/</code>（26 份技能）</td><td>每种集成都会用到的、可移植的 <code>SKILL.md</code></td></tr>
+<tr><td>共享评审材料</td><td><code>agents/</code>（5 个人设），<code>references/</code>（7 份清单）</td><td>专家评审，以及整仓安装才会带上的包级清单</td></tr>
+<tr><td>Claude Code 适配</td><td><code>.claude/commands/</code>（10 条命令），<code>.claude-plugin/</code>，<code>hooks/</code></td><td>斜杠命令包装、市场元数据、生命周期钩子</td></tr>
+<tr><td>Gemini CLI 适配</td><td><code>.gemini/commands/</code>（10 条命令）</td><td>Gemini 原生的 TOML 命令包装</td></tr>
+<tr><td>Antigravity CLI 适配</td><td><code>commands/</code>（10 条命令），<code>plugin.json</code></td><td>旧的 TOML 包装和根目录插件清单</td></tr>
+<tr><td>Codex 适配</td><td><code>.codex-plugin/</code>，<code>.agents/plugins/</code></td><td>插件元数据和市场登记；Codex 直接消费 <code>skills/</code></td></tr>
+<tr><td>GitHub Copilot CLI 适配</td><td><code>plugin.json</code></td><td>按约定发现 <code>skills/</code>，不登记生命周期包装命令</td></tr>
+<tr><td>贡献者工具</td><td><code>scripts/</code>（13 个脚本），<code>evals/</code>（26 份用例），<code>.github/workflows/</code></td><td>校验、路由评测和持续集成</td></tr>
+<tr><td>文档</td><td><code>docs/</code></td><td>通用说明和按工具划分的安装指南</td></tr>
+</tbody>
+</table>
+<p>其中 26 份技能已在 <code>main</code> 上核对存在。人设、清单、脚本和评测用例的份数均摘自 README，本页未逐一打开这些文件清点。仓库根目录还可以看到 <code>AGENTS.md</code>、<code>CLAUDE.md</code>、<code>CONTRIBUTING.md</code>、<code>LICENSE</code> 与 <code>README.md</code>。</p>
+
+<h2 id="license-note">许可与版本</h2>
+<p>根目录 <code>LICENSE</code> 为 MIT License，版权行写作 Copyright (c) 2025 Addy Osmani。2026-12-03（新加坡时间）核对该文件，并与仓库页所示 SPDX 标识「MIT License」相符。README 的许可一句是：「MIT——你可以在自己的项目、团队和工具里使用这些技能。」</p>
+<p>同日读取的根目录 <code>plugin.json</code> 将 <code>version</code> 写作 <code>0.6.18</code>，<code>license</code> 写作 <code>MIT</code>。仓库页当时显示约 12.2 万星、约 1.27 万次分叉、593 名关注者、905 次提交、20 个发行版；创建时间为 2026-02-15 20:20 UTC（新加坡时间 2026-02-16 04:20）。这些数字取自当时的仓库页，会变。</p>
+<p>默认分支为 <code>main</code>。本页依据该分支上的 README、LICENSE、<code>plugin.json</code> 与 26 份 <code>SKILL.md</code> 写成，不转载技能正文、人设文件、参考清单或评测用例。</p>
+
+<h2 id="related">相关阅读</h2>
+<ul>
+<li><a href="../addyosmani-ambition-bottleneck/">你的野心，才是智能体的瓶颈（Addy Osmani）</a></li>
+<li><a href="../addyosmani-coding-agents-manager/">编码智能体把你变成了管理者（Addy Osmani）</a></li>
+<li><a href="../addyosmani-critical-thinking-agents/">智能体替你干活时，怎样保住批判性思维（Addy Osmani）</a></li>
+<li><a href="../lotte-verheyden-evaluate-agent-skill/">怎样评测一个智能体技能（Lotte Verheyden）</a></li>
+<li><a href="../aiforui-skills/">给智能体用的界面技艺：Emil Kowalski 的开源 AI Skills</a></li>
+<li><a href="../dylantarre-animation-principles/">「动画十二法则」：把迪士尼的手艺写成 144 份技能</a></li>
+</ul>
+
+<h2 id="readme-zh">附录 A：README 全文中译</h2>
+<p>依据 2026-12-03（新加坡时间）读取的 <code>main</code> 分支 <code>README.md</code> 译出。原文中的 Trendshift 徽章、仓库题图，以及团队表里的头像，本页不转载。相对路径的文档链接改指向 GitHub 上的对应文件。</p>
+<p><strong>给人工智能编码智能体用的、可直接投入生产的工程技能。</strong></p>
+<p>技能把资深工程师在构建软件时使用的工作流、质量闸门和最佳实践编码下来。这一套已经打包好，好让人工智能智能体在开发的每个阶段都能一以贯之地遵守它们。</p>
+<pre><code>  DEFINE          PLAN           BUILD          VERIFY         REVIEW          SHIP
+ ┌──────┐      ┌──────┐      ┌──────┐      ┌──────┐      ┌──────┐      ┌──────┐
+ │ Idea │ ───▶ │ Spec │ ───▶ │ Code │ ───▶ │ Test │ ───▶ │  QA  │ ───▶ │  Go  │
+ │Refine│      │  PRD │      │ Impl │      │Debug │      │ Gate │      │ Live │
+ └──────┘      └──────┘      └──────┘      └──────┘      └──────┘      └──────┘
+  /spec          /plan          /build        /test         /review       /ship</code></pre>
+<hr>
+<h2>命令</h2>
+<p>十条斜杠命令，对应开发生命周期。每一条都会自动启用该用的技能。</p>
+<table>
+<thead><tr><th>你在做什么</th><th>命令</th><th>关键原则</th></tr></thead>
+<tbody>
+<tr><td>定义要做的是什么</td><td><code>/spec</code></td><td>先写规格，再写代码</td></tr>
+<tr><td>计划怎么做</td><td><code>/plan</code></td><td>任务要小、要原子化</td></tr>
+<tr><td>增量地实现</td><td><code>/build</code></td><td>一次只做一片</td></tr>
+<tr><td>证明它成立</td><td><code>/test</code></td><td>测试即证据</td></tr>
+<tr><td>定下质量标准</td><td><code>/constraints</code></td><td>决定一次，处处执行</td></tr>
+<tr><td>合并前评审</td><td><code>/review</code></td><td>让代码更健康</td></tr>
+<tr><td>审计网页性能</td><td><code>/webperf</code></td><td>先测量，再优化</td></tr>
+<tr><td>审计无障碍</td><td><code>/a11y</code></td><td>自动化只是冒烟测试；手工核验才把审计做完</td></tr>
+<tr><td>简化代码</td><td><code>/code-simplify</code></td><td>清楚比巧妙更重要</td></tr>
+<tr><td>发布到生产环境</td><td><code>/ship</code></td><td>更快反而更安全</td></tr>
+</tbody>
+</table>
+<p>在 Claude Code 里，它们会作为插件命令安装。若与内置命令重名（例如 <code>/review</code>），请使用带命名空间的形式：<code>/agent-skills:review</code>。</p>
+<p>规格写好之后，想少做一些手工步骤？<strong><code>/build auto</code></strong> 会在一次经你批准的流程里生成计划，并把每一项任务都做完——你只需批准一次计划，随后它就自主运行。它去掉的是任务与任务之间的人工介入，而不是核验：每一项任务仍然测试驱动、并且单独提交；遇到失败或有风险的步骤，它会停下来。</p>
+<p>技能也会按你正在做的事情自动启用——设计 API 会触发 <code>api-and-interface-design</code>，做界面会触发 <code>frontend-ui-engineering</code>，依此类推。</p>
+<hr>
+<h2>快速开始</h2>
+<p><strong>最快的路径——任意智能体，一条命令。</strong> 开放的 <a href="https://github.com/vercel-labs/skills" rel="noopener">skills CLI</a> 可安装到 70 多种智能体（Claude Code、Cursor、Codex、Copilot、Cline 等）：</p>
+<pre><code>npx skills add addyosmani/agent-skills            # 安装全部 26 份技能
+npx skills add addyosmani/agent-skills --list     # 安装前先浏览</code></pre>
+<p>也可以只取个别技能：</p>
+<pre><code>npx skills add addyosmani/agent-skills --skill code-review-and-quality   # 合并前的五轴评审
+npx skills add addyosmani/agent-skills --skill interview-me              # 一次只问一个问题的需求追问
+npx skills add addyosmani/agent-skills --skill test-driven-development   # 强制执行红-绿-重构</code></pre>
+<blockquote>
+<p><strong>只装一份技能？</strong> 按技能做的 <code>npx</code> 安装只会复制 <code>skills/&lt;name&gt;/</code>，不会带上仓库级的 <code>references/</code> 目录。技能本身仍可用，但指向补充性共享清单的路径会找不到。请改用整仓集成、克隆本仓库，或把需要的清单复制到已安装技能内部的 <code>references/</code> 目录。这一可移植性缺口记录在 <a href="https://github.com/addyosmani/agent-skills/issues/361" rel="noopener">#361</a>。</p>
+</blockquote>
+<p>更希望用原生集成？请在下面选择你的工具。</p>
+<details>
+<summary><b>Claude Code（推荐）</b></summary>
+<p><strong>从市场安装：</strong></p>
+<pre><code>/plugin marketplace add addyosmani/agent-skills
+/plugin install agent-skills@addy-agent-skills</code></pre>
+<blockquote>
+<p><strong>遇到 SSH 错误？</strong> 市场是通过 SSH 克隆仓库的。如果还没在 GitHub 上配置 SSH 密钥，可以 <a href="https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account" rel="noopener">添加 SSH 密钥</a>，或在添加市场时使用完整的 HTTPS URL，强制走 HTTPS 克隆：</p>
+<pre><code>/plugin marketplace add https://github.com/addyosmani/agent-skills.git
+/plugin install agent-skills@addy-agent-skills</code></pre>
+<p>若 <code>/plugin install</code> 在 Windows 或 macOS 上仍报 <code>git@github.com: Permission denied (publickey)</code>，建议的变通办法是给 Git 做一次全局配置，让子进程克隆时把 GitHub 的 SSH 地址改写成 HTTPS：</p>
+<pre><code>git config --global url."https://github.com/".insteadOf git@github.com:</code></pre>
+</blockquote>
+<p><strong>本地 / 开发：</strong></p>
+<pre><code>git clone https://github.com/addyosmani/agent-skills.git
+claude --plugin-dir /path/to/agent-skills</code></pre>
+</details>
+<details>
+<summary><b>Cursor</b></summary>
+<p>把工作流技能放到 <code>.cursor/skills/</code>（从 <code>agent-skills/skills/</code> 同步），把简短的策略放到 <code>.cursor/rules/*.mdc</code>——不要把完整技能贴进规则里。这两个目录都在你的项目里；本仓库不附带 <code>.cursor/</code> 文件夹。见 <a href="https://github.com/addyosmani/agent-skills/blob/main/docs/cursor-setup.md" rel="noopener">docs/cursor-setup.md</a>。</p>
+</details>
+<details>
+<summary><b>Antigravity CLI</b></summary>
+<p>作为原生插件安装，以使用技能和子智能体。在受影响的 Antigravity CLI 版本里，旧的命令 TOML 会被报告为已转换，但它们的包装命令并不能被发现；请直接调用底层带命名空间的技能。见 <a href="https://github.com/addyosmani/agent-skills/blob/main/docs/antigravity-setup.md#lifecycle-workflows-and-command-compatibility" rel="noopener">docs/antigravity-setup.md</a>。</p>
+<p><strong>从仓库安装：</strong></p>
+<pre><code>agy plugin install https://github.com/addyosmani/agent-skills.git</code></pre>
+<p><strong>从本地克隆安装：</strong></p>
+<pre><code>git clone https://github.com/addyosmani/agent-skills.git
+agy plugin install ./agent-skills</code></pre>
+</details>
+<details>
+<summary><b>Gemini CLI</b></summary>
+<p>作为可自动发现的原生技能安装，或写入 <code>GEMINI.md</code> 作为持久上下文。见 <a href="https://github.com/addyosmani/agent-skills/blob/main/docs/gemini-cli-setup.md" rel="noopener">docs/gemini-cli-setup.md</a>。</p>
+<p><strong>从仓库安装：</strong></p>
+<pre><code>gemini skills install https://github.com/addyosmani/agent-skills.git --path skills</code></pre>
+<p><strong>从本地克隆安装：</strong></p>
+<pre><code>gemini skills install ./agent-skills/skills/</code></pre>
+</details>
+<details>
+<summary><b>Windsurf</b></summary>
+<p>把技能内容加到 Windsurf 的规则配置里。见 <a href="https://github.com/addyosmani/agent-skills/blob/main/docs/windsurf-setup.md" rel="noopener">docs/windsurf-setup.md</a>。</p>
+</details>
+<details>
+<summary><b>OpenCode</b></summary>
+<p>把技能复制到 <code>.opencode/skills/</code>（或 <code>~/.config/opencode/skills/</code>），加上一份项目本地的 <code>AGENTS.md</code>，并用内置的 <code>skill</code> 工具让智能体来执行。可选的斜杠命令可以放在 <code>.opencode/commands/</code> 下。</p>
+<p>见 <a href="https://github.com/addyosmani/agent-skills/blob/main/docs/opencode-setup.md" rel="noopener">docs/opencode-setup.md</a>。</p>
+</details>
+<details>
+<summary><b>GitHub Copilot</b></summary>
+<p>把 <code>agents/</code> 里的智能体定义当作 Copilot 人设，把技能内容放进 <code>.github/copilot-instructions.md</code>。生命周期斜杠命令（<code>/spec</code>、<code>/plan</code>、<code>/build</code>、<code>/test</code>、<code>/review</code>、<code>/ship</code>）是 Claude Code 的命令，不会出现在 Copilot 里；请按技能名调用（<code>/spec-driven-development</code>，等等）。见 <a href="https://github.com/addyosmani/agent-skills/blob/main/docs/copilot-setup.md" rel="noopener">docs/copilot-setup.md</a>。</p>
+<p>若使用独立的 <code>copilot</code> CLI，请把它当作插件安装——见 <a href="https://github.com/addyosmani/agent-skills/blob/main/docs/copilot-cli-setup.md" rel="noopener">docs/copilot-cli-setup.md</a>。</p>
+</details>
+<details>
+<summary><b>Kiro IDE 与 CLI</b></summary>
+<p>Kiro 的技能放在 <code>.kiro/skills/</code>，可存在项目级或全局级。Kiro 也支持 Agents.md。见 Kiro 文档：https://kiro.dev/docs/skills/</p>
+</details>
+<details>
+<summary><b>Codex</b></summary>
+<p>作为原生 Codex 插件安装（Codex CLI v0.122+）：</p>
+<pre><code>codex plugin marketplace add addyosmani/agent-skills
+codex plugin add agent-skills@agent-skills</code></pre>
+<p>第一条命令登记市场，第二条安装插件。Codex 通过 <code>.codex-plugin/plugin.json</code> 直接读取根目录的 <code>skills/</code>。安装后，可在对话里用 <code>@</code> 调用技能（例如 <code>@spec-driven-development</code>）。本地安装与排错见 <a href="https://github.com/addyosmani/agent-skills/blob/main/docs/codex-setup.md" rel="noopener">docs/codex-setup.md</a>。</p>
+</details>
+<details>
+<summary><b>Command Code</b></summary>
+<p>用内置的 <code>cmd skills</code> 命令原生安装。Command Code 会克隆仓库，发现每一份 <code>SKILL.md</code>，并安装到 <code>.commandcode/skills/</code>：</p>
+<pre><code>cmd skills add addyosmani/agent-skills            # 挑选要安装的技能（项目级）
+cmd skills add addyosmani/agent-skills --global   # 为所有项目安装（~/.commandcode/skills/）
+cmd skills add addyosmani/agent-skills -s spec-driven-development  # 安装某一份技能</code></pre>
+<p>已安装的技能会出现在 TUI 的斜杠菜单里，例如 <code>/spec-driven-development</code>。见 <a href="https://github.com/addyosmani/agent-skills/blob/main/docs/commandcode-setup.md" rel="noopener">docs/commandcode-setup.md</a>。</p>
+</details>
+<details>
+<summary><b>其他智能体</b></summary>
+<p>技能就是普通的 Markdown——任何接受系统提示词或指令文件的智能体都可以使用。见 <a href="https://github.com/addyosmani/agent-skills/blob/main/docs/getting-started.md" rel="noopener">docs/getting-started.md</a>。已经能安装这套技能、但未列在上面的宿主，见 <a href="https://github.com/addyosmani/agent-skills/blob/main/docs/other-hosts.md" rel="noopener">docs/other-hosts.md</a>。</p>
+</details>
+<hr>
+<h2>采用方式</h2>
+<p>已经装好了？怎样把这套技能铺进你的代码库，取决于仓库本身。<a href="https://github.com/addyosmani/agent-skills/blob/main/docs/adoption-guide.md" rel="noopener">采用指南</a> 写了两条路：新项目可以从第一天起走完整生命周期；已有代码库则建议按增量、以核验为先的方式推进。</p>
+<hr>
+<h2>全部 26 份技能</h2>
+<p>上面的命令是入口。这套合集一共有 26 份技能——25 份生命周期技能，外加一份元技能 <code>using-agent-skills</code>。每一份都是带步骤、核验闸门和反合理化对照表的结构化工作流。你也可以直接点名引用任何一份技能。</p>
+<h3>元技能：弄清该用哪一份</h3>
+<table>
+<thead><tr><th>技能</th><th>它做什么</th><th>什么时候用</th></tr></thead>
+<tbody>
+<tr><td><a href="https://github.com/addyosmani/agent-skills/blob/main/skills/using-agent-skills/SKILL.md" rel="noopener">using-agent-skills</a></td><td>把到来的工作映射到正确的技能工作流，并定义共用的操作规则</td><td>开始一次会话，或决定该用哪一份技能时</td></tr>
+</tbody>
+</table>
+<h3>定义：先把要做的事情说清楚</h3>
+<table>
+<thead><tr><th>技能</th><th>它做什么</th><th>什么时候用</th></tr></thead>
+<tbody>
+<tr><td><a href="https://github.com/addyosmani/agent-skills/blob/main/skills/interview-me/SKILL.md" rel="noopener">interview-me</a></td><td>一次只问一个问题的访谈，挖出用户真正想要的，而不是他们以为自己该要的，直到约 95% 的把握</td><td>需求说不清，或用户说了「interview me / grill me」</td></tr>
+<tr><td><a href="https://github.com/addyosmani/agent-skills/blob/main/skills/idea-refine/SKILL.md" rel="noopener">idea-refine</a></td><td>结构化的发散/收敛思考，把模糊想法变成具体方案</td><td>你有一个粗糙概念，需要展开</td></tr>
+<tr><td><a href="https://github.com/addyosmani/agent-skills/blob/main/skills/spec-driven-development/SKILL.md" rel="noopener">spec-driven-development</a></td><td>在写任何代码之前，先写一份覆盖目标、命令、结构、代码风格、测试和边界的产品需求文档</td><td>开始一个新项目、新功能或重大变更</td></tr>
+<tr><td><a href="https://github.com/addyosmani/agent-skills/blob/main/skills/constraint-driven-development/SKILL.md" rel="noopener">constraint-driven-development</a></td><td>通过访谈帮你定下带合理默认阈值的质量标准，写出 CONSTRAINTS.md，按成本放置每项检查，并抓住智能体为了变绿而关掉检查或跳过测试的行为</td><td>标准还没写下来，或智能体产出的东西已经多到没人读</td></tr>
+</tbody>
+</table>
+<h3>计划：拆开来</h3>
+<table>
+<thead><tr><th>技能</th><th>它做什么</th><th>什么时候用</th></tr></thead>
+<tbody>
+<tr><td><a href="https://github.com/addyosmani/agent-skills/blob/main/skills/planning-and-task-breakdown/SKILL.md" rel="noopener">planning-and-task-breakdown</a></td><td>把规格拆成小而可核验的任务，写清验收标准和依赖顺序</td><td>你已有规格，需要可执行的单元</td></tr>
+</tbody>
+</table>
+<h3>构建：写代码</h3>
+<table>
+<thead><tr><th>技能</th><th>它做什么</th><th>什么时候用</th></tr></thead>
+<tbody>
+<tr><td><a href="https://github.com/addyosmani/agent-skills/blob/main/skills/incremental-implementation/SKILL.md" rel="noopener">incremental-implementation</a></td><td>薄的纵向切片——实现、测试、核验、提交。特性开关、安全的默认值、便于回滚的改动</td><td>任何触及不止一个文件的变更</td></tr>
+<tr><td><a href="https://github.com/addyosmani/agent-skills/blob/main/skills/test-driven-development/SKILL.md" rel="noopener">test-driven-development</a></td><td>红-绿-重构，测试金字塔（80/15/5），测试体量，测试里宁可用 DAMP 而不是 DRY，Beyonce Rule，浏览器测试</td><td>实现逻辑、修缺陷，或改行为</td></tr>
+<tr><td><a href="https://github.com/addyosmani/agent-skills/blob/main/skills/context-engineering/SKILL.md" rel="noopener">context-engineering</a></td><td>在恰当的时候给智能体恰当的信息——规则文件、上下文打包、MCP 集成</td><td>开始一次会话、切换任务，或输出质量下降时</td></tr>
+<tr><td><a href="https://github.com/addyosmani/agent-skills/blob/main/skills/source-driven-development/SKILL.md" rel="noopener">source-driven-development</a></td><td>每一个框架决策都落到官方文档上——核验、引用来源，并标出未经核实的部分</td><td>你希望为任意框架或库写出有权威出处、可引用的代码</td></tr>
+<tr><td><a href="https://github.com/addyosmani/agent-skills/blob/main/skills/doubt-driven-development/SKILL.md" rel="noopener">doubt-driven-development</a></td><td>对进行中的每一个非平凡决策做对抗性的新鲜上下文评审——主张 → 抽取 → 质疑 → 调和 → 停止，并可在用户授权后升级到跨模型核验</td><td>赌注很高（生产、安全、不可逆），或不熟悉代码，或一份自信的输出现在核验比以后调试更便宜</td></tr>
+<tr><td><a href="https://github.com/addyosmani/agent-skills/blob/main/skills/frontend-ui-engineering/SKILL.md" rel="noopener">frontend-ui-engineering</a></td><td>组件架构、设计系统、状态管理、响应式设计、WCAG 2.1 AA 无障碍</td><td>构建或修改面向用户的界面</td></tr>
+<tr><td><a href="https://github.com/addyosmani/agent-skills/blob/main/skills/api-and-interface-design/SKILL.md" rel="noopener">api-and-interface-design</a></td><td>契约先行，Hyrum's Law，One-Version Rule，错误语义，边界校验</td><td>设计 API、模块边界或公共接口</td></tr>
+</tbody>
+</table>
+<h3>验证：证明它成立</h3>
+<table>
+<thead><tr><th>技能</th><th>它做什么</th><th>什么时候用</th></tr></thead>
+<tbody>
+<tr><td><a href="https://github.com/addyosmani/agent-skills/blob/main/skills/browser-testing-with-devtools/SKILL.md" rel="noopener">browser-testing-with-devtools</a></td><td>用 Chrome DevTools MCP 取得现场运行时数据——DOM 检查、控制台日志、网络追踪、性能剖析</td><td>构建或调试任何在浏览器里运行的东西</td></tr>
+<tr><td><a href="https://github.com/addyosmani/agent-skills/blob/main/skills/debugging-and-error-recovery/SKILL.md" rel="noopener">debugging-and-error-recovery</a></td><td>五步分诊：复现、定位、缩小、修复、防护。停线规则，安全回退</td><td>测试失败、构建损坏，或行为出乎意料</td></tr>
+</tbody>
+</table>
+<h3>评审：合并前的质量闸门</h3>
+<table>
+<thead><tr><th>技能</th><th>它做什么</th><th>什么时候用</th></tr></thead>
+<tbody>
+<tr><td><a href="https://github.com/addyosmani/agent-skills/blob/main/skills/code-review-and-quality/SKILL.md" rel="noopener">code-review-and-quality</a></td><td>五轴评审，变更体量（约 100 行），严重程度标签（Nit / Optional / FYI），评审速度规范，拆分策略</td><td>合并任何变更之前</td></tr>
+<tr><td><a href="https://github.com/addyosmani/agent-skills/blob/main/skills/code-simplification/SKILL.md" rel="noopener">code-simplification</a></td><td>Chesterton's Fence，Rule of 500，在精确保持行为的前提下降低复杂度</td><td>代码能跑，但比应有的更难读、更难维护</td></tr>
+<tr><td><a href="https://github.com/addyosmani/agent-skills/blob/main/skills/security-and-hardening/SKILL.md" rel="noopener">security-and-hardening</a></td><td>OWASP Top 10 预防，鉴权模式，密钥管理，依赖审计，三层边界体系</td><td>处理用户输入、鉴权、数据存储或外部集成</td></tr>
+<tr><td><a href="https://github.com/addyosmani/agent-skills/blob/main/skills/performance-optimization/SKILL.md" rel="noopener">performance-optimization</a></td><td>测量先行——Core Web Vitals 目标、剖析工作流、打包分析、反模式检测</td><td>已有性能要求，或你怀疑出现了回退</td></tr>
+<tr><td><a href="https://github.com/addyosmani/agent-skills/blob/main/skills/accessibility-engineering/SKILL.md" rel="noopener">accessibility-engineering</a></td><td>审计既有界面是否符合 WCAG 2.2 AA，并修复发现的问题——axe-core 与 pa11y 命令、键盘与屏幕阅读器测试、按严重程度分诊</td><td>上线前审计页面或组件的无障碍</td></tr>
+</tbody>
+</table>
+<h3>交付：有把握地部署</h3>
+<table>
+<thead><tr><th>技能</th><th>它做什么</th><th>什么时候用</th></tr></thead>
+<tbody>
+<tr><td><a href="https://github.com/addyosmani/agent-skills/blob/main/skills/git-workflow-and-versioning/SKILL.md" rel="noopener">git-workflow-and-versioning</a></td><td>主干开发，原子提交，变更体量（约 100 行），把提交当作保存点的模式</td><td>任何代码变更（始终适用）</td></tr>
+<tr><td><a href="https://github.com/addyosmani/agent-skills/blob/main/skills/ci-cd-and-automation/SKILL.md" rel="noopener">ci-cd-and-automation</a></td><td>Shift Left，Faster is Safer，特性开关，质量闸门流水线，失败反馈环</td><td>建立或修改构建与部署流水线</td></tr>
+<tr><td><a href="https://github.com/addyosmani/agent-skills/blob/main/skills/deprecation-and-migration/SKILL.md" rel="noopener">deprecation-and-migration</a></td><td>把代码当作负债，强制废弃与建议废弃，迁移模式，清除僵尸代码</td><td>移除旧系统、迁移用户，或下线功能</td></tr>
+<tr><td><a href="https://github.com/addyosmani/agent-skills/blob/main/skills/documentation-and-adrs/SKILL.md" rel="noopener">documentation-and-adrs</a></td><td>架构决策记录、API 文档、行内文档标准——把「为什么」写下来</td><td>做架构决策、改 API，或交付功能</td></tr>
+<tr><td><a href="https://github.com/addyosmani/agent-skills/blob/main/skills/observability-and-instrumentation/SKILL.md" rel="noopener">observability-and-instrumentation</a></td><td>结构化日志、RED 指标、OpenTelemetry 追踪、基于症状的告警——边构建边埋点</td><td>添加遥测，或交付任何要在生产环境运行的东西</td></tr>
+<tr><td><a href="https://github.com/addyosmani/agent-skills/blob/main/skills/shipping-and-launch/SKILL.md" rel="noopener">shipping-and-launch</a></td><td>上线前清单，特性开关生命周期，分阶段放量，回滚程序，监控准备</td><td>准备部署到生产环境</td></tr>
+</tbody>
+</table>
+<hr>
+<h2>智能体人设</h2>
+<p>预先配置好的专家人设，用于有针对性的评审：</p>
+<table>
+<thead><tr><th>智能体</th><th>角色</th><th>视角</th></tr></thead>
+<tbody>
+<tr><td><a href="https://github.com/addyosmani/agent-skills/blob/main/agents/code-reviewer.md" rel="noopener">code-reviewer</a></td><td>高级 Staff Engineer</td><td>五轴代码评审，标准是「一位 Staff Engineer 会批准吗？」</td></tr>
+<tr><td><a href="https://github.com/addyosmani/agent-skills/blob/main/agents/test-engineer.md" rel="noopener">test-engineer</a></td><td>质量保障专家</td><td>测试策略、覆盖分析，以及 Prove-It 模式</td></tr>
+<tr><td><a href="https://github.com/addyosmani/agent-skills/blob/main/agents/security-auditor.md" rel="noopener">security-auditor</a></td><td>安全工程师</td><td>漏洞发现、威胁建模、OWASP 评估</td></tr>
+<tr><td><a href="https://github.com/addyosmani/agent-skills/blob/main/agents/web-performance-auditor.md" rel="noopener">web-performance-auditor</a></td><td>网页性能工程师</td><td>Core Web Vitals 审计，提供 Quick / Deep 两种模式和一条指标诚实规则；通过 <code>/webperf</code> 运行</td></tr>
+<tr><td><a href="https://github.com/addyosmani/agent-skills/blob/main/agents/accessibility-auditor.md" rel="noopener">accessibility-auditor</a></td><td>无障碍工程师</td><td>WCAG 2.2 AA 审计，给出记分卡，并按对真实用户的影响排列发现；通过 <code>/a11y</code> 运行</td></tr>
+</tbody>
+</table>
+<p>决策矩阵、编排规则，以及人设如何与技能、斜杠命令组合，见 <a href="https://github.com/addyosmani/agent-skills/blob/main/docs/agents.md" rel="noopener">docs/agents.md</a>。</p>
+<hr>
+<h2>参考清单</h2>
+<p>技能在需要时会拉取的速查材料：</p>
+<table>
+<thead><tr><th>参考</th><th>覆盖范围</th></tr></thead>
+<tbody>
+<tr><td><a href="https://github.com/addyosmani/agent-skills/blob/main/references/definition-of-done.md" rel="noopener">definition-of-done.md</a></td><td>项目范围内、每次变更都要跨过的固定门槛，并与单任务验收标准对照</td></tr>
+<tr><td><a href="https://github.com/addyosmani/agent-skills/blob/main/references/testing-patterns.md" rel="noopener">testing-patterns.md</a></td><td>测试结构、命名、模拟，以及 React / API / E2E 示例与反模式（JavaScript / TypeScript）</td></tr>
+<tr><td><a href="https://github.com/addyosmani/agent-skills/blob/main/references/security-checklist.md" rel="noopener">security-checklist.md</a></td><td>提交前检查、鉴权、输入校验、响应头、CORS、OWASP Top 10</td></tr>
+<tr><td><a href="https://github.com/addyosmani/agent-skills/blob/main/references/performance-checklist.md" rel="noopener">performance-checklist.md</a></td><td>Core Web Vitals 目标，前端/后端清单，测量命令</td></tr>
+<tr><td><a href="https://github.com/addyosmani/agent-skills/blob/main/references/accessibility-checklist.md" rel="noopener">accessibility-checklist.md</a></td><td>键盘导航、屏幕阅读器、视觉设计、ARIA、测试工具</td></tr>
+<tr><td><a href="https://github.com/addyosmani/agent-skills/blob/main/references/observability-checklist.md" rel="noopener">observability-checklist.md</a></td><td>值班时要问的问题、结构化日志、RED / USE 指标、追踪、基于症状的告警、上线前闸门</td></tr>
+<tr><td><a href="https://github.com/addyosmani/agent-skills/blob/main/references/orchestration-patterns.md" rel="noopener">orchestration-patterns.md</a></td><td>受支持的多人设编排模式、反模式，以及「人设不调用人设」的规则</td></tr>
+</tbody>
+</table>
+<hr>
+<h2>技能怎样工作</h2>
+<p>每一份技能都遵循一致的结构：</p>
+<pre><code>┌─────────────────────────────────────────────────┐
+│  SKILL.md                                       │
+│                                                 │
+│  ┌─ Frontmatter ─────────────────────────────┐  │
+│  │ name: lowercase-hyphen-name               │  │
+│  │ description: Guides agents through [task].│  │
+│  │              Use when…                    │  │
+│  └───────────────────────────────────────────┘  │
+│  Overview         → What this skill does        │
+│  When to Use      → Triggering conditions       │
+│  Process          → Step-by-step workflow       │
+│  Rationalizations → Excuses + rebuttals         │
+│  Red Flags        → Signs something's wrong     │
+│  Verification     → Evidence requirements       │
+└─────────────────────────────────────────────────┘</code></pre>
+<p><strong>关键设计取舍：</strong></p>
+<ul><li><strong>要的是过程，不是散文。</strong> 技能是智能体要遵循的工作流，不是给它读的参考文档。每一份都有步骤、检查点和退出标准。</li><li><strong>反合理化。</strong> 每一份技能都包含一张表，列出智能体常用来跳过步骤的借口（例如「测试我稍后补」），并写好对应的反驳。</li><li><strong>核验不可商量。</strong> 每一份技能都以证据要求作结——测试通过、构建输出、运行时数据。「看起来对」从来不够。</li><li><strong>渐进披露。</strong> <code>SKILL.md</code> 是入口。配套参考只在需要时加载，以尽量少占用 token。</li></ul>
+<hr>
+<h2>项目结构</h2>
+<p>可移植的核心留在共享目录里。宿主专用路径是原生的发现约定，不是品牌别名；重命名或合并它们，会让扫描这些精确位置的工具失效。</p>
+<table>
+<thead><tr><th>层 / 消费者</th><th>仓库路径</th><th>用途</th></tr></thead>
+<tbody>
+<tr><td>共享工作流核心</td><td><code>skills/</code>（26 份技能）</td><td>每种集成都会用到的、可移植的 <code>SKILL.md</code> 工作流</td></tr>
+<tr><td>共享评审材料</td><td><code>agents/</code>（5 个人设），<code>references/</code>（7 份清单）</td><td>专家评审者，以及整仓安装才会带上的包级清单</td></tr>
+<tr><td>Claude Code 适配</td><td><code>.claude/commands/</code>（10 条命令），<code>.claude-plugin/</code>，<code>hooks/</code></td><td>斜杠命令包装、市场元数据，以及生命周期钩子</td></tr>
+<tr><td>Gemini CLI 适配</td><td><code>.gemini/commands/</code>（10 条命令）</td><td>Gemini 原生的 TOML 命令包装</td></tr>
+<tr><td>Antigravity CLI 适配</td><td><code>commands/</code>（10 条命令），<code>plugin.json</code></td><td>旧的 TOML 包装和根目录插件清单；见<a href="https://github.com/addyosmani/agent-skills/blob/main/docs/antigravity-setup.md#lifecycle-workflows-and-command-compatibility" rel="noopener">已知的包装限制</a></td></tr>
+<tr><td>Codex 适配</td><td><code>.codex-plugin/</code>，<code>.agents/plugins/</code></td><td>Codex 插件元数据和市场登记；Codex 直接消费 <code>skills/</code></td></tr>
+<tr><td>GitHub Copilot CLI 适配</td><td><code>plugin.json</code></td><td>根目录插件元数据；Copilot CLI 按约定发现 <code>skills/</code>，不会登记生命周期包装命令</td></tr>
+<tr><td>贡献者工具</td><td><code>scripts/</code>（13 个脚本），<code>evals/</code>（26 份用例），<code>.github/workflows/</code></td><td>校验、路由评测和持续集成</td></tr>
+<tr><td>文档</td><td><code>docs/</code></td><td>通用说明和按工具划分的安装指南</td></tr>
+</tbody>
+</table>
+<p>没有检入适配目录的工具，会把共享的 <code>skills/</code> 核心安装或复制到它们自己的原生位置。<a href="#快速开始" rel="noopener">快速开始</a> 为每个受支持的宿主提供了安装指南的链接。</p>
+<hr>
+<h2>为什么需要 Agent Skills？</h2>
+<p>人工智能编码智能体默认会走最短的路——这往往意味着跳过规格、测试、安全评审，以及那些让软件可靠的实践。Agent Skills 给智能体一套结构化的工作流，强制执行资深工程师带到生产代码里的同一套纪律。</p>
+<p>每一份技能都编码了来之不易的工程判断：<em>什么时候</em>写规格，<em>测什么</em>，<em>怎样</em>评审，以及<em>何时</em>上线。它们不是泛泛的提示词——而是那种带立场、由过程驱动的工作流，用来把生产级的工作与原型级的工作分开。</p>
+<p>这些技能把 Google 工程文化里的最佳实践写了进去——包括 <a href="https://abseil.io/resources/swe-book" rel="noopener">Software Engineering at Google</a> 和 Google 的 <a href="https://google.github.io/eng-practices/" rel="noopener">engineering practices guide</a> 中的概念。你会在 API 设计里看到 Hyrum's Law，在测试里看到 Beyonce Rule 和测试金字塔，在代码评审里看到变更体量与评审速度规范，在简化里看到 Chesterton's Fence，在 git 工作流里看到主干开发，在持续集成/持续交付里看到 Shift Left 和特性开关，还有一份专门的废弃技能，把代码当作负债。这些不是抽象原则——它们被直接嵌进智能体要遵循的分步工作流里。</p>
+<hr>
+<h2>它和其他方案有何不同</h2>
+<p>想知道它和 <a href="https://github.com/obra/superpowers" rel="noopener">Superpowers</a> 或 <a href="https://github.com/mattpocock/skills" rel="noopener">Matt Pocock 的 skills</a> 怎么比？请看 <strong><a href="https://github.com/addyosmani/agent-skills/blob/main/docs/comparison.md" rel="noopener">docs/comparison.md</a></strong>，那里有一份坦率的对照，说明三者形态有何不同、何时该用哪一套——文中也链到一项受控的<a href="https://www.linkedin.com/pulse/superpowers-vs-agent-skills-faster-shipping-safer-reasoning-om-mishra-dzakf/" rel="noopener">头对头实验</a>。</p>
+<hr>
+<h2>贡献</h2>
+<p>技能应当是<strong>具体的</strong>（可执行的步骤，而不是含糊建议），<strong>可核验的</strong>（清楚的退出标准，并要求证据），<strong>经过实战的</strong>（基于真实工作流），而且<strong>尽量少</strong>（只保留引导智能体所需要的内容）。</p>
+<p>格式规范见 <a href="https://github.com/addyosmani/agent-skills/blob/main/docs/skill-anatomy.md" rel="noopener">docs/skill-anatomy.md</a>，贡献指南见 <a href="https://github.com/addyosmani/agent-skills/blob/main/CONTRIBUTING.md" rel="noopener">CONTRIBUTING.md</a>。若要在不破坏可移植的 <code>SKILL.md</code> 头信息的前提下，应用模型路由、工具限制和其他按智能体划分的运行时控制，见 <a href="https://github.com/addyosmani/agent-skills/blob/main/docs/advanced-per-agent-configuration.md" rel="noopener">docs/advanced-per-agent-configuration.md</a>。</p>
+<hr>
+<h2>团队</h2>
+<p>agent-skills 由以下人员构建和维护：</p>
+<table>
+<thead><tr><th>姓名</th><th>GitHub</th><th>角色</th></tr></thead>
+<tbody>
+<tr><td><strong>Addy Osmani</strong></td><td><a href="https://github.com/addyosmani" rel="noopener">@addyosmani</a></td><td>创建者</td></tr>
+<tr><td><strong>Federico Bartoli</strong></td><td><a href="https://github.com/federicobartoli" rel="noopener">@federicobartoli</a></td><td>协作者</td></tr>
+<tr><td><strong>Joan León</strong></td><td><a href="https://github.com/nucliweb" rel="noopener">@nucliweb</a></td><td>协作者</td></tr>
+</tbody>
+</table>
+<hr>
+<h2>许可</h2>
+<p>MIT——你可以在自己的项目、团队和工具里使用这些技能。</p>
+
+<h2 id="readme-en">附录 B：README 英文原文</h2>
+<p>依据 2026-12-03（新加坡时间）读取的 <code>main</code> 分支 <code>README.md</code>。同样不收录徽章、题图与人物头像。</p>
+<p><strong>Production-grade engineering skills for AI coding agents.</strong></p>
+<p>Skills encode the workflows, quality gates, and best practices that senior engineers use when building software. These ones are packaged so AI agents follow them consistently across every phase of development.</p>
+<pre><code>  DEFINE          PLAN           BUILD          VERIFY         REVIEW          SHIP
+ ┌──────┐      ┌──────┐      ┌──────┐      ┌──────┐      ┌──────┐      ┌──────┐
+ │ Idea │ ───▶ │ Spec │ ───▶ │ Code │ ───▶ │ Test │ ───▶ │  QA  │ ───▶ │  Go  │
+ │Refine│      │  PRD │      │ Impl │      │Debug │      │ Gate │      │ Live │
+ └──────┘      └──────┘      └──────┘      └──────┘      └──────┘      └──────┘
+  /spec          /plan          /build        /test         /review       /ship</code></pre>
+<hr>
+<h2>Commands</h2>
+<p>10 slash commands that map to the development lifecycle. Each one activates the right skills automatically.</p>
+<table>
+<thead><tr><th>What you're doing</th><th>Command</th><th>Key principle</th></tr></thead>
+<tbody>
+<tr><td>Define what to build</td><td><code>/spec</code></td><td>Spec before code</td></tr>
+<tr><td>Plan how to build it</td><td><code>/plan</code></td><td>Small, atomic tasks</td></tr>
+<tr><td>Build incrementally</td><td><code>/build</code></td><td>One slice at a time</td></tr>
+<tr><td>Prove it works</td><td><code>/test</code></td><td>Tests are proof</td></tr>
+<tr><td>Set the quality bar</td><td><code>/constraints</code></td><td>Decide it once, enforce it everywhere</td></tr>
+<tr><td>Review before merge</td><td><code>/review</code></td><td>Improve code health</td></tr>
+<tr><td>Audit web performance</td><td><code>/webperf</code></td><td>Measure before you optimize</td></tr>
+<tr><td>Audit accessibility</td><td><code>/a11y</code></td><td>Automation is a smoke test; manual verification completes the audit</td></tr>
+<tr><td>Simplify the code</td><td><code>/code-simplify</code></td><td>Clarity over cleverness</td></tr>
+<tr><td>Ship to production</td><td><code>/ship</code></td><td>Faster is safer</td></tr>
+</tbody>
+</table>
+<p>In Claude Code these install as plugin commands. Where a built-in command has the same name, as <code>/review</code> does, use the namespaced form: <code>/agent-skills:review</code>.</p>
+<p>Want fewer manual steps once the spec exists? <strong><code>/build auto</code></strong> generates the plan and implements every task in a single approved pass — you approve the plan once, then it runs autonomously. It removes the human stepping <em>between</em> tasks, not the verification: every task is still test-driven and committed individually, and it pauses on failures or risky steps.</p>
+<p>Skills also activate automatically based on what you're doing — designing an API triggers <code>api-and-interface-design</code>, building UI triggers <code>frontend-ui-engineering</code>, and so on.</p>
+<hr>
+<h2>Quick Start</h2>
+<p><strong>Fastest path — any agent, one command.</strong> The open <a href="https://github.com/vercel-labs/skills" rel="noopener">skills CLI</a> installs into 70+ agents (Claude Code, Cursor, Codex, Copilot, Cline, and more):</p>
+<pre><code>npx skills add addyosmani/agent-skills            # install all 26 skills
+npx skills add addyosmani/agent-skills --list     # browse before installing</code></pre>
+<p>Or grab individual skills:</p>
+<pre><code>npx skills add addyosmani/agent-skills --skill code-review-and-quality   # five-axis review before merge
+npx skills add addyosmani/agent-skills --skill interview-me              # requirements interrogation, one question at a time
+npx skills add addyosmani/agent-skills --skill test-driven-development   # red-green-refactor, enforced</code></pre>
+<blockquote>
+<p><strong>Installing one skill?</strong> A per-skill <code>npx</code> install copies only <code>skills/&lt;name&gt;/</code>, not the repo-level <code>references/</code> directory. The skill still works, but paths to supplementary shared checklists are unavailable. Use a whole-repo integration, clone the repository, or copy the needed checklist into a <code>references/</code> directory inside the installed skill. This portability gap is tracked in <a href="https://github.com/addyosmani/agent-skills/issues/361" rel="noopener">#361</a>.</p>
+</blockquote>
+<p>Prefer a native integration? Pick your tool below.</p>
+<details>
+<summary><b>Claude Code (recommended)</b></summary>
+<p><strong>Marketplace install:</strong></p>
+<pre><code>/plugin marketplace add addyosmani/agent-skills
+/plugin install agent-skills@addy-agent-skills</code></pre>
+<blockquote>
+<p><strong>SSH errors?</strong> The marketplace clones repos via SSH. If you don't have SSH keys set up on GitHub, either <a href="https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account" rel="noopener">add your SSH key</a> or use the full HTTPS URL to force HTTPS cloning during the marketplace-add step:</p>
+<pre><code>/plugin marketplace add https://github.com/addyosmani/agent-skills.git
+/plugin install agent-skills@addy-agent-skills</code></pre>
+<p>If <code>/plugin install</code> still fails with <code>git@github.com: Permission denied (publickey)</code> on Windows or macOS, the recommended workaround is to configure Git once to rewrite GitHub SSH URLs to HTTPS for subprocess clones:</p>
+<pre><code>git config --global url."https://github.com/".insteadOf git@github.com:</code></pre>
+</blockquote>
+<p><strong>Local / development:</strong></p>
+<pre><code>git clone https://github.com/addyosmani/agent-skills.git
+claude --plugin-dir /path/to/agent-skills</code></pre>
+</details>
+<details>
+<summary><b>Cursor</b></summary>
+<p>Put workflow skills under <code>.cursor/skills/</code> (sync from <code>agent-skills/skills/</code>) and short policies in <code>.cursor/rules/*.mdc</code> — do not paste full skills into rules. Both directories live in your project; this repo does not ship a <code>.cursor/</code> folder. See <a href="https://github.com/addyosmani/agent-skills/blob/main/docs/cursor-setup.md" rel="noopener">docs/cursor-setup.md</a>.</p>
+</details>
+<details>
+<summary><b>Antigravity CLI</b></summary>
+<p>Install as a native plugin for skills and subagents. In affected Antigravity CLI releases, legacy command TOMLs are reported as converted but their wrapper commands are not discoverable; invoke the underlying namespaced skills directly. See <a href="https://github.com/addyosmani/agent-skills/blob/main/docs/antigravity-setup.md#lifecycle-workflows-and-command-compatibility" rel="noopener">docs/antigravity-setup.md</a>.</p>
+<p><strong>Install from the repo:</strong></p>
+<pre><code>agy plugin install https://github.com/addyosmani/agent-skills.git</code></pre>
+<p><strong>Install from a local clone:</strong></p>
+<pre><code>git clone https://github.com/addyosmani/agent-skills.git
+agy plugin install ./agent-skills</code></pre>
+</details>
+<details>
+<summary><b>Gemini CLI</b></summary>
+<p>Install as native skills for auto-discovery, or add to <code>GEMINI.md</code> for persistent context. See <a href="https://github.com/addyosmani/agent-skills/blob/main/docs/gemini-cli-setup.md" rel="noopener">docs/gemini-cli-setup.md</a>.</p>
+<p><strong>Install from the repo:</strong></p>
+<pre><code>gemini skills install https://github.com/addyosmani/agent-skills.git --path skills</code></pre>
+<p><strong>Install from a local clone:</strong></p>
+<pre><code>gemini skills install ./agent-skills/skills/</code></pre>
+</details>
+<details>
+<summary><b>Windsurf</b></summary>
+<p>Add skill contents to your Windsurf rules configuration. See <a href="https://github.com/addyosmani/agent-skills/blob/main/docs/windsurf-setup.md" rel="noopener">docs/windsurf-setup.md</a>.</p>
+</details>
+<details>
+<summary><b>OpenCode</b></summary>
+<p>Copy skills to <code>.opencode/skills/</code> (or <code>~/.config/opencode/skills/</code>), add a project-local <code>AGENTS.md</code>, and use the built-in <code>skill</code> tool for agent-driven execution. Optional slash commands can be added under <code>.opencode/commands/</code>.</p>
+<p>See <a href="https://github.com/addyosmani/agent-skills/blob/main/docs/opencode-setup.md" rel="noopener">docs/opencode-setup.md</a>.</p>
+</details>
+<details>
+<summary><b>GitHub Copilot</b></summary>
+<p>Use agent definitions from <code>agents/</code> as Copilot personas and skill content in <code>.github/copilot-instructions.md</code>. The lifecycle slash commands (<code>/spec</code>, <code>/plan</code>, <code>/build</code>, <code>/test</code>, <code>/review</code>, <code>/ship</code>) are Claude Code commands and do not appear in Copilot; invoke the skills by name (<code>/spec-driven-development</code>, …) instead. See <a href="https://github.com/addyosmani/agent-skills/blob/main/docs/copilot-setup.md" rel="noopener">docs/copilot-setup.md</a>.</p>
+<p>Using the standalone <code>copilot</code> CLI? Install it as a plugin — see <a href="https://github.com/addyosmani/agent-skills/blob/main/docs/copilot-cli-setup.md" rel="noopener">docs/copilot-cli-setup.md</a>.</p>
+</details>
+<details>
+<summary><b>Kiro IDE & CLI </b></summary>
+<p>Skills for Kiro reside under ".kiro/skills/" and can be stored under Project or Global level. Kiro also supports Agents.md. See Kiro docs at https://kiro.dev/docs/skills/</p>
+</details>
+<details>
+<summary><b>Codex</b></summary>
+<p>Install as a native Codex plugin (Codex CLI v0.122+):</p>
+<pre><code>codex plugin marketplace add addyosmani/agent-skills
+codex plugin add agent-skills@agent-skills</code></pre>
+<p>The first command registers the marketplace; the second installs the plugin. Codex reads the root <code>skills/</code> directory directly through <code>.codex-plugin/plugin.json</code>. Once installed, invoke skills in chat using <code>@</code> (e.g., <code>@spec-driven-development</code>). See <a href="https://github.com/addyosmani/agent-skills/blob/main/docs/codex-setup.md" rel="noopener">docs/codex-setup.md</a> for local installation and troubleshooting.</p>
+</details>
+<details>
+<summary><b>Command Code</b></summary>
+<p>Install natively with the built-in <code>cmd skills</code> command. Command Code clones the repo, discovers every <code>SKILL.md</code>, and installs into <code>.commandcode/skills/</code>:</p>
+<pre><code>cmd skills add addyosmani/agent-skills            # pick skills to install (project)
+cmd skills add addyosmani/agent-skills --global   # install for all projects (~/.commandcode/skills/)
+cmd skills add addyosmani/agent-skills -s spec-driven-development  # install a specific skill</code></pre>
+<p>Installed skills show up in the TUI slash menu, e.g. <code>/spec-driven-development</code>. See <a href="https://github.com/addyosmani/agent-skills/blob/main/docs/commandcode-setup.md" rel="noopener">docs/commandcode-setup.md</a>.</p>
+</details>
+<details>
+<summary><b>Other Agents</b></summary>
+<p>Skills are plain Markdown - they work with any agent that accepts system prompts or instruction files. See <a href="https://github.com/addyosmani/agent-skills/blob/main/docs/getting-started.md" rel="noopener">docs/getting-started.md</a>. Hosts that install the pack but aren't listed above are in <a href="https://github.com/addyosmani/agent-skills/blob/main/docs/other-hosts.md" rel="noopener">docs/other-hosts.md</a>.</p>
+</details>
+<hr>
+<h2>Adoption</h2>
+<p>Already installed? How you roll the pack out depends on your codebase. The <strong><a href="https://github.com/addyosmani/agent-skills/blob/main/docs/adoption-guide.md" rel="noopener">Adoption Guide</a></strong> covers two paths: the full lifecycle from day one for a greenfield project, or an incremental, verification-first rollout for an established codebase.</p>
+<hr>
+<h2>All 26 Skills</h2>
+<p>The commands above are entry points. The pack includes 26 skills total — 25 lifecycle skills plus the <code>using-agent-skills</code> meta-skill. Each skill is a structured workflow with steps, verification gates, and anti-rationalization tables. You can also reference any skill directly.</p>
+<h3>Meta - Discover which skill applies</h3>
+<table>
+<thead><tr><th>Skill</th><th>What It Does</th><th>Use When</th></tr></thead>
+<tbody>
+<tr><td><a href="https://github.com/addyosmani/agent-skills/blob/main/skills/using-agent-skills/SKILL.md" rel="noopener">using-agent-skills</a></td><td>Maps incoming work to the right skill workflow and defines shared operating rules</td><td>Starting a session or deciding which skill applies</td></tr>
+</tbody>
+</table>
+<h3>Define - Clarify what to build</h3>
+<table>
+<thead><tr><th>Skill</th><th>What It Does</th><th>Use When</th></tr></thead>
+<tbody>
+<tr><td><a href="https://github.com/addyosmani/agent-skills/blob/main/skills/interview-me/SKILL.md" rel="noopener">interview-me</a></td><td>One-question-at-a-time interview that extracts what the user actually wants instead of what they think they should want, until ~95% confidence</td><td>The ask is underspecified, or the user invokes "interview me" / "grill me"</td></tr>
+<tr><td><a href="https://github.com/addyosmani/agent-skills/blob/main/skills/idea-refine/SKILL.md" rel="noopener">idea-refine</a></td><td>Structured divergent/convergent thinking to turn vague ideas into concrete proposals</td><td>You have a rough concept that needs exploration</td></tr>
+<tr><td><a href="https://github.com/addyosmani/agent-skills/blob/main/skills/spec-driven-development/SKILL.md" rel="noopener">spec-driven-development</a></td><td>Write a PRD covering objectives, commands, structure, code style, testing, and boundaries before any code</td><td>Starting a new project, feature, or significant change</td></tr>
+<tr><td><a href="https://github.com/addyosmani/agent-skills/blob/main/skills/constraint-driven-development/SKILL.md" rel="noopener">constraint-driven-development</a></td><td>Interviews you for a quality bar with sane default thresholds, writes CONSTRAINTS.md, places each check by cost, and catches agents silencing checks or skipping tests to get green</td><td>No standards are written down, or an agent is producing more than anyone reads</td></tr>
+</tbody>
+</table>
+<h3>Plan - Break it down</h3>
+<table>
+<thead><tr><th>Skill</th><th>What It Does</th><th>Use When</th></tr></thead>
+<tbody>
+<tr><td><a href="https://github.com/addyosmani/agent-skills/blob/main/skills/planning-and-task-breakdown/SKILL.md" rel="noopener">planning-and-task-breakdown</a></td><td>Decompose specs into small, verifiable tasks with acceptance criteria and dependency ordering</td><td>You have a spec and need implementable units</td></tr>
+</tbody>
+</table>
+<h3>Build - Write the code</h3>
+<table>
+<thead><tr><th>Skill</th><th>What It Does</th><th>Use When</th></tr></thead>
+<tbody>
+<tr><td><a href="https://github.com/addyosmani/agent-skills/blob/main/skills/incremental-implementation/SKILL.md" rel="noopener">incremental-implementation</a></td><td>Thin vertical slices - implement, test, verify, commit. Feature flags, safe defaults, rollback-friendly changes</td><td>Any change touching more than one file</td></tr>
+<tr><td><a href="https://github.com/addyosmani/agent-skills/blob/main/skills/test-driven-development/SKILL.md" rel="noopener">test-driven-development</a></td><td>Red-Green-Refactor, test pyramid (80/15/5), test sizes, DAMP over DRY, Beyonce Rule, browser testing</td><td>Implementing logic, fixing bugs, or changing behavior</td></tr>
+<tr><td><a href="https://github.com/addyosmani/agent-skills/blob/main/skills/context-engineering/SKILL.md" rel="noopener">context-engineering</a></td><td>Feed agents the right information at the right time - rules files, context packing, MCP integrations</td><td>Starting a session, switching tasks, or when output quality drops</td></tr>
+<tr><td><a href="https://github.com/addyosmani/agent-skills/blob/main/skills/source-driven-development/SKILL.md" rel="noopener">source-driven-development</a></td><td>Ground every framework decision in official documentation - verify, cite sources, flag what's unverified</td><td>You want authoritative, source-cited code for any framework or library</td></tr>
+<tr><td><a href="https://github.com/addyosmani/agent-skills/blob/main/skills/doubt-driven-development/SKILL.md" rel="noopener">doubt-driven-development</a></td><td>Adversarial fresh-context review of every non-trivial decision in-flight - CLAIM → EXTRACT → DOUBT → RECONCILE → STOP, with optional user-authorized cross-model escalation</td><td>Stakes are high (production, security, irreversible), working in unfamiliar code, or a confident output is cheaper to verify now than to debug later</td></tr>
+<tr><td><a href="https://github.com/addyosmani/agent-skills/blob/main/skills/frontend-ui-engineering/SKILL.md" rel="noopener">frontend-ui-engineering</a></td><td>Component architecture, design systems, state management, responsive design, WCAG 2.1 AA accessibility</td><td>Building or modifying user-facing interfaces</td></tr>
+<tr><td><a href="https://github.com/addyosmani/agent-skills/blob/main/skills/api-and-interface-design/SKILL.md" rel="noopener">api-and-interface-design</a></td><td>Contract-first design, Hyrum's Law, One-Version Rule, error semantics, boundary validation</td><td>Designing APIs, module boundaries, or public interfaces</td></tr>
+</tbody>
+</table>
+<h3>Verify - Prove it works</h3>
+<table>
+<thead><tr><th>Skill</th><th>What It Does</th><th>Use When</th></tr></thead>
+<tbody>
+<tr><td><a href="https://github.com/addyosmani/agent-skills/blob/main/skills/browser-testing-with-devtools/SKILL.md" rel="noopener">browser-testing-with-devtools</a></td><td>Chrome DevTools MCP for live runtime data - DOM inspection, console logs, network traces, performance profiling</td><td>Building or debugging anything that runs in a browser</td></tr>
+<tr><td><a href="https://github.com/addyosmani/agent-skills/blob/main/skills/debugging-and-error-recovery/SKILL.md" rel="noopener">debugging-and-error-recovery</a></td><td>Five-step triage: reproduce, localize, reduce, fix, guard. Stop-the-line rule, safe fallbacks</td><td>Tests fail, builds break, or behavior is unexpected</td></tr>
+</tbody>
+</table>
+<h3>Review - Quality gates before merge</h3>
+<table>
+<thead><tr><th>Skill</th><th>What It Does</th><th>Use When</th></tr></thead>
+<tbody>
+<tr><td><a href="https://github.com/addyosmani/agent-skills/blob/main/skills/code-review-and-quality/SKILL.md" rel="noopener">code-review-and-quality</a></td><td>Five-axis review, change sizing (~100 lines), severity labels (Nit/Optional/FYI), review speed norms, splitting strategies</td><td>Before merging any change</td></tr>
+<tr><td><a href="https://github.com/addyosmani/agent-skills/blob/main/skills/code-simplification/SKILL.md" rel="noopener">code-simplification</a></td><td>Chesterton's Fence, Rule of 500, reduce complexity while preserving exact behavior</td><td>Code works but is harder to read or maintain than it should be</td></tr>
+<tr><td><a href="https://github.com/addyosmani/agent-skills/blob/main/skills/security-and-hardening/SKILL.md" rel="noopener">security-and-hardening</a></td><td>OWASP Top 10 prevention, auth patterns, secrets management, dependency auditing, three-tier boundary system</td><td>Handling user input, auth, data storage, or external integrations</td></tr>
+<tr><td><a href="https://github.com/addyosmani/agent-skills/blob/main/skills/performance-optimization/SKILL.md" rel="noopener">performance-optimization</a></td><td>Measure-first approach - Core Web Vitals targets, profiling workflows, bundle analysis, anti-pattern detection</td><td>Performance requirements exist or you suspect regressions</td></tr>
+<tr><td><a href="https://github.com/addyosmani/agent-skills/blob/main/skills/accessibility-engineering/SKILL.md" rel="noopener">accessibility-engineering</a></td><td>Audit an existing interface for WCAG 2.2 AA conformance and remediate the violations found - axe-core and pa11y commands, keyboard and screen reader testing, severity triage</td><td>Auditing a page or component for accessibility before shipping</td></tr>
+</tbody>
+</table>
+<h3>Ship - Deploy with confidence</h3>
+<table>
+<thead><tr><th>Skill</th><th>What It Does</th><th>Use When</th></tr></thead>
+<tbody>
+<tr><td><a href="https://github.com/addyosmani/agent-skills/blob/main/skills/git-workflow-and-versioning/SKILL.md" rel="noopener">git-workflow-and-versioning</a></td><td>Trunk-based development, atomic commits, change sizing (~100 lines), the commit-as-save-point pattern</td><td>Making any code change (always)</td></tr>
+<tr><td><a href="https://github.com/addyosmani/agent-skills/blob/main/skills/ci-cd-and-automation/SKILL.md" rel="noopener">ci-cd-and-automation</a></td><td>Shift Left, Faster is Safer, feature flags, quality gate pipelines, failure feedback loops</td><td>Setting up or modifying build and deploy pipelines</td></tr>
+<tr><td><a href="https://github.com/addyosmani/agent-skills/blob/main/skills/deprecation-and-migration/SKILL.md" rel="noopener">deprecation-and-migration</a></td><td>Code-as-liability mindset, compulsory vs advisory deprecation, migration patterns, zombie code removal</td><td>Removing old systems, migrating users, or sunsetting features</td></tr>
+<tr><td><a href="https://github.com/addyosmani/agent-skills/blob/main/skills/documentation-and-adrs/SKILL.md" rel="noopener">documentation-and-adrs</a></td><td>Architecture Decision Records, API docs, inline documentation standards - document the <em>why</em></td><td>Making architectural decisions, changing APIs, or shipping features</td></tr>
+<tr><td><a href="https://github.com/addyosmani/agent-skills/blob/main/skills/observability-and-instrumentation/SKILL.md" rel="noopener">observability-and-instrumentation</a></td><td>Structured logging, RED metrics, OpenTelemetry tracing, symptom-based alerting - instrument as you build</td><td>Adding telemetry, or shipping anything that runs in production</td></tr>
+<tr><td><a href="https://github.com/addyosmani/agent-skills/blob/main/skills/shipping-and-launch/SKILL.md" rel="noopener">shipping-and-launch</a></td><td>Pre-launch checklists, feature flag lifecycle, staged rollouts, rollback procedures, monitoring setup</td><td>Preparing to deploy to production</td></tr>
+</tbody>
+</table>
+<hr>
+<h2>Agent Personas</h2>
+<p>Pre-configured specialist personas for targeted reviews:</p>
+<table>
+<thead><tr><th>Agent</th><th>Role</th><th>Perspective</th></tr></thead>
+<tbody>
+<tr><td><a href="https://github.com/addyosmani/agent-skills/blob/main/agents/code-reviewer.md" rel="noopener">code-reviewer</a></td><td>Senior Staff Engineer</td><td>Five-axis code review with "would a staff engineer approve this?" standard</td></tr>
+<tr><td><a href="https://github.com/addyosmani/agent-skills/blob/main/agents/test-engineer.md" rel="noopener">test-engineer</a></td><td>QA Specialist</td><td>Test strategy, coverage analysis, and the Prove-It pattern</td></tr>
+<tr><td><a href="https://github.com/addyosmani/agent-skills/blob/main/agents/security-auditor.md" rel="noopener">security-auditor</a></td><td>Security Engineer</td><td>Vulnerability detection, threat modeling, OWASP assessment</td></tr>
+<tr><td><a href="https://github.com/addyosmani/agent-skills/blob/main/agents/web-performance-auditor.md" rel="noopener">web-performance-auditor</a></td><td>Web Performance Engineer</td><td>Core Web Vitals audit with Quick/Deep modes and a metric-honesty rule; run it via <code>/webperf</code></td></tr>
+<tr><td><a href="https://github.com/addyosmani/agent-skills/blob/main/agents/accessibility-auditor.md" rel="noopener">accessibility-auditor</a></td><td>Accessibility Engineer</td><td>WCAG 2.2 AA audit with a scorecard and findings ranked by real user impact; run it via <code>/a11y</code></td></tr>
+</tbody>
+</table>
+<p>See <a href="https://github.com/addyosmani/agent-skills/blob/main/docs/agents.md" rel="noopener">docs/agents.md</a> for the decision matrix, orchestration rules, and how personas compose with skills and slash commands.</p>
+<hr>
+<h2>Reference Checklists</h2>
+<p>Quick-reference material that skills pull in when needed:</p>
+<table>
+<thead><tr><th>Reference</th><th>Covers</th></tr></thead>
+<tbody>
+<tr><td><a href="https://github.com/addyosmani/agent-skills/blob/main/references/definition-of-done.md" rel="noopener">definition-of-done.md</a></td><td>Project-wide standing bar every change clears, contrasted with per-task acceptance criteria</td></tr>
+<tr><td><a href="https://github.com/addyosmani/agent-skills/blob/main/references/testing-patterns.md" rel="noopener">testing-patterns.md</a></td><td>Test structure, naming, mocking, React/API/E2E examples, anti-patterns (JavaScript/TypeScript)</td></tr>
+<tr><td><a href="https://github.com/addyosmani/agent-skills/blob/main/references/security-checklist.md" rel="noopener">security-checklist.md</a></td><td>Pre-commit checks, auth, input validation, headers, CORS, OWASP Top 10</td></tr>
+<tr><td><a href="https://github.com/addyosmani/agent-skills/blob/main/references/performance-checklist.md" rel="noopener">performance-checklist.md</a></td><td>Core Web Vitals targets, frontend/backend checklists, measurement commands</td></tr>
+<tr><td><a href="https://github.com/addyosmani/agent-skills/blob/main/references/accessibility-checklist.md" rel="noopener">accessibility-checklist.md</a></td><td>Keyboard nav, screen readers, visual design, ARIA, testing tools</td></tr>
+<tr><td><a href="https://github.com/addyosmani/agent-skills/blob/main/references/observability-checklist.md" rel="noopener">observability-checklist.md</a></td><td>On-call questions, structured logging, RED/USE metrics, tracing, symptom-based alerting, pre-launch gate</td></tr>
+<tr><td><a href="https://github.com/addyosmani/agent-skills/blob/main/references/orchestration-patterns.md" rel="noopener">orchestration-patterns.md</a></td><td>Endorsed multi-persona orchestration patterns, anti-patterns, and the "personas don't invoke personas" rule</td></tr>
+</tbody>
+</table>
+<hr>
+<h2>How Skills Work</h2>
+<p>Every skill follows a consistent anatomy:</p>
+<pre><code>┌─────────────────────────────────────────────────┐
+│  SKILL.md                                       │
+│                                                 │
+│  ┌─ Frontmatter ─────────────────────────────┐  │
+│  │ name: lowercase-hyphen-name               │  │
+│  │ description: Guides agents through [task].│  │
+│  │              Use when…                    │  │
+│  └───────────────────────────────────────────┘  │                                                                                                
+│  Overview         → What this skill does        │
+│  When to Use      → Triggering conditions       │
+│  Process          → Step-by-step workflow       │
+│  Rationalizations → Excuses + rebuttals         │
+│  Red Flags        → Signs something's wrong     │
+│  Verification     → Evidence requirements       │
+└─────────────────────────────────────────────────┘</code></pre>
+<p><strong>Key design choices:</strong></p>
+<ul><li><strong>Process, not prose.</strong> Skills are workflows agents follow, not reference docs they read. Each has steps, checkpoints, and exit criteria.</li><li><strong>Anti-rationalization.</strong> Every skill includes a table of common excuses agents use to skip steps (e.g., "I'll add tests later") with documented counter-arguments.</li><li><strong>Verification is non-negotiable.</strong> Every skill ends with evidence requirements - tests passing, build output, runtime data. "Seems right" is never sufficient.</li><li><strong>Progressive disclosure.</strong> The <code>SKILL.md</code> is the entry point. Supporting references load only when needed, keeping token usage minimal.</li></ul>
+<hr>
+<h2>Project Structure</h2>
+<p>The portable core stays in shared directories. Host-specific paths are native discovery conventions, not branding aliases; renaming or merging them would break the tools that scan those exact locations.</p>
+<table>
+<thead><tr><th>Layer / consumer</th><th>Repository paths</th><th>Purpose</th></tr></thead>
+<tbody>
+<tr><td>Shared workflow core</td><td><code>skills/</code> (26 skills)</td><td>Portable <code>SKILL.md</code> workflows used by every integration</td></tr>
+<tr><td>Shared review material</td><td><code>agents/</code> (5 personas), <code>references/</code> (7 checklists)</td><td>Specialist reviewers and pack-level checklists carried by whole-repo installs</td></tr>
+<tr><td>Claude Code adapter</td><td><code>.claude/commands/</code> (10 commands), <code>.claude-plugin/</code>, <code>hooks/</code></td><td>Slash-command wrappers, marketplace metadata, and lifecycle hooks</td></tr>
+<tr><td>Gemini CLI adapter</td><td><code>.gemini/commands/</code> (10 commands)</td><td>Gemini-native TOML command wrappers</td></tr>
+<tr><td>Antigravity CLI adapter</td><td><code>commands/</code> (10 commands), <code>plugin.json</code></td><td>Legacy TOML wrappers and the root plugin manifest; see the <a href="https://github.com/addyosmani/agent-skills/blob/main/docs/antigravity-setup.md#lifecycle-workflows-and-command-compatibility" rel="noopener">known wrapper limitation</a></td></tr>
+<tr><td>Codex adapter</td><td><code>.codex-plugin/</code>, <code>.agents/plugins/</code></td><td>Codex plugin metadata and marketplace registration; Codex consumes <code>skills/</code> directly</td></tr>
+<tr><td>GitHub Copilot CLI adapter</td><td><code>plugin.json</code></td><td>Root plugin metadata; Copilot CLI discovers <code>skills/</code> by convention and does not register the lifecycle wrappers</td></tr>
+<tr><td>Contributor tooling</td><td><code>scripts/</code> (13 scripts), <code>evals/</code> (26 case files), <code>.github/workflows/</code></td><td>Validation, routing evals, and CI</td></tr>
+<tr><td>Documentation</td><td><code>docs/</code></td><td>Universal guidance and per-tool setup guides</td></tr>
+</tbody>
+</table>
+<p>Tools without a checked-in adapter directory install or copy the shared <code>skills/</code> core into their own native location. The <a href="#quick-start" rel="noopener">Quick Start</a> links the setup guide for each supported host.</p>
+<hr>
+<h2>Why Agent Skills?</h2>
+<p>AI coding agents default to the shortest path - which often means skipping specs, tests, security reviews, and the practices that make software reliable. Agent Skills gives agents structured workflows that enforce the same discipline senior engineers bring to production code.</p>
+<p>Each skill encodes hard-won engineering judgment: <em>when</em> to write a spec, <em>what</em> to test, <em>how</em> to review, and <em>when</em> to ship. These aren't generic prompts - they're the kind of opinionated, process-driven workflows that separate production-quality work from prototype-quality work.</p>
+<p>Skills bake in best practices from Google's engineering culture — including concepts from <a href="https://abseil.io/resources/swe-book" rel="noopener">Software Engineering at Google</a> and Google's <a href="https://google.github.io/eng-practices/" rel="noopener">engineering practices guide</a>. You'll find Hyrum's Law in API design, the Beyonce Rule and test pyramid in testing, change sizing and review speed norms in code review, Chesterton's Fence in simplification, trunk-based development in git workflow, Shift Left and feature flags in CI/CD, and a dedicated deprecation skill treating code as a liability. These aren't abstract principles — they're embedded directly into the step-by-step workflows agents follow.</p>
+<hr>
+<h2>How it compares</h2>
+<p>Wondering how this stacks up against <a href="https://github.com/obra/superpowers" rel="noopener">Superpowers</a> or <a href="https://github.com/mattpocock/skills" rel="noopener">Matt Pocock's skills</a>? See <strong><a href="https://github.com/addyosmani/agent-skills/blob/main/docs/comparison.md" rel="noopener">docs/comparison.md</a></strong> for an honest, side-by-side look at how the three are shaped differently and when to reach for each — including a link to a controlled <a href="https://www.linkedin.com/pulse/superpowers-vs-agent-skills-faster-shipping-safer-reasoning-om-mishra-dzakf/" rel="noopener">head-to-head experiment</a>.</p>
+<hr>
+<h2>Contributing</h2>
+<p>Skills should be <strong>specific</strong> (actionable steps, not vague advice), <strong>verifiable</strong> (clear exit criteria with evidence requirements), <strong>battle-tested</strong> (based on real workflows), and <strong>minimal</strong> (only what's needed to guide the agent).</p>
+<p>See <a href="https://github.com/addyosmani/agent-skills/blob/main/docs/skill-anatomy.md" rel="noopener">docs/skill-anatomy.md</a> for the format specification, <a href="https://github.com/addyosmani/agent-skills/blob/main/CONTRIBUTING.md" rel="noopener">CONTRIBUTING.md</a> for guidelines, and <a href="https://github.com/addyosmani/agent-skills/blob/main/docs/advanced-per-agent-configuration.md" rel="noopener">docs/advanced-per-agent-configuration.md</a> for applying model routing, tool restrictions, and other per-agent runtime controls without breaking the portable <code>SKILL.md</code> frontmatter.</p>
+<hr>
+<h2>Team</h2>
+<p>agent-skills is built and maintained by:</p>
+<table>
+<thead><tr><th>Name</th><th>GitHub</th><th>Role</th></tr></thead>
+<tbody>
+<tr><td><strong>Addy Osmani</strong></td><td><a href="https://github.com/addyosmani" rel="noopener">@addyosmani</a></td><td>Creator</td></tr>
+<tr><td><strong>Federico Bartoli</strong></td><td><a href="https://github.com/federicobartoli" rel="noopener">@federicobartoli</a></td><td>Collaborator</td></tr>
+<tr><td><strong>Joan León</strong></td><td><a href="https://github.com/nucliweb" rel="noopener">@nucliweb</a></td><td>Collaborator</td></tr>
+</tbody>
+</table>
+<hr>
+<h2>License</h2>
+<p>MIT - use these skills in your projects, teams, and tools.</p>
+
+<h2 id="license">附录 C：LICENSE（MIT）原文</h2>
+<p>依据 2026-12-03（新加坡时间）读取的根目录 <code>LICENSE</code>。</p>
+<pre><code>MIT License
+
+Copyright (c) 2025 Addy Osmani
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+</code></pre>
+
+</main><!-- /za:content -->
+</div>
+<footer class="za-foot">
+<!-- za:foot --><div class="za-foot-orig"><p>独立中文导读；附录一对 MIT 许可的 README 作全文中译，附录二附英文原文，附录三附许可证原文。封面为字标。</p>
+<a href="../">返回录像带书店</a></div><!-- /za:foot -->
+<div class="za-foot-std" data-za-gen>
+<p>非官方中文镜像 / 翻译 / 评述，仅供阅读学习；原文与配图版权归原作者及权利人所有。原文：<a href="https://github.com/addyosmani/agent-skills" rel="noopener">github.com/addyosmani/agent-skills</a>。如需删除，请 <a href="https://github.com/BreakDimbo/zh-blog-mirrors/issues/new?title=Removal%20request">提交移除请求</a>。</p>
+<p><span class="mark">zh-blog-mirrors</span> · <a href="../">返回文库首页</a> · <a href="https://github.com/BreakDimbo/zh-blog-mirrors">GitHub</a></p>
+</div>
+</footer>
+</div>
+</body>
+</html>

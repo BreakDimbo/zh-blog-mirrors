@@ -1,5 +1,20 @@
 [
   {
+    "slug": "addyosmani-agent-skills",
+    "title": "「Agent Skills」：从规格到上线，二十六份给编码智能体的工程技能",
+    "desc": "Addy Osmani 的 agent-skills 项目导读：把资深工程流程写成 26 份给编码智能体用的技能，外加 10 条贯穿开发周期的斜杠命令。仓库 addyosmani/agent-skills 为 MIT（Copyright (c) 2025 Addy Osmani，2026-12-03 核对）。本页为项目导读，附录为 README 全文中译、英文原文与 LICENSE 原文。封面为字标，未使用人物照片。仓库页星数、分叉数和「70 多种智能体」等为页面或原文当时所示，会变。",
+    "description": "从规格到上线的 26 份开源工程技能。仓库 MIT。导读 + README 中译。",
+    "source": "GitHub · addyosmani/agent-skills（Addy Osmani，MIT）",
+    "date": "2026-12-03",
+    "type": "导读 + README 中译",
+    "subtitle": "addyosmani/agent-skills · 导读 + README 全文中译",
+    "original_url": "https://github.com/addyosmani/agent-skills",
+    "spine": "工程技能包",
+    "summary": "从规格到上线，二十六份给编码智能体的工程技能",
+    "kind": "项目",
+    "by": "Addy Osmani"
+  },
+  {
     "slug": "lotte-verheyden-evaluate-agent-skill",
     "title": "怎样评测一个智能体技能",
     "desc": "Lotte（@lotte_verheyden）于 2026-12-01 23:27（新加坡时间，UTC+8）在 X 发布长文，主张技能不是提示词：技能靠渐进披露，智能体可能根本不会把它载入，所以评测要把路由和质量分开，并先测路由。本页为全文中译，并附英文原文。文中关于 CLI 技能错误率等说法，均为原文自报。封面与文内图为作者插画、示意图或界面截图。未见开放许可。",
