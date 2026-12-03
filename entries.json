@@ -1,5 +1,20 @@
 [
   {
+    "slug": "mattshumer-something-big-is-happening",
+    "title": "「Something Big Is Happening」：有件大事正在发生",
+    "desc": "Matt Shumer（@mattshumer_）于 2026-02-11 00:16（新加坡时间，UTC+8）在 X 发布长文《Something Big Is Happening》。他认为眼下还处在「这未免说得太夸张了」的阶段，但变化可能比新冠疫情更大；并自报自己已经不必再做岗位里的技术工作。作者本人长文全文中译并附英文原文。本页不转载原文封面图，封面为字标。文中关于模型能力、评测数据、岗位预测与引用他人的说法，均为原文自报。未见开放许可。作者亦在 https://shumer.dev/something-big-is-happening 发布同题文本（页面标注日期为 2026-02-09）。",
+    "description": "Matt Shumer 的 X 长文全文中译：眼下还处在「这未免说得太夸张了」的阶段，但变化可能比新冠疫情更大。文中模型能力、评测数据与岗位预测均为原文自报 ⚠️。",
+    "source": "X 长文 · Matt Shumer @mattshumer_",
+    "date": "2026-02-11",
+    "type": "全文",
+    "subtitle": "Something Big Is Happening  ·  长文全文中译",
+    "original_url": "https://x.com/mattshumer_/status/2021256989876109403",
+    "spine": "有件大事正在发生",
+    "summary": "眼下还处在「这未免说得太夸张了」的阶段，但变化可能比新冠疫情更大",
+    "kind": "长文",
+    "by": "Matt Shumer @mattshumer_"
+  },
+  {
     "slug": "addyosmani-agent-skills",
     "title": "「Agent Skills」：从规格到上线，二十六份给编码智能体的工程技能",
     "desc": "Addy Osmani 的 agent-skills 项目导读：把资深工程流程写成 26 份给编码智能体用的技能，外加 10 条贯穿开发周期的斜杠命令。仓库 addyosmani/agent-skills 为 MIT（Copyright (c) 2025 Addy Osmani，2026-12-03 核对）。本页为项目导读，附录为 README 全文中译、英文原文与 LICENSE 原文。封面为字标，未使用人物照片。仓库页星数、分叉数和「70 多种智能体」等为页面或原文当时所示，会变。",
