@@ -1,5 +1,20 @@
 [
   {
+    "slug": "dankoe-most-important-skill-next-10-years",
+    "title": "「The most important skill to learn in the next 10 years」：未来十年最该学的，是行动力",
+    "desc": "Dan Koe（@thedankoe）于 2026-01-09 01:44（新加坡时间，UTC+8）在 X 发布长文《The most important skill to learn in the next 10 years》。主张未来十年最该学的不是某一门手艺，而是行动力：自己定方向、无需许可地迭代，并把生活当成一场实验。作者分五节写行动力是什么、为何通才在 AI 时代占优，以及怎样练习。作者本人长文全文中译并附原文。封面为作者原文所附黑白线刻插画，不是真人照片。作者通讯有一篇 2025-11-11 的同名公开文，开篇与本文不同；本页按 X 长文翻译。文中关于人格发展模型比例、习得性无助实验、教育史与 AI 内容的判断，均为原文自报。原文另附第三方说明图与一张带作者头像的文字卡片，本页未转载。",
+    "description": "Dan Koe 的 X 长文全文中译：未来十年最该学的是行动力——自己定方向，无需许可地迭代。文中发展模型比例、教育史与 AI 判断等均为原文自报。",
+    "source": "X · @thedankoe",
+    "date": "2026-01-09",
+    "type": "全文",
+    "subtitle": "The most important skill to learn in the next 10 years  ·  长文全文中译",
+    "original_url": "https://x.com/thedankoe/status/2009320195848872014",
+    "spine": "无需许可地迭代",
+    "summary": "未来十年最该学的不是某一门手艺，而是自己定方向、无需许可地迭代",
+    "kind": "长文",
+    "by": "Dan Koe @thedankoe"
+  },
+  {
     "slug": "poteto-agent-text-audit-prompt",
     "title": "「非结构化文本是负债」：一份给代码库做体检的提示词",
     "desc": "Lauren Tan（@poteto）于 2026-12-04 04:52（新加坡时间，UTC+8）在 X 发帖，主张代码库里的非结构化文本多半是负债；如果认真跑评测，可能会发现它们会损害模型表现。更好的做法是把约束写进代码，让人不再需要那些文字。约九分钟后她跟帖给出一份四步提示词：先盘点并分类，再把可强制执行的规则迁入 CI、lint 和测试，然后用三组对照做盲测消融，最后按预先登记的规则删掉证明不了自身价值的文本。本页为全文中译，并附英文原文。文中关于评测会损害模型表现的判断，均为原文自报。封面为字标，不是真人照片。未见开放许可。",
