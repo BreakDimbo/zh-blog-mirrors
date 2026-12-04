@@ -1,5 +1,20 @@
 [
   {
+    "slug": "poteto-agent-text-audit-prompt",
+    "title": "「非结构化文本是负债」：一份给代码库做体检的提示词",
+    "desc": "Lauren Tan（@poteto）于 2026-12-04 04:52（新加坡时间，UTC+8）在 X 发帖，主张代码库里的非结构化文本多半是负债；如果认真跑评测，可能会发现它们会损害模型表现。更好的做法是把约束写进代码，让人不再需要那些文字。约九分钟后她跟帖给出一份四步提示词：先盘点并分类，再把可强制执行的规则迁入 CI、lint 和测试，然后用三组对照做盲测消融，最后按预先登记的规则删掉证明不了自身价值的文本。本页为全文中译，并附英文原文。文中关于评测会损害模型表现的判断，均为原文自报。封面为字标，不是真人照片。未见开放许可。",
+    "description": "Lauren Tan 认为面向智能体的非结构化文本多半是负债，并给出一份四步审查提示词：能写成代码的就不要留散文，剩下的要用盲测消融证明自己配得上上下文。文中判断均为原文自报 ⚠️。",
+    "source": "X · Lauren Tan @poteto",
+    "date": "2026-12-04",
+    "type": "全文中译",
+    "subtitle": "unstructured text is a liability  ·  全文中译",
+    "original_url": "https://x.com/poteto/status/2128595523787431957",
+    "spine": "文本是负债",
+    "summary": "先把能强制执行的规则写成代码，再用盲测消融证明哪些文字配得上上下文",
+    "kind": "提示词",
+    "by": "Lauren Tan @poteto"
+  },
+  {
     "slug": "tonychan-500k-verified-impressions",
     "title": "我如何用 Grok Bot 在五周内拿到 50 万已验证曝光",
     "desc": "Tony Chan（@TonyChanBuilds）于 2026-12-03 07:06（新加坡时间，UTC+8）在 X 发布长文《How I got 500K verified impressions on X in 5 weeks using Grok Bot》。他自报 10 月 15 日开的新号，用 Grok Bot 起草、排期和读分析，自己批准每一条帖并亲手写回复，于 11 月 30 日夜里跨过 50 万已验证曝光，并被纳入 X Original Content Rewards。本页为全文中译，并附英文原文。文中曝光、回复量、入选时间与粉丝扫描等说法，均为原文自报。封面为作者原作字标插画，不是真人照片。未见开放许可。文末通讯领取页未镜像。",

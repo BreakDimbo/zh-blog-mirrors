@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>「非结构化文本是负债」：一份给代码库做体检的提示词</title>
+<meta name="description" content="Lauren Tan（@poteto）于 2026-12-04 04:52（新加坡时间，UTC+8）在 X 发帖，主张代码库里的非结构化文本多半是负债；如果认真跑评测，可能会发现它们会损害模型表现。更好的做法是把约束写进代码，让人不再需要那些文字。约九分钟后她跟帖给出一份四步提示词：先盘点并分类，再把可强制执行的规则迁入 CI、lint 和测试，然后用三组对照做盲测消融，最后按预先登记的规则删掉证明不了自身价值的文本。本页为全文中译，并附英文原文。文中关于评测会损害模型表现的判断，均为原文自报。封面为字标，不是真人照片。未见开放许可。">
+<meta property="og:title" content="「非结构化文本是负债」：一份给代码库做体检的提示词">
+<meta property="og:description" content="Lauren Tan 认为面向智能体的非结构化文本多半是负债，并给出一份四步审查提示词：能写成代码的就不要留散文，剩下的要用盲测消融证明自己配得上上下文。文中判断均为原文自报。">
+<meta property="og:image" content="images/cover.webp">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600&family=Cormorant+Garamond:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/article.css"><script defer src="../assets/article.js"></script>
+
+<!-- zbm-nav:head --><link rel="stylesheet" href="../assets/nav.css"><script defer src="../assets/nav.js"></script><!-- /zbm-nav:head -->
+<!-- re:head --><script>(function(d){var r=d.documentElement,q=location.search,on=/[?&]re=on\b/.test(q),off=/[?&]re=off\b/.test(q);if(!off)on=true;try{var t=localStorage.getItem("zbm-theme");if(t==="light"||t==="dark")r.setAttribute("data-theme",t);localStorage.removeItem("zbm-re");if(/[?&]re=on\b/.test(q))localStorage.removeItem("zbm-re2");else if(off)localStorage.setItem("zbm-re2","off");else on=localStorage.getItem("zbm-re2")!=="off"}catch(e){}if(!("noModule" in d.createElement("script")))on=false;r.setAttribute("data-re",on?"on":"off");if(!on)return;var b="../assets/reading-effect/",l=d.createElement("link");l.rel="stylesheet";l.setAttribute("blocking","render");l.href=b+"reading-effect.css";d.head.appendChild(l);var m=d.createElement("script");m.type="module";m.src=b+"reading-effect.js";d.head.appendChild(m);r.classList.add("re-js");setTimeout(function(){if(!r.classList.contains("re-ready"))r.classList.remove("re-js")},8000)})(document)</script><!-- /re:head -->
+</head>
+<body class="za">
+<!-- zbm-nav --><a class="zbm-nav" data-zbm-nav href="../" aria-label="返回录像带书店首页"><span class="zbm-arrow" aria-hidden="true">←</span><span>录像带书店</span></a><!-- /zbm-nav -->
+<!-- za:article v1 -->
+<div class="za-page">
+<header class="za-head">
+<p class="za-kicker" data-za-gen><span>全文中译</span><time datetime="2026-12-04">2026.12.04</time></p>
+<h1 class="za-title">「非结构化文本是负债」：一份给代码库做体检的提示词</h1>
+<p class="za-sub" lang="en" data-za-gen>unstructured text is a liability  ·  全文中译</p>
+<p class="za-meta" data-za-gen><span>来源 · X · Lauren Tan @poteto</span><span>收录 · 2026-12-04</span><span><a href="https://x.com/poteto/status/2128595523787431957" rel="noopener">查看原文 ↗</a></span></p>
+<!-- za:origin --><div class="za-origin"><p class="source">原作者：Lauren Tan（<a href="https://x.com/poteto">@poteto</a>），X 帖与跟帖，2026-12-04 04:52 与 05:01（新加坡时间，UTC+8）发布。跟帖原文：<a href="https://x.com/poteto/status/2128595523787431957">https://x.com/poteto/status/2128595523787431957</a>。主帖：<a href="https://x.com/poteto/status/2128593148456898836">https://x.com/poteto/status/2128593148456898836</a>。本页为作者本人帖文的全文中译，并附英文原文。版权归原作者；译文仅供学习交流。本页不转载真人照片，封面为字标。文中关于评测会损害模型表现的判断，以下均为原文自报。若作者希望下架，请<a href="https://github.com/BreakDimbo/zh-blog-mirrors/issues/new?title=Removal%20request">提交移除请求</a>。</p></div><!-- /za:origin -->
+</header>
+<div class="za-layout"><aside class="za-toc" data-za-gen hidden></aside>
+<!-- za:content --><main class="za-content">
+<p>Lauren Tan（X 账号 <a href="https://x.com/poteto">@poteto</a>）在 2026 年 12 月 4 日清晨连续发了两则帖。第一则说，她越来越觉得代码库里的非结构化文本多半——甚至可以说全部——都是负债；如果做事够严谨，就该跑评测，结果可能会让你吃惊：这些文本其实会损害模型表现。更好的做法，是把事情写进代码里，写得一目了然，这样就不再需要那些文字。约九分钟后，她跟了一份可直接拿去跑的四步提示词：先盘点文档、规则和 skill，并按主张分类；再把可强制执行的规则迁入 CI、lint 和测试，删掉失效的散文；然后在保留剩余指令之前，用三组对照做盲测消融；最后按预先登记的规则，删掉证明不了自身价值的文本，并把反复出现的失败写成测试或 lint，而不是再写新的散文。以下关于评测会损害模型表现的判断，均为原文自报。本页为全文中译，并附英文原文；封面为字标。</p>
+
+<figure>
+<img class="cover" src="images/cover.webp" width="1600" height="900" alt="浅米色底上的字标封面：左侧一个很大的衬线汉字「债」，背后有淡淡的层层方框；右侧写着「非结构化文本是负债」，并列出三点：先清点文档、规则与 skill，按主张分类；能强制执行的，先写成 lint、类型和测试；用盲测消融证明，哪些文字配得上上下文。">
+<figcaption>字标封面。左侧的「债」与浅线方框是自制的几何字标，不是原文配图，也不是真人照片。</figcaption>
+</figure>
+
+<h2 id="zh">全文中译</h2>
+<p class="source">Lauren Tan（@poteto） · 2026-12-04 04:52 / 05:01（新加坡时间，UTC+8）</p>
+
+<h3 id="zh-main">主帖</h3>
+<p>我越来越觉得，代码库里那些非结构化的文本，多半——甚至可以说全部——都是负债。</p>
+<p>如果你做事够严谨，就该跑评测。结果可能会让你吃惊：这些文本其实会损害模型表现。</p>
+<p>更好的做法，是把事情写进代码里，写得一目了然，这样就不再需要那些文字。</p>
+
+<h3 id="zh-prompt">跟帖：一份可以试试的提示词</h3>
+<p>这里有一份提示词，你可以试试。</p>
+<p>审查本仓库里所有面向智能体的非结构化文本（AGENTS.md、skills、Cursor rules、架构/规格类 Markdown 文档），尽可能把它们换成可执行的代码、类型、lint 和测试。然后用实证证明：哪些文字真正配得上占用上下文窗口。</p>
+<ol>
+<li><p><strong>盘点：</strong>列出每一份文档、规则和 skill 文件及其字节大小，并把其中的每条主张归入下列三类：</p>
+<ul>
+<li>只是在重复代码或类型（删除）</li>
+<li>可以用机械方式强制执行（改成 linter、编译检查、带类型的 API 或测试，然后删掉散文）</li>
+<li>无法再化约的判断（只有写得够简洁，才考虑保留）</li>
+</ul>
+</li>
+<li><p><strong>修剪并落地：</strong>先把可强制执行的规则迁入 CI、lint 和测试，删掉失效的散文，并把根指令缩到自动化检查无法覆盖的部分。</p></li>
+<li><p><strong>在保留任何剩余指令或 skill 之前，先做一次盲测消融评测：</strong></p>
+<ul>
+<li>从本仓库选出 1 到 2 个有代表性的真实任务，配上客观评分标准和压力测试。</li>
+<li>开跑前先预先登记一条修剪规则（例如：除非较大文本组的中位数至少高出较小文本组 2 分，否则丢掉较大的那一组）。</li>
+<li>在干净的提交上，为每种条件各跑 3 次全新的隔离复现；这些提交彼此之间只在被测文本上不同：
+<ul>
+<li>A：当前全部指令 / skills</li>
+<li>B：仅含领域指令</li>
+<li>C：只有最精简的根指令（0 个 skill / 额外文档）</li>
+</ul>
+</li>
+<li>审查运行记录是否泄漏（核对哪些文件真正被打开，哪些只是躺在系统提示里）。</li>
+<li>只给打盲后的 diff 和构建产物打分（去掉分支名、SHA 和说明），使用单独的评判模型和自动化探测测试。</li>
+</ul>
+</li>
+<li><p><strong>汇报记分卡：</strong>哪些文档 / skills 从未被打开，多出来的文本在何处帮了倒忙或帮了忙；凡是通不过预先登记的修剪规则的，一律删除。把反复出现的失败模式写成测试或 lint，而不是再写新的散文。</p></li>
+</ol>
+<p class="caption">译自 Lauren Tan（@poteto）2026-12-04 的两则 X 帖。提示词的步骤编号与分类按原文结构译出。</p>
+
+<h2 id="original">英文原文</h2>
+<p class="source">Lauren Tan (@poteto) · 4 Dec 2026, 04:52 / 05:01 (Singapore time, UTC+8)</p>
+
+<h3 lang="en" id="en-main">The first post</h3>
+<p lang="en">increasingly feel like most if not all of the unstructured text you have in your codebase is a liability</p>
+<p lang="en">if you're being disciplined about it you should run evals. you may be surprised to see that it can hurt model performance</p>
+<p lang="en">much better to make it obvious in code so no text is needed</p>
+<p class="source">Original: <a href="https://x.com/poteto/status/2128593148456898836">https://x.com/poteto/status/2128593148456898836</a></p>
+
+<h3 lang="en" id="en-prompt">The follow-up prompt</h3>
+<p lang="en">here's a prompt you can try</p>
+<p lang="en">Audit all unstructured agent-facing text in this repo (AGENTS.md, skills, cursor rules, architecture/spec markdown docs) and replace as much of it as possible with executable code, types, lints, and tests. Then prove empirically what text actually earns its context window.</p>
+<ol lang="en">
+<li><p>Inventory: list every doc, rule, and skill file, its byte size, and classify each claim into:</p>
+<ul>
+<li>Restates code or types (delete)</li>
+<li>Mechanically enforceable (convert into a linter, compiler check, typed API, or test, then delete the prose)</li>
+<li>Irreducible judgment call (candidate to keep, only if concise)</li>
+</ul>
+</li>
+<li><p>Prune and enforce: move enforceable rules into CI/lints/tests first, delete the dead prose, and shrink root instructions to only what automated checks cannot catch.</p></li>
+<li><p>Run a blinded ablation eval before keeping any remaining instructions/skills:</p>
+<ul>
+<li>Pick 1 to 2 representative real tasks from this repo with an objective rubric and stress tests.</li>
+<li>Pre-register a prune rule before running (for example: drop the larger text set unless its median beats the smaller set by at least 2 points).</li>
+<li>Run 3 fresh isolated replicates per condition on clean commits that differ ONLY in the text under test:
+<ul>
+<li>A: full current instructions/skills</li>
+<li>B: domain-only instructions</li>
+<li>C: minimal root instructions only (0 skills/extra docs)</li>
+</ul>
+</li>
+<li>Audit transcripts for leaks (verify which files were actually opened vs just sitting in the system prompt).</li>
+<li>Grade blinded diffs + built artifacts only (strip branch names, SHAs, and notes) using a separate judge model + automated probe tests.</li>
+</ul>
+</li>
+<li><p>Report the scorecard, which docs/skills were never opened, where extra text hurt or helped, and delete everything that fails the pre-registered prune rule. Turn any recurring failure modes into tests or lints, not new prose.</p></li>
+</ol>
+<p class="source">Original: <a href="https://x.com/poteto/status/2128595523787431957">https://x.com/poteto/status/2128595523787431957</a></p>
+
+</main><!-- /za:content -->
+</div>
+<footer class="za-foot">
+<!-- za:foot --><div class="za-foot-orig"><p>译自 Lauren Tan（@poteto）于 2026-12-04 发布的两则 X 帖。跟帖：<a href="https://x.com/poteto/status/2128595523787431957">x.com/poteto/status/2128595523787431957</a>。主帖：<a href="https://x.com/poteto/status/2128593148456898836">x.com/poteto/status/2128593148456898836</a>。本页为全文中译并附英文原文；未转载真人照片，封面为字标。下架请求：<a href="https://github.com/BreakDimbo/zh-blog-mirrors/issues/new?title=Removal%20request">提交 issue</a>。</p></div><!-- /za:foot -->
+<div class="za-foot-std" data-za-gen>
+<p>非官方中文镜像 / 翻译 / 评述，仅供阅读学习；原文与配图版权归原作者及权利人所有。原文：<a href="https://x.com/poteto/status/2128595523787431957" rel="noopener">x.com/poteto/status/2128595523787431957</a>。如需删除，请 <a href="https://github.com/BreakDimbo/zh-blog-mirrors/issues/new?title=Removal%20request">提交移除请求</a>。</p>
+<p><span class="mark">zh-blog-mirrors</span> · <a href="../">返回文库首页</a> · <a href="https://github.com/BreakDimbo/zh-blog-mirrors">GitHub</a></p>
+</div>
+</footer>
+</div>
+</body>
+</html>
