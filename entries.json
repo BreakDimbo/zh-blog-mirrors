@@ -1,5 +1,20 @@
 [
   {
+    "slug": "densancar-go-viral-on-purpose",
+    "title": "如何借助 Claude，让社交媒体爆款在科学上变得不可避免（Deniz Sancar）",
+    "desc": "Deniz Sancar（@densancar）于 2026-12-11 05:50（新加坡时间，UTC+8）在 X 发布长文《How to Make it Scientifically Impossible to Not Go Viral on Social Media with Claude (Full Guide)》。主张爆款可以「有意为之」：先在自己的领域里找到小号的异常值（播放量达到该作者自身中位数 10 倍以上），找出它们共同的钩子、形式和角度，再用 EAAR（实验、评估、调整、重复）循环和每天都做的小事积累动能；第 3 步附一段让已连接 Virlo 的 Claude 找异常值的提示词。作者本人长文全文中译并附英文原文。封面为作者原作字标，不是真人照片；原文所附 10 段视频未收录。文中个人经历、粉丝与播放数据、体育研究数字及 Virlo 效果均为原文自报。",
+    "description": "先找已经赢过的小号异常值，再用每天都做的小事积累动能：Deniz Sancar 的 X 长文全文中译，附让 Claude 找异常值的提示词。",
+    "source": "Deniz Sancar @densancar · X 长文",
+    "date": "2026-12-11",
+    "type": "全文",
+    "subtitle": "How to Make it Scientifically Impossible to Not Go Viral on Social Media with Claude (Full Guide)  ·  长文全文中译",
+    "original_url": "https://x.com/densancar/status/2131144556624384330",
+    "spine": "有意为之的爆款",
+    "summary": "先找小号异常值，再积累动能，让 Claude 替你算账",
+    "kind": "长文",
+    "by": "Deniz Sancar @densancar"
+  },
+  {
     "slug": "op7418-astra-playbook",
     "title": "藏师傅的 6.3 Astra 玩法和提示词大全（歸藏）",
     "desc": "歸藏（@op7418）于 2026-12-13 17:16（新加坡时间，UTC+8）在 X 发布长文，汇总他用 6.3 Astra 做的七类玩法与对应提示词：纯代码的中式梦核 3D 网页「浮生一隅」、CodePilot 官网、3D 像素微缩场景、SVG 矢量科普动画、播客音频处理与情绪分析、唱歌修音，以及一个中式机甲游戏 Demo。作者本人中文长文照录，并附导读。封面与配图为作者原作，不是真人照片。文中对各案例效果与模型能力的评价，均为原文自报。",
