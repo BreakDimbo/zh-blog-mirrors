@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>藏师傅的 6.3 Astra 玩法和提示词大全（歸藏）</title>
+<meta name="description" content="歸藏（@op7418）于 2026-12-13 17:16（新加坡时间，UTC+8）在 X 发布长文《藏师傅的 6.3 Astra 玩法和提示词大全》，汇总他用 6.3 Astra 做的七类玩法与对应提示词：纯代码的中式梦核 3D 网页「浮生一隅」、CodePilot 官网、3D 像素微缩场景、SVG 矢量科普动画、播客音频处理与情绪分析、唱歌修音，以及一个中式机甲游戏 Demo。作者本人中文长文照录，并附导读。 配图为作者原作，不是真人照片。文中对各案例效果与模型能力的评价，以下均为原文自报。">
+<meta property="og:title" content="藏师傅的 6.3 Astra 玩法和提示词大全（歸藏）">
+<meta property="og:description" content="歸藏汇总用 6.3 Astra 做的七类玩法与提示词：纯代码 3D 梦核网页、官网、像素微缩场景、SVG 科普动画、音频处理等。作者本人中文长文照录。">
+<meta property="og:image" content="images/cover.webp">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600&family=Cormorant+Garamond:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/article.css"><script defer src="../assets/article.js"></script>
+
+<!-- zbm-nav:head --><link rel="stylesheet" href="../assets/nav.css"><script defer src="../assets/nav.js"></script><!-- /zbm-nav:head -->
+<!-- re:head --><script>(function(d){var r=d.documentElement,q=location.search,on=/[?&]re=on\b/.test(q),off=/[?&]re=off\b/.test(q);if(!off)on=true;try{var t=localStorage.getItem("zbm-theme");if(t==="light"||t==="dark")r.setAttribute("data-theme",t);localStorage.removeItem("zbm-re");if(/[?&]re=on\b/.test(q))localStorage.removeItem("zbm-re2");else if(off)localStorage.setItem("zbm-re2","off");else on=localStorage.getItem("zbm-re2")!=="off"}catch(e){}if(!("noModule" in d.createElement("script")))on=false;r.setAttribute("data-re",on?"on":"off");if(!on)return;var b="../assets/reading-effect/",l=d.createElement("link");l.rel="stylesheet";l.setAttribute("blocking","render");l.href=b+"reading-effect.css";d.head.appendChild(l);var m=d.createElement("script");m.type="module";m.src=b+"reading-effect.js";d.head.appendChild(m);r.classList.add("re-js");setTimeout(function(){if(!r.classList.contains("re-ready"))r.classList.remove("re-js")},8000)})(document)</script><!-- /re:head -->
+</head>
+<body class="za">
+<!-- zbm-nav --><a class="zbm-nav" data-zbm-nav href="../" aria-label="返回录像带书店首页"><span class="zbm-arrow" aria-hidden="true">←</span><span>录像带书店</span></a><!-- /zbm-nav -->
+<!-- za:article v1 -->
+<div class="za-page">
+<header class="za-head">
+<p class="za-kicker" data-za-gen><span>全文镜像</span><time datetime="2026-12-13">2026.12.13</time></p>
+<h1 class="za-title">藏师傅的 6.3 Astra 玩法和提示词大全（歸藏）</h1>
+<p class="za-sub" lang="en" data-za-gen>藏师傅的 6.3 Astra 玩法和提示词大全  ·  中文长文照录</p>
+<p class="za-meta" data-za-gen><span>来源 · 歸藏 @op7418 · X 长文</span><span>收录 · 2026-12-13</span><span><a href="https://x.com/op7418/status/2132042011633144070" rel="noopener">查看原文 ↗</a></span></p>
+<!-- za:origin --><div class="za-origin"><p class="source">原作者：歸藏（<a href="https://x.com/op7418" rel="noopener">@op7418</a>），X 长文，2026-12-13 17:16（新加坡时间，UTC+8）发布。原文：<a href="https://x.com/op7418/status/2132042011633144070" rel="noopener">https://x.com/op7418/status/2132042011633144070</a>。本页为作者本人中文长文照录，并附导读。版权归原作者所有。配图均为作者原作的场景画面、拆解图或对话截图，不是真人照片；原文所附的视频演示与含真人出镜的播客画面未收录。文中对各案例效果与模型能力的评价，以下均为原文自报。若作者希望下架，请<a href="https://github.com/BreakDimbo/zh-blog-mirrors/issues/new?title=Removal%20request">提交移除请求</a>。</p></div><!-- /za:origin -->
+</header>
+<div class="za-layout"><aside class="za-toc" data-za-gen hidden></aside>
+<!-- za:content --><main class="za-content">
+<div class="related-guide"><strong>一句话：</strong>模型越强，提示词越可以简单；真正拉开差距的，是先给一张好的参考图，再一轮轮看出「哪里不对」并指出来。</div>
+
+<figure>
+<img class="cover" src="images/cover.webp" width="2047" height="1146" alt="湖心小岛上有一座中式亭子和一棵大树，四周是蓝色湖水，前景是虚化的岸边植物。">
+<figcaption>原文所附的湖心庭园场景画面：「浮生一隅」（© 歸藏 @op7418）。</figcaption>
+</figure>
+
+<h2 id="guide">导读</h2>
+<p>歸藏（X 账号 @op7418，常称「藏师傅」）在 6.3 Astra 发布后的第二天写下这篇长文。他不复述模型的基本参数，而是把自己前一天试过、觉得效果不错的玩法按场景整理出来，并附上对应的提示词或工作流。全文分七节，最后以一段对模型能力的感慨收尾。</p>
+<ul>
+<li><strong>网页 3D 动画：纯代码的中式梦核场景。</strong>先用 Midjourney V9 以一句很短的英文提示生成设定图，再让 6.3 Astra 只用 Three.js、GLSL 等网页技术，照着这张图做一个能生长、能交互、可旋转缩放的 3D 网页「<a href="https://guizang-isle.op7418.chatgpt.site/" rel="noopener">浮生一隅</a>」。作者的体会是：给模型一张氛围好的参考图，它就做得好；完全从零开始，细节会处处差一点。第二版去掉了亭子上的灯笼和复杂的切换 UI，把变化都放进场景本身；不满意时再用第二段「打磨细节」的提示词，让它截图对照参考图反复检查。作者给出的技术栈拆解图显示，运行时唯一的第三方依赖是 Three.js，没有外部模型、照片贴图或 HDR，单文件网页约 549 KB。</li>
+<li><strong>CodePilot 官网。</strong>这一次作者开放了自己的代码库和本地工具（即梦 CLI、Tripo3D CLI、GPT-image）。初版点子不错但细节差：首屏只是图片，宇航员模型只能上下动。作者逐轮指出问题：首屏改成 3D 并无缝衔接视差滚动；给白模宇航员加贴图并做扫描转场；中文字体换成英文后又因字体杂乱，让模型去查英文排版规范；最后给静态的山景加上飘动的灰尘。作者由此总结：现在不必讲太多细节，只要指出问题，模型就会修，所以「发现哪儿不对」的能力越来越重要。</li>
+<li><strong>3D 像素风格网页场景。</strong>作者说此前用 Neon 反复调才满意，换场景又出问题；这次让 6.3 Astra 在旧版基础上做「海底龙宫」，第一次就很完整。他让模型总结出一张「3D 像素微缩世界 · 生成提示词」卡片，只需替换方括号里的场景描述，例如只给「林教头风雪山神庙」几个字也能生成。作者提醒，同样效果大概只有 GPT-6.3 Astra 能做到，Fable 5.2 应该也行。</li>
+<li><strong>SVG 动画科普视频。</strong>以往矢量 MG 动画要设计师逐笔绘制再进 AE 做动效；这次模型做出的矢量科普动画，作者认为「完全已经可用」，配音用 Seedaudio 1.5。文中附了一段可替换主题的提示词，并提醒参考插画师作品可以，但不要照抄。</li>
+<li><strong>音频处理与情绪监测。</strong>作者看重 6.3 Astra 原生的音频和视频理解能力，拿四人播客测试了分音轨、按座位还原立体声、压低不重要的抢话、降噪，以及逐句标记每个人的情绪反应，并称赞它自动做出的上下分割可视化。</li>
+<li><strong>音乐修音与声乐教学。</strong>这个玩法由群友「金太热」发现：模型能指出唱歌的问题并给建议。作者试着修自己的歌，结论是唱得太离谱修不回来，唱得还可以时加和声、混响、合唱则没问题。</li>
+<li><strong>游戏 Demo 彩蛋。</strong>写作时顺手做的中式机甲风格游戏 Demo，流程与第一个案例相近，游戏性部分由模型自己设计，作者特别喜欢那个飞剑砸下的技能。</li>
+</ul>
+<p>结尾作者说，测试这个模型时「越测越悲观」，并引用冯骥的话：真正稀缺的是 SOTA 模型背后的算力，以后在绝大多数任务上，谁用 SOTA AI 输出都不会有显著差异，「厉害的是 AI，不是写提示词的我」。</p>
+
+<h2 id="original">原文照录</h2>
+<p class="source">歸藏（@op7418）· X 长文《藏师傅的 6.3 Astra 玩法和提示词大全》· 2026-12-13 17:16（新加坡时间，UTC+8）</p>
+
+<p>昨天 OpenAI 发布了 6.3 Astra。</p>
+<p>关于这个模型的基本信息，估计大家都在各种测评博主和 AI 博主那儿看过了，我就不再赘述。</p>
+<p>这篇文章主要是汇总一下我昨天玩到的一些、我觉得 Astra 还不错的领域玩法，以及对应的提示词或工作流。</p>
+<p>希望能给大家一些启发。</p>
+<h2 id="s1">网页 3D 动画，纯代码的 3D 唯美中式梦核场景网页</h2>
+<p>说实话，跑完它给我的第一版，我就已经觉得非常好了。</p>
+<p>然后又不断地让它加细节，我也没说什么专业的话，就是直觉感觉哪个地方细节有问题，就提示它让它改，改了三四轮吧，到了最后的这个样子。</p>
+<p>你可以在这里玩这个网页：<a href="https://guizang-isle.op7418.chatgpt.site/" rel="noopener">guizang-isle.op7418.chatgpt.site</a></p>
+<figure>
+<img src="images/cover.webp" width="2047" height="1146" alt="湖心小岛上有一座中式亭子和一棵大树，四周是蓝色湖水，前景是虚化的岸边植物。">
+<figcaption>原文所附的湖心庭园场景画面：「浮生一隅」（© 歸藏 @op7418）。</figcaption>
+</figure>
+<p>首先是用 Midjourney V9 生成了一个设定图。</p>
+<p>图片的提示词相当简单：<span lang="en">A beautiful Chinese-style 3D dreamcore scene</span></p>
+<p>6.3 Astra 的美学我觉得还是有一定的问题：如果给它一个美学氛围比较好的参考，它就会做得很好；如果是纯让它从零开始做，每个地方都差一点，最后细节就差一些。</p>
+<p>其实该怎么做 3D，现在的模型都已经很了解了，所以我的提示词就相当简单：</p>
+<blockquote><p>用纯代码，就是 Three.js、GLSL 等你能想到的所有 3D 网页技术，根据这张图帮我创建一个有着生长动画、可以自由交互的 3D 场景网页。尽可能还原原图的构图、光影、色彩和氛围，整个场景应该是真正的三维空间，可以旋转和缩放。用你能想到的所有方法去增强它的表现力、真实感和趣味性。你可以自由发挥，增加一些符合场景意境的交互，让用户在探索的过程中发现变化。尽量少用 UI 和文字引导，整个东西应该是一个有审美、有情绪表达的数字艺术作品。</p></blockquote>
+<p>第一版就已经很可以了。第二版我让他修了一下：原来他在亭子上挂了几个灯笼，让他去掉了；原来 UI 非常复杂，整个界面看起来很 low，我就让他把所有切换用的 UI 都去掉，把所有的变化和交互都移动到 3D 本身的场景上去。</p>
+<p>如果内容第一次你觉得不太满意，可以给它第二段提示词去 PUA 它，让它增加更多细节：</p>
+<blockquote><p>帮我进一步提升整个场景的精细度和真实感。实际打开网页截图，对照我提供的参考图，看看还有哪些地方可以做得更好。重点打磨模型细节、程序化材质、光影层次、环境遮蔽、景深、反射以及自然运动的细节。可以尝试多通道渲染、自定义 Shader、4× MSAA、2048 × 2048 阴影贴图等技术。交互也可以再发散一下，让物体根据真实的接触位置、方向和力度产生变化，具有自然的惯性、延迟和回弹。请反复截图检查和调整，尤其注意旋转时的闪烁、画面清晰度和动画的自然程度，保留已经做得好的部分。</p></blockquote>
+<p>之后就是一些基础的表现问题了，比如页面闪烁，仙鹤飞行和鱼游动不太自然，以及鼠标滑动时的一些交互不太自然，就让他补了一下。基本上两轮迭代就结束了。</p>
+<p>我让他做了个不同部分的对比图片，你可以很清晰地看出每一层之间的区别。</p>
+<figure>
+<img src="images/breakdown.webp" width="1200" height="1600" alt="「浮生一隅｜画面拆解」：六组左右对照图，分别展示形体、阴影、水面、镜头、生长与换季。" loading="lazy">
+<figcaption>原文所附：「浮生一隅｜画面拆解」，六组对照分别是形体、阴影、水面、镜头、生长与换季。</figcaption>
+</figure>
+<p>土豆姐不是说学习新内容其实就是学习关键词嘛。我也让他解释了一下用了哪些技术栈：</p>
+<figure>
+<img src="images/techstack.webp" width="1440" height="810" alt="「浮生一隅｜技术栈解析」：场景建模、实时渲染、交互与声音、构建与输出四组技术，底部标注主体模型三角面数 702,132、树木叶片数 78,012、单文件网页大小 549 KiB。" loading="lazy">
+<figcaption>原文所附：「浮生一隅｜技术栈解析」。图上写明「全部模型由代码生成，运行时唯一的第三方依赖是 Three.js」。</figcaption>
+</figure>
+<p>其中真正运行的第三方依赖其实只有 Three.js。</p>
+<p>这个项目里面没有任何外部的 3D 模型、照片贴图、HDR 环境贴图、预渲染视频等，也没有 React、Unity 等大型框架，全是用代码生成的，整个网页大概只有 549 KB。</p>
+<h2 id="s2">3D 像素风格游戏场景</h2>
+<p>刚才那个网页没有让他用任何外部资源，这次我给了他我 CodePilot 的代码库，也允许他调用我本地的 CLI 工具。</p>
+<p>看他能做出一个什么样的官网，先来看最后的结果。</p>
+<figure>
+<img src="images/codepilot-hero.webp" width="1440" height="900" alt="CodePilot 官网首屏：左侧大字 CodePilot 与「你的 AI 编程工作台」，右侧一位穿橙色宇航服的宇航员抱着笔记本电脑漂浮，下方是黑白山地。" loading="lazy">
+<figcaption>原文所附：CodePilot 新版官网首屏。</figcaption>
+</figure>
+<p>这个调整的就比较多了，刚开始的提示词是这样的，它有一些比较出彩的点子：</p>
+<blockquote><p>我的电脑里应该有即梦 CLI，它能够生成视频、图片、音频，还有 Tripo3D CLI，可以通过提示词和图片生成 3D 模型。然后你电脑里应该自带 GPT-image 对吧？</p></blockquote>
+<blockquote><p>用上这些所有的工具和素材，帮我给我的 coding 工具生成一个官网。要求非常有创意、美学表现拉满、动效拉满，可以用上 3D 等其他功能，帮我创建一个非常漂亮、同时能表达产品内容和产品逻辑的网页，用上你能用上的所有工具，使用前沿、前卫的视觉表现方式，但同时要具有让普罗大众能够理解。</p></blockquote>
+<p>但是这些点子的细节就很不好，有些问题。</p>
+<p>比如说 Hero 部分静态的表现其实跟我最后的结果差不多了，但在动效上他的心思比较少：</p>
+<p>他既然已经做了人物的 3D 模型，但这个人物只能上下动；第一屏 Hero 部分只是一张图片，第二部分才用了那个人物的白模，还没上贴图。人</p>
+<p>所以我第二次就跟他说：既然都是一个东西，就做一个无缝的视差滚动衔接，然后把第一屏 Hero 的部分也做成 3D 的。</p>
+<figure>
+<img src="images/chat-parallax.webp" width="1850" height="1278" alt="对话截图：作者指出前面的 3D 元素不能随着滚动加视差、UI 截图可以重新优化、产品动效可以加强；模型回复新版已完成，并列出「01 · 3D 飞行员与滚动视差」。" loading="lazy">
+<figcaption>原文所附：作者要求无缝的视差滚动衔接、把首屏也做成 3D 之后的对话记录。</figcaption>
+</figure>
+<p>然后他就做了现在的这个交互动效：</p>
+<p>有一个像黑洞一样的东西从人物背后开始扩散，整个页面从带背景的浅色过渡到深色，而人物保持不动。这样一直有个焦点悬浮着，看起来就非常连贯。</p>
+<p>接下来我觉得差不多了，它丰富了很多。</p>
+<p>但是飞行员第二部分还是一个白模，没有贴图。我就跟他说加一下贴图，他就生成了一些贴图贴到这个白模上面，做一下扫描过去以后变白模这样一个动作，而且是旋转的。</p>
+<figure>
+<img src="images/chat-texture.webp" width="1872" height="1816" alt="对话截图：作者提出第二部分宇航员没有贴图，希望加上贴图，并给出两种方案；模型回复已把两个方案结合起来，列出「01 · 宇航员贴图与扫描转场」。" loading="lazy">
+<figcaption>原文所附：作者要求给第二部分的宇航员加上贴图之后的对话记录。</figcaption>
+</figure>
+<p>还有一些小细节的调整就不说了。到最后主要还是字体和排版，这是一个网页比较重要的部分。</p>
+<p>中文因为字体文件太大，可以引用的在线中文字体也不多，所以我就让他换成英文，看看能不能调得好一点。换成英文以后，我说英文字体比较多，可以多用用，结果他给我乱七八糟用了一堆根本不搭的字体。</p>
+<p>我就生气了，让他去找一下英文排版的基础规范、看看应该怎么排。然后他换了个字体，重新按照搜到的排版规范排了一下，效果确实好了很多。</p>
+<figure>
+<img src="images/chat-type.webp" width="1922" height="2042" alt="对话截图：作者指出字体太多太花哨，请模型搜网页英文排版规则；模型回复查阅了 Figma 的排版指南和 USWDS 的网页排版建议，只加载 Inter，并附 12 张截图。" loading="lazy">
+<figcaption>原文所附：作者要求模型查找英文排版规范之后的对话记录。</figcaption>
+</figure>
+<p>最后的调整就是，不知道你注意到没有，Hero 的部分和页面最后底部下面的山，是有灰尘在飘的。</p>
+<p>之前它是一个静态图片，我说既然都做了静态图片，那个灰尘能不能直接做一个动效，对吧？跟图片结合起来，就像图片在动一样。然后他就做了一个，做得还挺好，非常好。</p>
+<figure>
+<img src="images/codepilot-footer.webp" width="2048" height="980" alt="CodePilot 官网底部：浅色背景上写着 Start your next project. 和一个下载按钮，下方是黑白的层叠山峦。" loading="lazy">
+<figcaption>原文所附：CodePilot 官网底部，山峦上方有灰尘飘动的效果。</figcaption>
+</figure>
+<p>虽然这个模型已经很强了，但在有主体性的地方、非许愿式编程的地方，能调整的还是挺多的。</p>
+<p>只不过现在我们调整不需要跟它说那么多细节了，只需要指出问题，它自然而然就会修复。</p>
+<p>所以“发现哪儿不对”这个能力，变得越来越重要。</p>
+<h2 id="s3">3D 像素风格网页场景</h2>
+<p>其实这种风格前天就在用 Neon 做了。用 Neon 调了很多次，才在这个场景下达到一个比较满意的状态。</p>
+<p>但是一旦换场景，Neon 就又会出问题。</p>
+<p>今天让 6.3 Astra 基于以前 Neon 做的那一版，做了一个新的海底龙宫场景，第一次就调得非常完美：整个场景非常丰富，该有的都有，细节也非常到位，它甚至在海底龙宫做了一条龙。</p>
+<p>也顺便让他总结了一套提示词，这个直接拿去用就行。</p>
+<p>注意，应该是只有 GPT-6.3 Astra 可以实现同样的效果哈，Fable 5.2 应该也行。</p>
+<figure>
+<img src="images/pixel-prompt.webp" width="1300" height="731" alt="「3D 像素微缩世界 · 生成提示词」卡片，分三栏：01 场景设计与建模、02 光照与像素渲染、03 动态、镜头与验收；场景描述是《西游记》东海龙宫。" loading="lazy">
+<figcaption>原文所附：「3D 像素微缩世界 · 生成提示词」。卡片说明：「按 01 → 02 → 03 顺序复制全文，只需替换方括号 [ ] 内的场景描述」。</figcaption>
+</figure>
+<p class="source">图中提示词全文（照录）：</p>
+<pre><code>3D 像素微缩世界 · 生成提示词（歸藏）
+按 01 → 02 → 03 顺序复制全文，只需替换方括号 [ ] 内的场景描述
+
+01｜场景设计与建模
+
+场景 [ 《西游记》东海龙宫。海水深蓝，碧瓦金檐、朱柱、琥珀窗光。双檐水晶宫居中偏右，石阶连桥。通天金箍棒竖立于殿前圆台正中，顶端出画，台面刻金浪纹，调机位让棒身偏左避开正门。青龙盘游殿后，只入远景。南有明珠门，东有沉船，北有钟鼓亭，西有水母洞。近处珊瑚围着含珠扇贝，鱼群穿梭，水草摇曳，气泡上浮。海面折射的焦散沿瓦脊流动。 ]
+
+任务 用原生 WebGL 2 与 GLSL ES 3.00 写引擎。按主题补全地貌、光色和动态。程序生成网格和材质，全部内嵌单文件 HTML，双击离线运行。禁用外链、平面布景或占位模型。
+
+构图 做一座可绕行的 3D 体素微缩景观。主景宽取 12 单位，正交视宽 44，初始方位角 30°、俯角 28°。前景压住两角，中景留出通向主体的路径，远景分层降对比。每转 90° 都有独立地标，补齐背面与地形边界。
+
+造型 先搭轮廓和高差，再沿结构线排布构件，补接缝、压边与发光细节。硬边用阶梯体块，曲面用 Catmull–Rom 样条扫掠截面，避免尖刺。固定随机种子，成簇改变疏密和色相。
+
+02｜光照与像素渲染
+
+延迟渲染 用 gl.drawBuffers 写 960×540 的 G-buffer。两张 RGBA8 存底色与自发光、法线与粗糙度。用 DEPTH_COMPONENT24 存深度，逆投影重建世界坐标。
+
+光照 冷色天光加斜侧主光。静态阴影图 2048×2048，动态 1024×1024，PCF 四点滤波。SSAO 邻域取 12 点压暗接缝。Blinn–Phong 高光指数随粗糙度从 64 降至 8。暖灯按 pow(max(0.,1.-d*d/(r*r)),2.) 衰减。
+
+体积光 沿视线 Ray Marching 至可见表面，16 步查阴影累积散射。双层流动噪声调制光束。高亮阈值 0.8，半分辨率与 1/6 分辨率分离高斯模糊，叠加 Bloom。
+
+像素合成 2×2 采样合并成 480×270，保留孤立高光。四邻域深度差给前景内侧描一格暗边，提亮上沿。材质分 8 级明度，4×4 Bayer 抖色强度 0.02，锁定像素格防闪烁。
+
+移轴 焦平面穿过主体，斜率约 0.7。设 d 为离焦距离，散焦半径为 3.*smoothstep(4.,18.,abs(d)) 像素。按深度拒绝跨层采样。最后用 gl.NEAREST 放大 4 倍至 1920×1080。
+
+03｜动态、镜头与验收
+
+模拟 固定步长 dt = 1/60 秒，每帧最多追 4 步。按题材用风场或流场驱动粒子，柔性结构根部固定、末端滞后。群体用 Boids 分离、对齐、聚合，权重 1.5、1、0.8，额外避障并限速。
+
+互动 拖动环视，滚轮或双指缩放，双击物体平滑移近。用深度拾取点击位置，施加半径 6 的径向脉冲，强度按 exp(-2.*t) 衰减，粒子和生物避让后回归。给核心地标设计一次专属触发动画与局部光照反馈。
+
+运镜 提供自由游览和自动导览。前 5 秒交代全貌，接着 6 秒横移展示主体，10 秒绕至侧后方，16 秒依次看四处细节，4 秒触发地标，最后 5 秒拉远至夜景。用 smoothstep 缓动，焦点锁定世界坐标。日光渐转月光，灯火逐层亮起。
+
+性能 静态网格合并，重复件用实例绘制，复用粒子池。低于 30 fps 时减少光线步数和远景粒子。支持横竖屏重构图、暂停、隐藏界面和截图。
+
+验收 实际运行并截取四向全景、主体近景与夜景。逐张检查遮挡、穿模、空背面和过曝，回放查闪烁。修正后复测交互，交付完整代码，禁止伪代码或省略实现。</code></pre>
+<p>直接把前面黄色的位置换了，就可以生成其他任何你想要生成的场景。</p>
+<p>其实不需要写那么多字，如果是非常知名的场景，只需要跟他说这几个字就行。</p>
+<p>比如说，这个就是我让他根据“林教头风雪山神庙”生成的场景。</p>
+<p>氛围相当到位。我刚开始嫌它细节不足，让它加点细节，没想到它把山神庙里的山神也做了。</p>
+<h2 id="s4">SVG 动画科普视频</h2>
+<p>其实之前一直想让视频模型通过 SVG 动画，去生成那种矢量的 MG 动画视频。</p>
+<p>以往这种类型的视频通常需要设计师做很长时间，因为它都是矢量一点点画出来、然后再在 AE 里让它动起来的，工作量非常大。</p>
+<p>但现在让它做了一个，发现完全已经可用了，细节非常丰富，配音用的 Seedaudio 1.5 模型。</p>
+<figure>
+<img src="images/svg-frames.webp" width="1920" height="720" alt="六格矢量插画：一只色彩鲜艳的大飞蛾在夕阳、夜空、湖面和群山之间飞行，画面呈 Kurzgesagt 式的扁平科普动画风格。" loading="lazy">
+<figcaption>原文所附：矢量科普动画中的画面。</figcaption>
+</figure>
+<p>顺便让它总结了一个提示词，大家可以自行取用。</p>
+<p>这个只保证它的画面是 OK 的。关于视频的节奏和内容，你可以自己去定义；如果节奏有问题，可以让它去修改：</p>
+<blockquote><p>帮我做一条几十秒的矢量科普动画，讲清楚「【换成你想问的问题】」。可以参考 Kurzgesagt 讲故事的方式，结合 Yukai Du 的插画质感和 Ordinary Folk 的动效。具体怎么画、怎么讲，你根据题材来发挥。从一个让人好奇的情境开场，讲完原理再回到这一刻，让观众亲眼看到它改变了什么。最精彩的一幕要能当封面。前景从画边错落探入，中景留足空间让主角和环境互动，远景用两三层明暗拉开距离。镜头横移时近快远慢。自然轮廓用三次贝塞尔曲线勾勒，平滑接点保持相切。重复细节沿曲线按弧长排布，大小和间距随透视变化。纹理贴着形体走，颗粒随明暗有疏密。最难讲的那段，关掉字幕看一遍，从原理到结果，能不能一路看清它是怎么变的？中间有跳步，就把它接起来。先挑几个精彩镜头连成小样。放大两倍慢放，检查曲线接缝、细节错位和动作衔接。咱们看完一起调，再做整片。</p></blockquote>
+<p>其实这种最方便的还是给参考，找一个你喜欢的插画师页面参考就行。但是注意版权哈，参考可以，不要照抄人家。</p>
+<h2 id="s5">音频处理以及情绪监测</h2>
+<p>6.3 Astra 一个非常强大的能力，是有了原生的音频和视频理解能力。</p>
+<p>我就在想能不能解决一下我们播客的剪辑和音频问题，试了一下，总共测试了几个场景：</p>
+<p>分音轨：因为我们四个人经常会抢话，一旦声音叠起来，分音轨其实挺麻烦的，但它分得很好。</p>
+<p>做立体声：按照我们坐的位置，精准地把声音还原到对应的立体声声像位置，效果很明显，搞得很好。</p>
+<p>人声美化与降噪：比如抢话的时候，正常说话的人在讲，另一个人插话如果不重要，它就会把抢话那个人的分贝压低，这个做得非常好；降噪方面虽然其他模型也能做，但 Astra 同样做得很好。</p>
+<p>情绪分析：非常快速而且精准。四个人里只要有一人的表情和情绪发生变化，立刻就会标记出来，每一句话都会配上每个人的情绪反应，用非常简短的短语概括。</p>
+<p>这个我觉得很厉害，能用在非常多的场合，比如谈判或者其他情绪监测的场景。</p>
+<p>还有一个我比较惊喜的是它的可视化。我只让它做了上下分割，我对这个完全没有要求，没想到做得也很好。</p>
+<h2 id="s6">音乐修音和声乐教学</h2>
+<p>还有一个玩法，就是它其实可以识别这个人声唱歌时的一些问题，然后给出一些它的建议。</p>
+<p>这个还是挺厉害的。这个是群友“金太热”发现的。</p>
+<p>然后我就在想，能不能帮我修一修我这五音不全的声音。</p>
+<p>结果发现就跟正常那种修音一样：如果你唱得太离谱，它是修不过来的；</p>
+<p>但如果你唱得确实还可以，只是需要让它做一些音乐上的处理，比如加个和声、加个混响、跟人做做合唱之类的，这个完全没有问题。</p>
+<p>我那个就不放了，我唱得跑调跑得太过，导致修完跟雷电法王似的，电音太重了。</p>
+<figure>
+<img src="images/vocal.webp" width="1972" height="1758" alt="对话截图：作者说「思念」还有点怪；模型回复重新听了上一版，改用原录音里的两个字，并附三段音频：局部对比、第四版·钢琴伴奏、第四版·清唱。" loading="lazy">
+<figcaption>原文所附：修音一节的对话记录，附三段音频试听（本页未收录音频）。</figcaption>
+</figure>
+<h2 id="s7">游戏 Demo 彩蛋</h2>
+<p>这个是在写文章的时候做的一个中式机甲风格的游戏 demo。</p>
+<p>流程其实跟第一个案例差不多，只是加了很多游戏性的内容。</p>
+<p>尤其是他这个用剑的技能：剑从后边飞出来然后砸下去，我觉得非常帅，而且这个技能是一键成型的，很厉害。</p>
+<p>过程就不赘述了，跟第一个差不多，所有关于游戏性的东西都是他自己搞的，搞得还不错。</p>
+<p>在测试这个模型的时候，是越测越悲观的，就像昨天冯骥说的那句话：</p>
+<p>真正稀缺的是 SOTA 模型背后的算力。在绝大多数任务上，以后谁用 SOTA AI 输出都不会有显著差异，厉害的是 AI，不是写提示词的我。</p>
+<figure>
+<img src="images/fengji-quote.webp" width="1326" height="956" alt="文字截图：「风暴到岸之前，落到每个个体，先说几句暴论」，下列六条关于 SOTA 模型、算力与个人如何使用 AI 的观点。" loading="lazy">
+<figcaption>原文所附：文末提到的那段话的截图，开头是「风暴到岸之前，落到每个个体，先说几句暴论」。</figcaption>
+</figure>
+</main><!-- /za:content -->
+</div>
+<footer class="za-foot">
+<!-- za:foot --><div class="za-foot-orig"><p>原作者：歸藏（<a href="https://x.com/op7418" rel="noopener">@op7418</a>）。原文：<a href="https://x.com/op7418/status/2132042011633144070" rel="noopener">x.com/op7418/status/2132042011633144070</a>。本页为作者本人中文长文照录并附导读；配图为作者原作。文中对各案例效果与模型能力的评价，均为原文自报。下架请求：<a href="https://github.com/BreakDimbo/zh-blog-mirrors/issues/new?title=Removal%20request">提交 issue</a>。</p></div><!-- /za:foot -->
+<div class="za-foot-std" data-za-gen>
+<p>非官方中文镜像 / 翻译 / 评述，仅供阅读学习；原文与配图版权归原作者及权利人所有。原文：<a href="https://x.com/op7418/status/2132042011633144070" rel="noopener">x.com/op7418/status/2132042011633144070</a>。如需删除，请 <a href="https://github.com/BreakDimbo/zh-blog-mirrors/issues/new?title=Removal%20request">提交移除请求</a>。</p>
+<p><span class="mark">zh-blog-mirrors</span> · <a href="../">返回文库首页</a> · <a href="https://github.com/BreakDimbo/zh-blog-mirrors">GitHub</a></p>
+</div>
+</footer>
+</div>
+</body>
+</html>
