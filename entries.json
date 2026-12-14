@@ -1,5 +1,20 @@
 [
   {
+    "slug": "slash1sol-astra-motion-studio",
+    "title": "GPT-6.3 Astra：如何把它变成一间动态设计工作室（完整课程）（slash1s）",
+    "desc": "slash1s（@slash1sol）于 2026-12-14 02:55（新加坡时间，UTC+8）在 X 发布长文《GPT-6.3 Astra: How to Turn It Into a Motion Studio (Full Course)》。以 OpenAI GPT-6.3 Astra 发布片为线索：Astra 不生成视频，而是写出画出每一帧的代码（HTML + HeyGen 开源框架 HyperFrames）；讲清技术栈、四种接入方式、10 分钟首次渲染、建立自己的动作库、像导演一样先要创意、让模型自查渲染、用持续模式设期限，附 10 条提示词与一个晚上的上手计划。作者本人长文全文中译并附英文原文。封面与配图为作者原作与软件界面截图，不是真人照片；原文所附视频未收录。文中制作时长、token 用量、组件与星标数量及效果描述均为原文自报。",
+    "description": "Astra 写代码画每一帧，而不是生成视频：slash1s 的动态设计工作室完整课程，全文中译，附 10 条提示词。",
+    "source": "slash1s @slash1sol · X 长文",
+    "date": "2026-12-14",
+    "type": "全文",
+    "subtitle": "GPT-6.3 Astra: How to Turn It Into a Motion Studio (Full Course)  ·  长文全文中译",
+    "original_url": "https://x.com/slash1sol/status/2132187700958572639",
+    "spine": "Astra 动态设计工作室",
+    "summary": "Astra 写代码画每一帧，配动作库与自查做成片",
+    "kind": "课程",
+    "by": "slash1s @slash1sol"
+  },
+  {
     "slug": "densancar-go-viral-on-purpose",
     "title": "如何借助 Claude，让社交媒体爆款在科学上变得不可避免（Deniz Sancar）",
     "desc": "Deniz Sancar（@densancar）于 2026-12-11 05:50（新加坡时间，UTC+8）在 X 发布长文《How to Make it Scientifically Impossible to Not Go Viral on Social Media with Claude (Full Guide)》。主张爆款可以「有意为之」：先在自己的领域里找到小号的异常值（播放量达到该作者自身中位数 10 倍以上），找出它们共同的钩子、形式和角度，再用 EAAR（实验、评估、调整、重复）循环和每天都做的小事积累动能；第 3 步附一段让已连接 Virlo 的 Claude 找异常值的提示词。作者本人长文全文中译并附英文原文。封面为作者原作字标，不是真人照片；原文所附 10 段视频未收录。文中个人经历、粉丝与播放数据、体育研究数字及 Virlo 效果均为原文自报。",

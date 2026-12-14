@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPT-6.3 Astra：如何把它变成一间动态设计工作室（完整课程）（slash1s） · slash1s @slash1sol</title>
+<meta name="description" content="slash1s（@slash1sol）X 长文全文中译：Astra 不生成视频，而是写出画出每一帧的代码；把 HyperFrames 接入 Codex、Claude、Grok，建立动作库，先要创意再出片，让模型自查渲染，用持续模式设期限。附 10 条提示词。文中时长、用量与效果均为原文自报。">
+<meta property="og:title" content="GPT-6.3 Astra：如何把它变成一间动态设计工作室（完整课程）（slash1s）">
+<meta property="og:description" content="Astra 写代码画每一帧，而不是生成视频：slash1s 的动态设计工作室完整课程，全文中译并附英文原文。">
+<meta property="og:image" content="images/cover.webp">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600&family=Cormorant+Garamond:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/article.css"><script defer src="../assets/article.js"></script>
+
+<!-- zbm-nav:head --><link rel="stylesheet" href="../assets/nav.css"><script defer src="../assets/nav.js"></script><!-- /zbm-nav:head -->
+<!-- re:head --><script>(function(d){var r=d.documentElement,q=location.search,on=/[?&]re=on\b/.test(q),off=/[?&]re=off\b/.test(q);if(!off)on=true;try{var t=localStorage.getItem("zbm-theme");if(t==="light"||t==="dark")r.setAttribute("data-theme",t);localStorage.removeItem("zbm-re");if(/[?&]re=on\b/.test(q))localStorage.removeItem("zbm-re2");else if(off)localStorage.setItem("zbm-re2","off");else on=localStorage.getItem("zbm-re2")!=="off"}catch(e){}if(!("noModule" in d.createElement("script")))on=false;r.setAttribute("data-re",on?"on":"off");if(!on)return;var b="../assets/reading-effect/",l=d.createElement("link");l.rel="stylesheet";l.setAttribute("blocking","render");l.href=b+"reading-effect.css";d.head.appendChild(l);var m=d.createElement("script");m.type="module";m.src=b+"reading-effect.js";d.head.appendChild(m);r.classList.add("re-js");setTimeout(function(){if(!r.classList.contains("re-ready"))r.classList.remove("re-js")},8000)})(document)</script><!-- /re:head -->
+</head>
+<body class="za">
+<!-- zbm-nav --><a class="zbm-nav" data-zbm-nav href="../" aria-label="返回录像带书店首页"><span class="zbm-arrow" aria-hidden="true">←</span><span>录像带书店</span></a><!-- /zbm-nav -->
+<!-- za:article v1 -->
+<div class="za-page">
+<header class="za-head">
+<p class="za-kicker" data-za-gen><span>全文</span><time datetime="2026-12-14">2026.12.14</time></p>
+<h1 class="za-title">GPT-6.3 Astra：如何把它变成一间动态设计工作室（完整课程）（slash1s）</h1>
+<p class="za-sub" lang="en" data-za-gen>GPT-6.3 Astra: How to Turn It Into a Motion Studio (Full Course)  ·  长文全文中译</p>
+<p class="za-meta" data-za-gen><span>来源 · slash1s @slash1sol · X 长文</span><span>收录 · 2026-12-14</span><span><a href="https://x.com/slash1sol/status/2132187700958572639" rel="noopener">查看原文 ↗</a></span></p>
+<!-- za:origin --><div class="za-origin"><p class="source">作者：<a href="https://x.com/slash1sol" rel="noopener">slash1s @slash1sol</a> · 原帖：<a href="https://x.com/slash1sol/status/2132187700958572639" rel="noopener">x.com/slash1sol/status/2132187700958572639</a>（X Article，2026-12-14 02:55，新加坡时间 UTC+8）。作者本人长文，全文中译并附英文原文。封面与配图为作者原作与软件界面截图，不是真人照片；原文所附视频未收录。文中的制作时长、token 用量、组件与星标数量及效果描述，均为原文自报。如需删除，请<a href="https://github.com/BreakDimbo/zh-blog-mirrors/issues/new?title=Removal%20request">提交移除请求</a>。</p></div><!-- /za:origin -->
+</header>
+<div class="za-layout"><aside class="za-toc" data-za-gen hidden></aside>
+<!-- za:content --><main class="za-content">
+<div class="related-guide"><strong>一句话：</strong>Astra 不做视频生成，它写的是画出每一帧的代码（HTML + HyperFrames），所以文字清晰、界面准确、每个镜头都能改；配合自己的「动作库」、先要创意再出片、让它看自己的渲染、用持续模式设期限，一个人也能像一间动态设计工作室那样出片。</div>
+
+<figure>
+<img class="cover" src="images/cover.webp" width="2048" height="819" alt="本文封面画面：星空下的月球地平线，白色衬线大字 GPT-6.3 Astra，下方小字 How to turn it into a motion studio。" loading="lazy">
+<figcaption>原文封面（© slash1s @slash1sol）：「GPT-6.3 Astra · How to turn it into a motion studio」。</figcaption>
+</figure>
+
+<p>slash1s（@slash1sol）在 2026 年 12 月 14 日 02:55（新加坡时间，UTC+8）发布了这篇 X 长文，自称是一份「完整课程」。文章以 OpenAI 的 GPT-6.3 Astra 发布片为线索：开发者版发布片由 Dominik Kundel 一人在一个 Codex 线程里完成，第一版剪辑 23 分钟就出来了。作者据此讲清楚 Astra 怎样在没有视频生成器的情况下做出视频，怎样把开源框架 HyperFrames 接进 Codex、Claude Code、ChatGPT、Claude 和 Grok，怎样建立动作库、像导演一样提需求、让模型自查渲染，以及怎样用持续模式让它整夜工作，最后附 10 条提示词和一个晚上的上手计划。</p>
+
+<nav class="toc"><strong>目录</strong><ol>
+<li><a href="#full">全文中译</a>
+<ol>
+<li><a href="#s1">01. Astra 没有视频模型，如何做出视频</a></li>
+<li><a href="#s2">02. 发布片背后的技术栈</a></li>
+<li><a href="#s3">03. 用 GPT-6.3 Astra 配置 Codex</a></li>
+<li><a href="#s4">04. 把 HyperFrames 接入你的 GPT</a></li>
+<li><a href="#s5">05. 10 分钟做出第一条渲染</a></li>
+<li><a href="#s6">06. 建立你自己的动作库</a></li>
+<li><a href="#s7">07. 像导演一样给它需求</a></li>
+<li><a href="#s8">08. 让它观看自己的作品</a></li>
+<li><a href="#s9">09. 持续模式：睡觉时让它渲染</a></li>
+<li><a href="#s10">10. 3D、音效与音乐</a></li>
+<li><a href="#pp">提示词包：给你的动作工作室的 10 条提示词</a></li>
+<li><a href="#wb">Astra 仍然会出问题的地方</a></li>
+<li><a href="#fe">你的第一个晚上</a></li>
+<li><a href="#cc">结语</a></li>
+</ol>
+</li>
+<li><a href="#original">英文原文</a></li>
+</ol></nav>
+
+<h2 id="full">全文中译</h2>
+<p class="caption">译自 slash1s（@slash1sol）《GPT-6.3 Astra: How to Turn It Into a Motion Studio (Full Course)》（X Article，2026-12-14 02:55，新加坡时间 UTC+8）。小标题沿用原文结构；命令与提示词保留英文原文。原文嵌入的帖子以〔〕标出大意。以下制作时长、token 用量、组件数量与效果描述，均为原文自报。</p>
+
+<p>GPT-6.3 Astra 自己做了自己的发布片，而大多数人仍然以为动态设计需要一家工作室、一条时间线和三个星期。</p>
+<p>三个星期。开发者版发布片的第一版剪辑只用了 23 分钟。</p>
+<p>OpenAI 在 12 月 11 日发布 Astra，同时放出两部片子。两部都出自这个模型。</p>
+<blockquote class="embed"><p>〔原文此处嵌入 OpenAI 于 2026-12-11 发布的帖子：「GPT-6.3 Astra can build things end to end that no model could before. Including this video.」（GPT-6.3 Astra 能端到端地做出以前任何模型都做不到的东西，包括这段视频。）所附视频未收录。〕</p></blockquote>
+<p>主片由 @danielfradin 制作。用他自己的话说：</p>
+<blockquote><p>这部片子从头到尾都是我用 gpt-6.3 astra 做的。</p></blockquote>
+<p>开发者版发布片由一个人——@dkundel——在一个 Codex 线程里执导完成：</p>
+<blockquote class="embed"><p>〔原文此处嵌入 Dominik Kundel（@dkundel）的 X 长文《What it’s like to direct a launch video with GPT-6.3 Astra》（用 GPT-6.3 Astra 执导一支发布片是什么体验）。〕</p></blockquote>
+<p>开始配置之前，欢迎关注我，获取更多这类内容：</p>
+<p><a href="https://substack.com/@slash1s" rel="noopener">Substack</a></p>
+<p><a href="https://t.me/+Sqnn8R9rT0UyZDky" rel="noopener">Telegram</a></p>
+<p><a href="https://www.producthunt.com/@slash1s" rel="noopener">Product Hunt</a></p>
+<p>下面是那一个线程做到的事，数字来自 Dominik 自己的复盘：</p>
+<ul>
+<li>18 分钟里给出 14 个视频创意。</li>
+<li>一段 52 秒、带音效的第一版剪辑，23 分钟后就分享给了团队。</li>
+<li>睡前 8 分钟内发出 5 条修改意见，并给出 6.5 小时的期限。</li>
+<li>运行到 5.5 小时时，两版成片已经在等他。</li>
+</ul>
+<p>两天前，我发了支撑他动作库的那个仓库。70 万次浏览之后，我回复区里被问得最多的问题仍然是同一个：怎么把它接进我的 GPT？</p>
+<blockquote class="embed"><p>〔原文此处嵌入作者两天前的帖子：「Holy f*ck, it's open-source.. OpenAI made the GPT-6.3 Astra launch video with this. Sorry motion studios..」（它是开源的……OpenAI 用它做了 GPT-6.3 Astra 的发布视频。抱歉了，动态设计工作室……），附 heygen-com/hyperframes 仓库链接。〕</p></blockquote>
+<p>这篇文章就是完整的答案。</p>
+<p>下面每一条命令我都自己跑过，所以你看到的是真实的输出和真实的片段，不是纸上谈兵。</p>
+<p>在这篇文章里，我会具体告诉你：</p>
+<ul>
+<li>Astra 内部没有视频生成器，它是怎么做出视频的</li>
+<li>发布片背后的完整技术栈，以及每一部分要花多少钱</li>
+<li>如何把 HyperFrames 接到 Codex、ChatGPT、Claude 和 Grok，逐条命令讲清楚</li>
+<li>如何在 10 分钟内渲染出你的第一个 MP4，附我实际使用的文件</li>
+<li>第一次渲染失败时该怎么办</li>
+<li>如何用你本来就喜欢的视频建立自己的动作库</li>
+<li>如何像导演一样给 Astra 提需求，先拿到创意再出画面</li>
+<li>如何让它观看自己的渲染结果，并修正它看到的问题</li>
+<li>如何用持续模式（Persistent mode）加一个期限，让它整夜渲染</li>
+<li>10 条可直接复制的提示词，以及你第一个晚上的计划</li>
+</ul>
+<p>一个晚上就能配置好。收藏这篇，你还会回来看的。</p>
+<h3 id="s1">01. Astra 没有视频模型，如何做出视频</h3>
+<p>Astra 并不生成视频。它写出绘制每一帧的程序，运行它，然后观看结果。</p>
+<p>Dominik 谈发布片实际用到了什么：</p>
+<blockquote class="embed"><p>〔原文此处嵌入 Dominik Kundel 的一条回复：「It used a variety of different tools locally yes. Some were Blender, some hyperframes but the model can also write its own renderers from scratch pretty well」（是的，它在本地用了多种工具。有些用 Blender，有些用 hyperframes，但这个模型也能很好地从零写出自己的渲染器。）〕</p></blockquote>
+<p>这一个细节，改变了你和它合作的整个方式。</p>
+<p>文字始终清晰，因为它是真正的文字，而不是看起来像文字的像素。</p>
+<p>界面始终准确，因为它用的是和真实产品相同的 HTML 和 CSS。</p>
+<p>每个镜头始终可编辑，因为一个镜头就是几行代码。「把标题往上移，缩放放慢一点」只是一句话，不需要重新抽卡。</p>
+<p>生成出来的片段是一张完成的画面。用代码写出来的片段是一个项目。</p>
+<p>所以这个循环始终一样：</p>
+<p>提需求 → 写代码 → 渲染 → 观看 → 修正 → 再渲染</p>
+<p>你是导演。Astra 是动画师、剪辑师、音效设计师和质量检查员。</p>
+<h3 id="s2">02. 发布片背后的技术栈</h3>
+<p>六个部分。只有一个需要订阅。</p>
+<ul>
+<li>Codex（应用或命令行）→ Astra 在你电脑上工作的地方。需要付费的 ChatGPT 套餐：Plus、Pro、Business、Edu 或 Enterprise。免费套餐没有 Astra。</li>
+<li>GPT-6.3 Astra → 模型本身。它原生就能看视频、听音频，所以能审查自己的渲染结果。</li>
+<li>持续模式 → 让一个任务连续运行数小时，并按你设定的期限完成。</li>
+<li>HyperFrames → @HeyGen 出品的开源框架，把 HTML 变成 MP4。Apache 2.0 许可，免费，GitHub 上超过 10 万星。</li>
+<li>Blender → 免费，用于 3D 镜头。</li>
+<li>FFmpeg → 免费，用于编码最终文件。</li>
+</ul>
+<p>整套动态制作工具都是免费的。你付钱买的是大脑，不是工具。</p>
+<p>HyperFrames 团队几个月来一直在说这件事。@jake11moran 引用我的帖子，只写了几个词：</p>
+<blockquote><p>我们一直想告诉你……</p></blockquote>
+<blockquote class="embed"><p>〔原文此处嵌入 @jake11moran 的引用帖：「We’ve been trying to tell you…」〕</p></blockquote>
+<h3 id="s3">03. 用 GPT-6.3 Astra 配置 Codex</h3>
+<p>先更新。这个模型只会出现在新版本里。</p>
+<pre><code># install or update the Codex CLI
+npm install -g @openai/codex@latest
+
+# start it in your project folder
+codex
+
+# inside Codex: pick the model
+/model        # choose gpt-6.3-astra</code></pre>
+<p>桌面应用：先更新，然后打开输入框下方的模型选择器，选择 GPT-6.3 Astra。</p>
+<p>然后检查 HyperFrames 需要的两样东西：</p>
+<pre><code>node -v            # must be 22.19 or newer
+ffmpeg -version    # must print a version</code></pre>
+<p>没有 FFmpeg？一行命令：</p>
+<pre><code># macOS
+brew install ffmpeg
+
+# Ubuntu / Debian
+sudo apt install ffmpeg
+
+# Windows
+winget install Gyan.FFmpeg</code></pre>
+<h3 id="s4">04. 把 HyperFrames 接入你的 GPT</h3>
+<p>这就是大家都在问的部分。</p>
+<p>有四种接入方式。选一种即可。</p>
+<p><strong>方式 1 —— Codex 插件（我推荐的方式）</strong></p>
+<p>在终端里运行两条命令：</p>
+<pre><code>codex plugin marketplace add heygen-com/hyperframes
+codex plugin add hyperframes@hyperframes</code></pre>
+<p>重启 Codex。现在 Astra 已经有了 HyperFrames 技能，你让它做视频时，它会自己去读这些技能。</p>
+<p><strong>方式 2 —— 适用于任何编程智能体的技能</strong></p>
+<p>适用于 Codex、Claude Code、Cursor、Gemini CLI 等等：</p>
+<pre><code>npx skills add heygen-com/hyperframes     # pick &quot;Core Skills&quot; in the picker</code></pre>
+<p>核心技能包会给你的智能体六个技能。其中最重要的三个是：</p>
+<ul>
+<li>/hyperframes → 主技能。凡是视频、动画或字幕任务，Astra 都会先读它。</li>
+<li>/hyperframes-registry → 约 450 个现成组件：转场、标题、动态文字、图表、镜头运动。</li>
+<li>/reverse-any-video → 把任意视频文件重建成可编辑的 HyperFrames 项目。</li>
+</ul>
+<p>用的是 Claude Code 而不是 Codex？思路一样：</p>
+<pre><code>claude plugin marketplace add heygen-com/hyperframes
+claude plugin install hyperframes@hyperframes</code></pre>
+<p><strong>方式 3 —— 给 ChatGPT、Claude 和 Grok 用的 MCP 连接器（不用终端）</strong></p>
+<p>HeyGen 运营着一个托管的 MCP 服务器，所以你可以直接在聊天里做视频。它需要 HeyGen 账号，渲染会消耗 HeyGen 积分。</p>
+<p>服务器地址：</p>
+<pre><code>https://mcp.heygen.com/mcp/hyperframes</code></pre>
+<p>Claude：设置 → 连接器 → 添加自定义连接器 → 粘贴地址 → 登录 HeyGen。</p>
+<p>Grok：点击「添加连接器」，搜索 HyperFrames by HeyGen。它是官方连接器，不需要粘贴任何东西。</p>
+<p>ChatGPT：该连接器目前在 Business、Enterprise 和 Edu 工作区处于测试阶段。Plus 或 Pro 用户请用方式 1。</p>
+<p><strong>方式 4 —— HyperFrames Studio（完全不用代码）</strong></p>
+<p>一个免费编辑器，有浏览器版和桌面应用版，内置自己的智能体。适合先尝个鲜。要复现发布片的工作流，你需要的是方式 1。打开地址：<a href="https://hyperframes.studio" rel="noopener">hyperframes.studio</a></p>
+<p>仓库地址，如果你还没给它点星：<a href="https://github.com/heygen-com/hyperframes" rel="noopener">heygen-com/hyperframes</a></p>
+<figure>
+<img src="images/repo.webp" width="1960" height="1225" alt="heygen-com/hyperframes 仓库页面截图：右侧显示 Apache-2.0 license，Star 102k。" loading="lazy">
+<figcaption>原文配图：heygen-com/hyperframes 仓库页面（截图右侧标注 Apache-2.0 license）。</figcaption>
+</figure>
+<p>感谢 @Miguel07Code 和 @HyperFrames_ 团队把这一切开源发布。</p>
+<h3 id="s5">05. 10 分钟做出第一条渲染</h3>
+<p>亲手做一次，这样你就明白 Astra 将会替你做什么。</p>
+<pre><code>npx hyperframes init my-video
+cd my-video
+npm run dev          # live preview in the browser
+npm run check        # lint the composition
+npx hyperframes render   # render to MP4</code></pre>
+<p>这是我一小时前真实的终端：</p>
+<figure>
+<img src="images/terminal.webp" width="1600" height="816" alt="终端截图：npx hyperframes init、npm run check 通过、npx hyperframes render 完成，10.0 秒视频渲染用时 48.7 秒。" loading="lazy">
+<figcaption>原文配图：作者的终端输出，10.0 秒视频渲染用时 48.7 秒。</figcaption>
+</figure>
+<p>10 秒的视频，渲染用了 48.7 秒，机器是 2 核、没有 GPU。</p>
+<p>这就是结果。本文封面动起来的样子：</p>
+<figure>
+<img class="cover" src="images/cover.webp" width="2048" height="819" alt="本文封面画面：星空下的月球地平线，白色衬线大字 GPT-6.3 Astra，下方小字 How to turn it into a motion studio。" loading="lazy">
+<figcaption>原文此处为 10 秒演示视频（本文封面的动画版），视频未收录；此处以封面静帧代替。</figcaption>
+</figure>
+<p>整个片段就是一个 HTML 文件。每个元素都写明了自己何时开始、持续多久、位于哪条轨道：</p>
+<pre><code>&lt;div id=&quot;root&quot; data-composition-id=&quot;main&quot; data-start=&quot;0&quot; data-duration=&quot;10&quot;
+     data-width=&quot;1920&quot; data-height=&quot;1080&quot;&gt;
+  &lt;img id=&quot;sky&quot;   class=&quot;clip&quot; data-start=&quot;0&quot; data-duration=&quot;10&quot;  data-track-index=&quot;0&quot; src=&quot;sky.png&quot; /&gt;
+  &lt;h1  id=&quot;title&quot; class=&quot;clip&quot; data-start=&quot;0&quot; data-duration=&quot;7.4&quot; data-track-index=&quot;1&quot;&gt;GPT-6.3 Astra&lt;/h1&gt;
+  &lt;img id=&quot;moon&quot;  class=&quot;clip&quot; data-start=&quot;0&quot; data-duration=&quot;10&quot;  data-track-index=&quot;2&quot; src=&quot;moon.png&quot; /&gt;
+  &lt;div id=&quot;end&quot;   class=&quot;clip&quot; data-start=&quot;7.4&quot; data-duration=&quot;2.6&quot; data-track-index=&quot;6&quot;&gt;
+    This clip is one HTML file.
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+<p>而动作只是时间线上的几行代码：</p>
+<pre><code>const tl = gsap.timeline({ paused: true });
+
+// the Moon rises
+tl.fromTo(&quot;#moon&quot;,  { y: 330 }, { y: 0, duration: 2.6, ease: &quot;power3.out&quot; }, 0.2);
+
+// the title comes up from behind it
+tl.fromTo(&quot;#title&quot;, { y: 420, opacity: 0 }, { y: 0, opacity: 1, duration: 2.4, ease: &quot;power4.out&quot; }, 1.1);
+
+// everything fades, the end card lands
+tl.to(&quot;#title&quot;, { opacity: 0, duration: 0.5 }, 6.8);
+tl.fromTo(&quot;#end&quot;, { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.7 }, 7.5);
+
+window.__timelines = window.__timelines || {};
+window.__timelines[&quot;main&quot;] = tl;</code></pre>
+<p>标题位于月球下方的一条轨道上。所谓「从地平线后升起」的效果，全部就在这里。不需要遮罩，也不需要关键帧编辑器。</p>
+<p>运行 npm run dev，就能在 HyperFrames Studio 里打开同一个项目，里面有真正的时间线和你刚写下的每一个关键帧：</p>
+<figure>
+<img src="images/studio.webp" width="2048" height="1280" alt="HyperFrames Studio 界面截图：中间预览 GPT-6.3 Astra 画面，下方是 Sky、Title、Position、Scale 等轨道的时间线，右侧有 Draw on any frame 与 Comment on any frame 按钮。" loading="lazy">
+<figcaption>原文配图：同一项目在 HyperFrames Studio 中的时间线。</figcaption>
+</figure>
+<p>看看右侧面板。你可以用文字向智能体描述修改，也可以在任意一帧上涂画或评论。这正是工作室要收费的那种反馈循环。</p>
+<p>全部诀窍就在这里。Astra 写 HTML 本来就比大多数人好，所以它本来就知道怎么做视频。</p>
+<p>现在让它来开车。把这段粘贴进 Codex：</p>
+<pre><code>Using /hyperframes, make a 10-second product intro for {{PRODUCT}}.
+1920x1080, 60 fps. One title, one supporting line, one background.
+Render it to MP4, watch the full clip, fix anything that looks off,
+then show me the file path and what you changed after watching.</code></pre>
+<h4 id="s5b">第一次渲染失败时</h4>
+<p>三种错误几乎涵盖了所有第一次运行的问题。第一种我自己就遇到了。</p>
+<p>「Chrome not found」→ HyperFrames 需要自己的无头 Chrome。让它安装一个，或者指向你已有的 Chrome：</p>
+<pre><code>npx hyperframes browser ensure
+
+# or use your own Chrome
+export HYPERFRAMES_BROWSER_PATH=&quot;/path/to/chrome&quot;
+
+# see what it found
+npx hyperframes doctor</code></pre>
+<p>Lint 警告 → 渲染仍然会进行，但要看一眼。它们通常意味着某个片段缺少时间属性。</p>
+<pre><code>npx hyperframes lint</code></pre>
+<p>黑屏视频 → 你的动画没有注册。时间线必须处于暂停状态，并以与 data-composition-id 相同的 id 存入 window.__timelines。</p>
+<p>或者跳过这一切，直接告诉 Astra：</p>
+<blockquote><p>渲染失败了，这是输出，修好它再渲染一次。</p></blockquote>
+<p>它读报错比你快。</p>
+<h3 id="s6">06. 建立你自己的动作库</h3>
+<p>这是发布片真正的秘密，也是最不耀眼的部分。</p>
+<p>Dominik 的「动作库」听起来比实际更高级。用他的话说，它就是他从 GPT-6 Astra 时期开始收集的一些 HyperFrames 组件。做法是把团队已经发布过的动态视频交给模型，让它拆解成可复用的场景部件。</p>
+<p>这是它在 OpenAI 内部的样子：</p>
+<figure>
+<img src="images/motion-library.webp" width="1744" height="1046" alt="OpenAI Motion 组件库页面截图：左侧列出 All components 226 及各分类数量，右侧是标题、光标、工具调用等组件卡片。" loading="lazy">
+<figcaption>原文配图：OpenAI 内部的动作组件库，共 226 个组件（数字为图中所示）。</figcaption>
+</figure>
+<p>226 个组件。打字标题、光标移动、工具调用、音效。每个只有几秒长。</p>
+<p>他给出的理由，是整篇复盘里最好的一句话：</p>
+<blockquote><p>给 Codex 看你以前是怎么让光标动起来的，比描述光标应该怎么动要容易。</p></blockquote>
+<p>用你自己的参考视频做同样的事：</p>
+<pre><code>I put {{N}} reference videos in /refs. They are my own work.
+For each one, use /reverse-any-video to rebuild it as a HyperFrames project.
+Then pull out every reusable piece as its own component in /motion-library:
+cursor moves, text reveals, zooms, transitions, UI cards, sound hits.
+Write a README with one line and one 2-second preview per component.
+Do not invent new styles. I want exactly how these videos move.</code></pre>
+<p>参考素材不够？从组件库开始，再慢慢收集：</p>
+<pre><code>npx hyperframes add flash-through-white   # shader transition
+npx hyperframes add data-chart            # animated chart</code></pre>
+<p>让动作库真正有用的三条规则：</p>
+<ul>
+<li>一个组件只放一个动作。「光标点击」和「卡片放大」是两个文件，不是一个。</li>
+<li>按你会怎么称呼它来命名。Astra 找到「typed-title」比找到「comp_014」更快。</li>
+<li>每次看到喜欢的镜头，就加一个组件。一个月后，你就有了自己的风格。</li>
+</ul>
+<p>你的库就是你的风格。所有人用的是同一个模型，但没有人拥有你的参考素材。</p>
+<h3 id="s7">07. 像导演一样给它需求</h3>
+<p>大多数人一开口就是「给我做个酷炫的视频」，然后得到一张渐变背景加居中文字。</p>
+<p>Dominik 先给出一个概念，并先要创意。Astra 在 18 分钟里给出了 14 个。他对其中四个做了评论，之后才要求出片。</p>
+<p>先创意，后画面：</p>
+<pre><code>I want a {{SECONDS}}-second launch video for {{PRODUCT}}.
+Audience: {{WHO}}. Feeling: {{FEELING}}.
+Here is the rough flow I see: {{CONCEPT IN YOUR OWN WORDS}}.
+Do not build anything yet. Give me 10 concrete scene ideas that fit this flow,
+each with the transition into the next scene. Stop and wait for my picks.</code></pre>
+<p>然后是第一版剪辑：</p>
+<pre><code>Build the first cut from ideas {{NUMBERS}}.
+Use /motion-library as the reference for how things move.
+Keep the UI realistic but only build the parts the camera sees.
+Add sound effects on every hit. Target {{SECONDS}} seconds at 60 fps.
+Render, watch it end to end, fix what you see, then send me the MP4.</code></pre>
+<p>注意这段需求里没有什么：字体、缓动曲线、像素位置。你描述的是影片，动作由库来描述。</p>
+<p>它和旧模型的不同在于：Astra 会自己把场景衔接起来。在发布片的第一版剪辑里，表示 Codex 正在工作的小圆点，变成了「GPT-6.3」里的小数点。</p>
+<p>没有人要求它这么做。</p>
+<p>最好的镜头之一来自一句话。一辆红色汽车在雨中行驶，然后是这句提示：</p>
+<blockquote><p>把这个镜头变成一款赛车游戏。保留雨。</p></blockquote>
+<p>几秒之后，你已经坐在方向盘后面，雨刮器来回摆动。</p>
+<h3 id="s8">08. 让它观看自己的作品</h3>
+<p>大多数人就是在这里白白丢掉了质量。</p>
+<p>一段动画的每一帧都可以看起来完美，但动起来的感觉却不对。只有看过才能发现，而 Astra 能看。</p>
+<p>在发布片里，它发现了钢琴场景中的一处卡顿：在 60 帧的视频里，手的动作只有每秒 24 帧。然后它修好了。</p>
+<p>把这段加进每一个视频任务：</p>
+<pre><code>After every render, watch the whole clip with sound before you answer me.
+Look for: jitter, frame-rate mismatches, elements that pop instead of ease,
+text on screen for less than 2 seconds, sound hits that miss the picture.
+Give me a list with timestamps, fix each item, render again.
+You are done only when a full second watch finds nothing.</code></pre>
+<p>给你自己的修改意见时，也要像个导演。</p>
+<p>时间点胜过形容词。</p>
+<p>这样有效：</p>
+<blockquote><p>0:14 处的缩放落点晚了。</p></blockquote>
+<p>这样不行：</p>
+<blockquote><p>让它更有冲击力。</p></blockquote>
+<p>Dominik 更进一步，把自己的线程接到一个视频审阅工具上，这样他就能在精确的时间点留言，并在画面上圈出问题。HyperFrames Studio 免费提供同样的两个按钮：在任意一帧上涂画，在任意一帧上评论。</p>
+<h3 id="s9">09. 持续模式：睡觉时让它渲染</h3>
+<p>渲染很慢。持续模式把这件事从一个问题变成了一张时间表。</p>
+<p>开启方法：</p>
+<p>桌面应用：设置 → 通用 → 持续模式，然后点击模型选择器里的无穷符号按钮。</p>
+<p>Codex 命令行：输入 /persistent 或 /goal。</p>
+<p>它能感知时间，所以你可以给它一个期限。下面是 Dominik 睡前发出的原话，当时已经有两版剪辑在进行中：</p>
+<blockquote><p>你可以用子智能体分而治之。所有事情加起来，你总共有 6.5 小时。</p></blockquote>
+<p>五个半小时后，两版剪辑都准备好了。</p>
+<p>你的版本：</p>
+<pre><code>/goal Finish cut v2 of the launch video.
+Apply every note in NOTES.md. Split the scenes across subagents.
+You have at most {{HOURS}} hours in total.
+Done means: renders/v2.mp4 exists, you watched it twice,
+and CHANGELOG.md lists what changed per note.</code></pre>
+<p>三个能省下大量时间的习惯：</p>
+<ul>
+<li>运行中途引导。在商店里突然有了想法？在手机上打开 Codex，发一条语音，继续走路。不必等这一轮结束。</li>
+<li>在同一个线程里问「还要多久？」。它会回答，然后继续工作。</li>
+<li>在侧边对话里尝试冒险的想法，这样主任务永远不会跑偏。</li>
+</ul>
+<p>一条规则：永远不要在没有终点的情况下开始长时间运行。</p>
+<p>「做得更好」会一直跑到你的额度用完。「renders/v2.mp4 已存在，并且你看过两遍」才会停下来。</p>
+<h3 id="s10">10. 3D、音效与音乐</h3>
+<p>同样的循环也适用于平面动态设计之外。</p>
+<p>3D：Astra 能驱动 Blender。对于照片级真实的镜头，先让它生成一张参考图，再到 Blender 里匹配光线和景深。在发布片里，它匹配了窗户透进来的光，并把焦点放在一处刻字后方约一厘米的位置。</p>
+<p>从零开始：它还能自己写渲染器。Dominik 说，在他的一个场景里，Astra 用 C++ 写了整个渲染程序，并输出了 4K ProRes。</p>
+<p>音乐：Dominik 开了第二个线程，在里面提及第一个线程，让 Astra 浏览音乐库、试听，并把节奏和剪辑点对上。</p>
+<p>一个值得打开看看上限在哪里的演示：</p>
+<blockquote class="embed"><p>〔原文此处嵌入 Sharif Shameem（@sharifshameem）的帖子：「6.3 Astra recreated the original Sutro Baths in Blender.」（6.3 Astra 在 Blender 里重建了原来的苏特罗浴场。）所附视频未收录。〕</p></blockquote>
+<h3 id="pp">提示词包：给你的动作工作室的 10 条提示词</h3>
+<p>1 · 工作室搭建</p>
+<pre><code>Set up this folder as a motion studio.
+Check Node 22.19+ and FFmpeg, install the HyperFrames core skills,
+create /refs, /motion-library, /renders and NOTES.md.
+Render a 3-second test clip to prove the pipeline works and show me the path.</code></pre>
+<p>2 · 拆解参考视频</p>
+<pre><code>Watch refs/{{FILE}} with sound. Break it into scenes with timestamps.
+For each scene: what moves, how it eases, how long it holds, what sound lands on it.
+Then tell me which 5 moves are worth saving as components.</code></pre>
+<p>3 · 先出创意</p>
+<pre><code>Concept: {{CONCEPT}}. Length: {{SECONDS}}s. Audience: {{WHO}}.
+Give me 10 scene ideas with the transition between each. Build nothing yet.</code></pre>
+<p>4 · 第一版剪辑</p>
+<pre><code>Build the first cut from ideas {{NUMBERS}} using /motion-library for motion.
+60 fps, sound effects included. Render, watch, fix, then send the MP4.</code></pre>
+<p>5 · 自我审查</p>
+<pre><code>Watch renders/{{FILE}} twice, once for motion and once for sound.
+List every problem with a timestamp. Fix all of them. Render again. Watch again.</code></pre>
+<p>6 · 通宵运行</p>
+<pre><code>/goal Apply every note in NOTES.md and deliver renders/final.mp4.
+At most {{HOURS}} hours. Use subagents per scene. Watch the result before you stop.</code></pre>
+<p>7 · 3D 镜头</p>
+<pre><code>Build the {{SHOT}} scene in Blender. Generate a reference image first,
+then match its light, materials and depth of field.
+Render at 60 fps, watch it, and fix any stutter between frames.</code></pre>
+<p>8 · 配乐</p>
+<pre><code>Here are {{N}} tracks in /music. Listen to each against renders/final.mp4.
+Pick the one whose tempo fits the cuts, tell me why,
+and move the cut points up to 4 frames so the hits land on the beat.</code></pre>
+<p>9 · 让静图动起来</p>
+<pre><code>Here is {{IMAGE}}. Turn it into a 10-second HyperFrames clip.
+Split it into layers, give each layer its own track,
+and bring them in one after another. End on a clean card with {{LINE}}.</code></pre>
+<p>10 · 修复失败的渲染</p>
+<pre><code>The render failed. Here is the full output: {{PASTE}}.
+Find the cause, fix it, run the check, render again,
+and tell me in one line what was wrong.</code></pre>
+<h3 id="wb">Astra 仍然会出问题的地方</h3>
+<ul>
+<li>它不是视频生成器。真人实拍和照片级真实的画面，仍然要来自摄像机、3D 或视频模型。</li>
+<li>它并不免费。Codex 需要付费套餐，仅发布片的第一版剪辑就用了 3000 万 token，算上调研是 4000 万。</li>
+<li>渲染需要实打实的时间。持续模式就是为此而生的。</li>
+<li>品味仍然属于你。</li>
+</ul>
+<p>Astra 给出了 14 个创意。由人挑出了四个。</p>
+<h3 id="fe">你的第一个晚上</h3>
+<ul>
+<li>更新 Codex 并切换到 GPT-6.3 Astra（5 分钟）。</li>
+<li>运行第 04 节的两条插件命令（2 分钟）。</li>
+<li>运行提示词 1，得到 3 秒测试片段（10 分钟）。</li>
+<li>把你做过的三个视频放进 /refs，运行提示词 2（20 分钟）。</li>
+<li>运行提示词 3，挑出你要的创意，再运行提示词 4（30 分钟）。</li>
+<li>打开持续模式，发送提示词 6，然后去睡觉。</li>
+</ul>
+<h3 id="cc">结语</h3>
+<p>过去，一间动态设计工作室意味着人、软件许可和排期。</p>
+<p>现在，它是一个文件夹、一个免费仓库，以及一个能观看自己作品的模型。</p>
+<p>OpenAI 把自己的发布交给了这套配置。你也可以把下一个产品视频交给它。</p>
+<p>抱歉了，各位动态设计工作室……</p>
+<p>如果这篇文章帮你省下了一张工作室账单，请转发它，让下一位创始人在签字之前看到。</p>
+<p>每天都有更多这样的配置分享：</p>
+<p><a href="https://substack.com/@slash1s" rel="noopener">Substack</a></p>
+<p><a href="https://t.me/+Sqnn8R9rT0UyZDky" rel="noopener">Telegram</a></p>
+<p><a href="https://www.producthunt.com/@slash1s" rel="noopener">Product Hunt</a></p>
+
+<h2 id="original">英文原文</h2>
+<p class="caption">英文原文（X Article 正文，经 X 读取取得的纯文本；原文嵌入的帖子与视频位置以〔〕说明，视频未收录；代码块按上下文放回原位）。</p>
+<p lang="en">GPT-6.3 Astra made its own launch films, and most people still think motion design needs a studio, a timeline and three weeks.</p>
+<p lang="en">Three weeks. The first cut of the developer film took 23 minutes.</p>
+<p lang="en">OpenAI shipped Astra on December 11 with two films. Both came out of the model.</p>
+<p class="caption" lang="en">[Embedded post: OpenAI, 2026-12-11 — “GPT-6.3 Astra can build things end to end that no model could before. Including this video.” Video not included.]</p>
+<p lang="en">The main film is by @danielfradin. His own words:</p>
+<blockquote><p lang="en">i made this entire film with gpt-6.3 astra.</p></blockquote>
+<p lang="en">The developer film was directed by one person, @dkundel, in one Codex thread:</p>
+<p class="caption" lang="en">[Embedded post: Dominik Kundel (@dkundel) X Article — “What it’s like to direct a launch video with GPT-6.3 Astra”.]</p>
+<p lang="en">Before the setup, follow me for more of this:</p>
+<p lang="en">Substack</p>
+<p lang="en">Telegram</p>
+<p lang="en">Product Hunt</p>
+<p lang="en">Here is what that one thread did, in numbers from Dominik&#x27;s own breakdown:</p>
+<ul>
+<li lang="en">14 video ideas in 18 minutes.</li>
+<li lang="en">A 52-second first cut with sound effects, shared with the team 23 minutes later.</li>
+<li lang="en">5 notes sent in 8 minutes before bed, with a 6.5 hour deadline.</li>
+<li lang="en">Two finished cuts waiting 5.5 hours into the run.</li>
+</ul>
+<p lang="en">Two days ago I posted the repo behind his motion library. 700K views later, the top question in my replies is still the same: how do I plug this into my GPT?</p>
+<p class="caption" lang="en">[Embedded post: @slash1sol — “Holy f*ck, it's open-source.. OpenAI made the GPT-6.3 Astra launch video with this. Sorry motion studios..” with the heygen-com/hyperframes repo link.]</p>
+<p lang="en">This article is the full answer.</p>
+<p lang="en">I also ran every command below myself, so you get real output and a real clip, not theory.</p>
+<p lang="en">In this article, I&#x27;ll show you exactly:</p>
+<ul>
+<li lang="en">how Astra makes video when it has no video generator inside</li>
+<li lang="en">the full stack behind the launch film, and what each piece costs</li>
+<li lang="en">how to connect HyperFrames to Codex, ChatGPT, Claude and Grok, command by command</li>
+<li lang="en">how to get your first rendered MP4 in 10 minutes, with the exact file I used</li>
+<li lang="en">what to do when the first render fails</li>
+<li lang="en">how to build your own motion library from videos you already like</li>
+<li lang="en">how to brief Astra like a director and get ideas before pixels</li>
+<li lang="en">how to make it watch its own renders and fix what it sees</li>
+<li lang="en">how to leave it rendering overnight in Persistent mode with a deadline</li>
+<li lang="en">10 copy-paste prompts and a plan for your first evening</li>
+</ul>
+<p lang="en">One evening of setup. Bookmark this, you will come back to it.</p>
+<h3 id="o-s1" lang="en">01. How Astra Makes Video Without a Video Model</h3>
+<p lang="en">Astra does not generate video. It writes the program that draws every frame, runs it, then watches the result.</p>
+<p lang="en">Dominik on what the launch film actually used:</p>
+<p class="caption" lang="en">[Embedded reply: Dominik Kundel — “It used a variety of different tools locally yes. Some were Blender, some hyperframes but the model can also write its own renderers from scratch pretty well”.]</p>
+<p lang="en">That one detail changes everything about how you work with it.</p>
+<p lang="en">Text stays sharp, because it is real text and not pixels that look like text.</p>
+<p lang="en">UI stays accurate, because it is built from the same HTML and CSS as the real product.</p>
+<p lang="en">Every shot stays editable, because a shot is a few lines of code. &quot;Move the title up and slow the zoom&quot; is one sentence, not a re-roll.</p>
+<p lang="en">A generated clip is a finished picture. A coded clip is a project.</p>
+<p lang="en">So the loop is always the same:</p>
+<p lang="en">Brief -&gt; Code -&gt; Render -&gt; Watch -&gt; Fix -&gt; Render again</p>
+<p lang="en">You are the director. Astra is the animator, the editor, the sound designer and the QA.</p>
+<h3 id="o-s2" lang="en">02. The Stack Behind the Launch Film</h3>
+<p lang="en">Six pieces. Only one of them needs a subscription.</p>
+<ul>
+<li lang="en">Codex (app or CLI) -&gt; where Astra works on your machine. Needs a paid ChatGPT plan: Plus, Pro, Business, Edu or Enterprise. Astra is not on the free plan.</li>
+<li lang="en">GPT-6.3 Astra -&gt; the model. It sees video and hears audio natively, so it can review its own renders.</li>
+<li lang="en">Persistent mode -&gt; lets one task run for hours with a deadline you set.</li>
+<li lang="en">HyperFrames -&gt; the open-source framework from @HeyGen that turns HTML into MP4. Apache 2.0, free, 100K+ stars on GitHub.</li>
+<li lang="en">Blender -&gt; free, for the 3D shots.</li>
+<li lang="en">FFmpeg -&gt; free, encodes the final file.</li>
+</ul>
+<p lang="en">The whole motion stack is free. You pay for the brain, not the tools.</p>
+<p lang="en">The HyperFrames team has been saying this for months. @jake11moran quoted my post with five words:</p>
+<blockquote><p lang="en">We&#x27;ve been trying to tell you...</p></blockquote>
+<p class="caption" lang="en">[Embedded quote post: @jake11moran — “We’ve been trying to tell you…”.]</p>
+<h3 id="o-s3" lang="en">03. Setting Up Codex With GPT-6.3 Astra</h3>
+<p lang="en">Update first. The model only shows up on fresh builds.</p>
+<pre><code># install or update the Codex CLI
+npm install -g @openai/codex@latest
+
+# start it in your project folder
+codex
+
+# inside Codex: pick the model
+/model        # choose gpt-6.3-astra</code></pre>
+<p lang="en">On the desktop app: update, then open the model picker under the composer and choose GPT-6.3 Astra.</p>
+<p lang="en">Then check the two things HyperFrames needs:</p>
+<pre><code>node -v            # must be 22.19 or newer
+ffmpeg -version    # must print a version</code></pre>
+<p lang="en">Missing FFmpeg? One line:</p>
+<pre><code># macOS
+brew install ffmpeg
+
+# Ubuntu / Debian
+sudo apt install ffmpeg
+
+# Windows
+winget install Gyan.FFmpeg</code></pre>
+<h3 id="o-s4" lang="en">04. Plugging HyperFrames Into Your GPT</h3>
+<p lang="en">This is the part everyone asks about.</p>
+<p lang="en">There are four ways in. Pick one.</p>
+<p lang="en">Way 1 -- Codex plugin (the one I recommend)</p>
+<p lang="en">Two commands in your terminal:</p>
+<pre><code>codex plugin marketplace add heygen-com/hyperframes
+codex plugin add hyperframes@hyperframes</code></pre>
+<p lang="en">Restart Codex. Astra now has the HyperFrames skills and reads them on its own when you ask for a video.</p>
+<p lang="en">Way 2 -- Skills for any coding agent</p>
+<p lang="en">Works for Codex, Claude Code, Cursor, Gemini CLI and the rest:</p>
+<pre><code>npx skills add heygen-com/hyperframes     # pick &quot;Core Skills&quot; in the picker</code></pre>
+<p lang="en">The core set gives your agent six skills. The three that matter most:</p>
+<ul>
+<li lang="en">/hyperframes -&gt; the main one. Astra reads it first for any video, animation or caption job.</li>
+<li lang="en">/hyperframes-registry -&gt; about 450 ready-made blocks: transitions, titles, kinetic type, charts, camera moves.</li>
+<li lang="en">/reverse-any-video -&gt; rebuilds any video file as an editable HyperFrames project.</li>
+</ul>
+<p lang="en">Using Claude Code instead of Codex? Same idea:</p>
+<pre><code>claude plugin marketplace add heygen-com/hyperframes
+claude plugin install hyperframes@hyperframes</code></pre>
+<p lang="en">Way 3 -- MCP connector for ChatGPT, Claude and Grok (no terminal)</p>
+<p lang="en">HeyGen runs a hosted MCP server, so you can make videos straight from a chat. It needs a HeyGen account, and renders use HeyGen credits.</p>
+<p lang="en">The server URL:</p>
+<pre><code>https://mcp.heygen.com/mcp/hyperframes</code></pre>
+<p lang="en">Claude: Settings -&gt; Connectors -&gt; Add custom connector -&gt; paste the URL -&gt; sign in to HeyGen.</p>
+<p lang="en">Grok: click Add connector and search for HyperFrames by HeyGen. It is an official connector, nothing to paste.</p>
+<p lang="en">ChatGPT: the connector is in beta for Business, Enterprise and Edu workspaces. On Plus or Pro, use Way 1.</p>
+<p lang="en">Way 4 -- HyperFrames Studio (no code at all)</p>
+<p lang="en">A free editor in the browser and as a desktop app with its own agent built in. Good for a first taste. For the launch-film workflow you want Way 1. Open it here: hyperframes.studio</p>
+<p lang="en">The repo, in case you have not starred it yet: heygen-com/hyperframes</p>
+<figure>
+<img src="images/repo.webp" width="1960" height="1225" alt="heygen-com/hyperframes 仓库页面截图：右侧显示 Apache-2.0 license，Star 102k。" loading="lazy">
+<figcaption>原文配图：heygen-com/hyperframes 仓库页面（截图右侧标注 Apache-2.0 license）。</figcaption>
+</figure>
+<p lang="en">Shoutout to @Miguel07Code and the @HyperFrames_ team for shipping this in the open.</p>
+<h3 id="o-s5" lang="en">05. Your First Render in 10 Minutes</h3>
+<p lang="en">Do this once by hand so you understand what Astra will be doing for you.</p>
+<pre><code>npx hyperframes init my-video
+cd my-video
+npm run dev          # live preview in the browser
+npm run check        # lint the composition
+npx hyperframes render   # render to MP4</code></pre>
+<p lang="en">This is my real terminal from an hour ago:</p>
+<figure>
+<img src="images/terminal.webp" width="1600" height="816" alt="终端截图：npx hyperframes init、npm run check 通过、npx hyperframes render 完成，10.0 秒视频渲染用时 48.7 秒。" loading="lazy">
+<figcaption>原文配图：作者的终端输出，10.0 秒视频渲染用时 48.7 秒。</figcaption>
+</figure>
+<p lang="en">Ten seconds of video, 48.7 seconds to render, on a 2-core machine with no GPU.</p>
+<p lang="en">And this is the result. The cover of this article, animated:</p>
+<figure>
+<img class="cover" src="images/cover.webp" width="2048" height="819" alt="本文封面画面：星空下的月球地平线，白色衬线大字 GPT-6.3 Astra，下方小字 How to turn it into a motion studio。" loading="lazy">
+<figcaption>原文此处为 10 秒演示视频（本文封面的动画版），视频未收录；此处以封面静帧代替。</figcaption>
+</figure>
+<p lang="en">The whole clip is one HTML file. Every element says when it starts, how long it lives and which track it sits on:</p>
+<pre><code>&lt;div id=&quot;root&quot; data-composition-id=&quot;main&quot; data-start=&quot;0&quot; data-duration=&quot;10&quot;
+     data-width=&quot;1920&quot; data-height=&quot;1080&quot;&gt;
+  &lt;img id=&quot;sky&quot;   class=&quot;clip&quot; data-start=&quot;0&quot; data-duration=&quot;10&quot;  data-track-index=&quot;0&quot; src=&quot;sky.png&quot; /&gt;
+  &lt;h1  id=&quot;title&quot; class=&quot;clip&quot; data-start=&quot;0&quot; data-duration=&quot;7.4&quot; data-track-index=&quot;1&quot;&gt;GPT-6.3 Astra&lt;/h1&gt;
+  &lt;img id=&quot;moon&quot;  class=&quot;clip&quot; data-start=&quot;0&quot; data-duration=&quot;10&quot;  data-track-index=&quot;2&quot; src=&quot;moon.png&quot; /&gt;
+  &lt;div id=&quot;end&quot;   class=&quot;clip&quot; data-start=&quot;7.4&quot; data-duration=&quot;2.6&quot; data-track-index=&quot;6&quot;&gt;
+    This clip is one HTML file.
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+<p lang="en">And the motion is a handful of lines on a timeline:</p>
+<pre><code>const tl = gsap.timeline({ paused: true });
+
+// the Moon rises
+tl.fromTo(&quot;#moon&quot;,  { y: 330 }, { y: 0, duration: 2.6, ease: &quot;power3.out&quot; }, 0.2);
+
+// the title comes up from behind it
+tl.fromTo(&quot;#title&quot;, { y: 420, opacity: 0 }, { y: 0, opacity: 1, duration: 2.4, ease: &quot;power4.out&quot; }, 1.1);
+
+// everything fades, the end card lands
+tl.to(&quot;#title&quot;, { opacity: 0, duration: 0.5 }, 6.8);
+tl.fromTo(&quot;#end&quot;, { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.7 }, 7.5);
+
+window.__timelines = window.__timelines || {};
+window.__timelines[&quot;main&quot;] = tl;</code></pre>
+<p lang="en">The title sits on a track below the Moon. That is the whole &quot;rising from behind the horizon&quot; effect. No masks, no keyframe editor.</p>
+<p lang="en">Run npm run dev and you get the same project in HyperFrames Studio, with a real timeline and every keyframe you just wrote:</p>
+<figure>
+<img src="images/studio.webp" width="2048" height="1280" alt="HyperFrames Studio 界面截图：中间预览 GPT-6.3 Astra 画面，下方是 Sky、Title、Position、Scale 等轨道的时间线，右侧有 Draw on any frame 与 Comment on any frame 按钮。" loading="lazy">
+<figcaption>原文配图：同一项目在 HyperFrames Studio 中的时间线。</figcaption>
+</figure>
+<p lang="en">Look at the right panel. You can describe a change to the agent, draw on any frame or comment on any frame. That is the feedback loop a studio charges for.</p>
+<p lang="en">That is the whole trick. Astra already writes HTML better than most people, so it already knows how to make video.</p>
+<p lang="en">Now let it drive. Paste this into Codex:</p>
+<pre><code>Using /hyperframes, make a 10-second product intro for {{PRODUCT}}.
+1920x1080, 60 fps. One title, one supporting line, one background.
+Render it to MP4, watch the full clip, fix anything that looks off,
+then show me the file path and what you changed after watching.</code></pre>
+<h4 id="o-s5b" lang="en">When the first render fails</h4>
+<p lang="en">Three errors cover almost every first run. I hit the first one myself.</p>
+<p lang="en">&quot;Chrome not found&quot; -&gt; HyperFrames wants its own headless Chrome. Let it install one, or point it at the Chrome you already have:</p>
+<pre><code>npx hyperframes browser ensure
+
+# or use your own Chrome
+export HYPERFRAMES_BROWSER_PATH=&quot;/path/to/chrome&quot;
+
+# see what it found
+npx hyperframes doctor</code></pre>
+<p lang="en">Lint warnings -&gt; the render still runs, but read them. They usually mean a clip is missing its timing attributes.</p>
+<pre><code>npx hyperframes lint</code></pre>
+<p lang="en">A black video -&gt; your animation is not registered. The timeline has to be paused and stored in window.__timelines under the same id as data-composition-id.</p>
+<p lang="en">Or skip all of it and tell Astra:</p>
+<blockquote><p lang="en">The render failed, here is the output, fix it and render again.</p></blockquote>
+<p lang="en">It reads the error faster than you do.</p>
+<h3 id="o-s6" lang="en">06. Build Your Own Motion Library</h3>
+<p lang="en">This is the real secret of the launch film, and it is the least glamorous part.</p>
+<p lang="en">Dominik&#x27;s &quot;motion library&quot; sounds fancier than it is. In his words, it is a handful of HyperFrames components he has been collecting since GPT-6 Astra. He made them by giving the model motion videos his team had already shipped and asking it to break them down into reusable scene parts.</p>
+<p lang="en">This is what it looks like inside OpenAI:</p>
+<figure>
+<img src="images/motion-library.webp" width="1744" height="1046" alt="OpenAI Motion 组件库页面截图：左侧列出 All components 226 及各分类数量，右侧是标题、光标、工具调用等组件卡片。" loading="lazy">
+<figcaption>原文配图：OpenAI 内部的动作组件库，共 226 个组件（数字为图中所示）。</figcaption>
+</figure>
+<p lang="en">226 components. Typed titles, cursor moves, tool invocations, sound effects. Each one a few seconds long.</p>
+<p lang="en">His reason is the best line in the whole breakdown:</p>
+<blockquote><p lang="en">It is easier to show Codex how you animated a cursor than to describe how a cursor should move.</p></blockquote>
+<p lang="en">Do the same with your own references:</p>
+<pre><code>I put {{N}} reference videos in /refs. They are my own work.
+For each one, use /reverse-any-video to rebuild it as a HyperFrames project.
+Then pull out every reusable piece as its own component in /motion-library:
+cursor moves, text reveals, zooms, transitions, UI cards, sound hits.
+Write a README with one line and one 2-second preview per component.
+Do not invent new styles. I want exactly how these videos move.</code></pre>
+<p lang="en">Short on references? Start from the registry and collect from there:</p>
+<pre><code>npx hyperframes add flash-through-white   # shader transition
+npx hyperframes add data-chart            # animated chart</code></pre>
+<p lang="en">Three rules for a library that actually helps:</p>
+<ul>
+<li lang="en">One move per component. &quot;Cursor click&quot; and &quot;card zoom&quot; are two files, not one.</li>
+<li lang="en">Name them the way you would ask for them. Astra finds &quot;typed-title&quot; faster than &quot;comp_014&quot;.</li>
+<li lang="en">Add a component every time you like a shot. In a month you have a house style.</li>
+</ul>
+<p lang="en">Your library is your style. Everyone has the same model. Nobody has your references.</p>
+<h3 id="o-s7" lang="en">07. Brief It Like a Director</h3>
+<p lang="en">Most people open with &quot;make me a cool video&quot; and get a gradient with centered text.</p>
+<p lang="en">Dominik opened with a concept and asked for ideas first. Astra came back with 14 of them in 18 minutes. He commented on four and only then asked for a cut.</p>
+<p lang="en">Ideas before pixels:</p>
+<pre><code>I want a {{SECONDS}}-second launch video for {{PRODUCT}}.
+Audience: {{WHO}}. Feeling: {{FEELING}}.
+Here is the rough flow I see: {{CONCEPT IN YOUR OWN WORDS}}.
+Do not build anything yet. Give me 10 concrete scene ideas that fit this flow,
+each with the transition into the next scene. Stop and wait for my picks.</code></pre>
+<p lang="en">Then the first cut:</p>
+<pre><code>Build the first cut from ideas {{NUMBERS}}.
+Use /motion-library as the reference for how things move.
+Keep the UI realistic but only build the parts the camera sees.
+Add sound effects on every hit. Target {{SECONDS}} seconds at 60 fps.
+Render, watch it end to end, fix what you see, then send me the MP4.</code></pre>
+<p lang="en">Notice what the brief does not contain: fonts, easing curves, pixel positions. You describe the film. The library describes the motion.</p>
+<p lang="en">What makes this different from older models: Astra connects scenes on its own. In the first cut of the launch film, the little dot that shows Codex is working turned into the decimal point of &quot;GPT-6.3&quot;.</p>
+<p lang="en">Nobody asked for that.</p>
+<p lang="en">One of the best shots came from a single line. A red car driving through rain, then the prompt:</p>
+<blockquote><p lang="en">Turn this shot into a racing game. Keep the rain.</p></blockquote>
+<p lang="en">A few seconds later you are behind the wheel with the wipers going.</p>
+<h3 id="o-s8" lang="en">08. Make It Watch Its Own Work</h3>
+<p lang="en">This is where most people leave quality on the table.</p>
+<p lang="en">Every single frame of an animation can look perfect while the motion feels wrong. You only catch that by watching, and Astra can watch.</p>
+<p lang="en">In the launch film it caught a stutter in the piano scene: the hands were moving at 24 frames per second inside a 60 fps video. Then it fixed it.</p>
+<p lang="en">Add this to every video task:</p>
+<pre><code>After every render, watch the whole clip with sound before you answer me.
+Look for: jitter, frame-rate mismatches, elements that pop instead of ease,
+text on screen for less than 2 seconds, sound hits that miss the picture.
+Give me a list with timestamps, fix each item, render again.
+You are done only when a full second watch finds nothing.</code></pre>
+<p lang="en">For your own notes, be a director here too.</p>
+<p lang="en">Timestamps beat adjectives.</p>
+<p lang="en">This works:</p>
+<blockquote><p lang="en">At 0:14 the zoom lands late.</p></blockquote>
+<p lang="en">This does not:</p>
+<blockquote><p lang="en">Make it pop more.</p></blockquote>
+<p lang="en">Dominik went one step further and connected his thread to a video review tool, so he could leave comments on exact timestamps and circle things on the frame. HyperFrames Studio gives you the same two buttons for free: draw on any frame, comment on any frame.</p>
+<h3 id="o-s9" lang="en">09. Persistent Mode: Render While You Sleep</h3>
+<p lang="en">Rendering is slow. Persistent mode is what turns that from a problem into a schedule.</p>
+<p lang="en">Turn it on:</p>
+<p lang="en">Desktop app: Settings -&gt; General -&gt; Persistent mode, then the infinity button in the model picker.</p>
+<p lang="en">Codex CLI: type /persistent or /goal.</p>
+<p lang="en">It is time-aware, so you can give it a deadline. This is the exact line Dominik sent before going to bed, with two cuts already in progress:</p>
+<blockquote><p lang="en">You can use subagents to divide and conquer. In total for all things you have 6.5h</p></blockquote>
+<p lang="en">Five and a half hours later both cuts were ready.</p>
+<p lang="en">Your version:</p>
+<pre><code>/goal Finish cut v2 of the launch video.
+Apply every note in NOTES.md. Split the scenes across subagents.
+You have at most {{HOURS}} hours in total.
+Done means: renders/v2.mp4 exists, you watched it twice,
+and CHANGELOG.md lists what changed per note.</code></pre>
+<p lang="en">Three habits that save hours:</p>
+<ul>
+<li lang="en">Steer mid-run. An idea at the store? Open Codex on your phone, send one voice note, keep walking. No need to wait for the turn to end.</li>
+<li lang="en">Ask &quot;how much longer?&quot; in the same thread. It answers and keeps working.</li>
+<li lang="en">Try risky ideas in a side chat, so the main run never loses the plot.</li>
+</ul>
+<p lang="en">One rule: never start a long run without a finish line.</p>
+<p lang="en">&quot;Make it better&quot; runs until your limits are gone. &quot;renders/v2.mp4 exists and you watched it twice&quot; stops.</p>
+<h3 id="o-s10" lang="en">10. 3D, Sound and Music</h3>
+<p lang="en">The same loop works past flat motion design.</p>
+<p lang="en">3D: Astra drives Blender. For photoreal shots, have it generate a reference image first, then match light and depth of field in Blender. In the launch film it matched window light and set focus about a centimeter behind an engraving.</p>
+<p lang="en">From scratch: it can also write its own renderer. Dominik says that for one of his scenes Astra wrote C++ for the whole thing and output 4K ProRes.</p>
+<p lang="en">Music: Dominik started a second thread, mentioned the first one, and let Astra browse the music catalog, listen, and match tempo to the cuts.</p>
+<p lang="en">A demo worth opening to see the ceiling:</p>
+<p class="caption" lang="en">[Embedded post: Sharif Shameem (@sharifshameem) — “6.3 Astra recreated the original Sutro Baths in Blender.” Video not included.]</p>
+<h3 id="o-pp" lang="en">Prompt Pack: 10 Prompts for Your Motion Studio</h3>
+<p lang="en">1 · Studio setup</p>
+<pre><code>Set up this folder as a motion studio.
+Check Node 22.19+ and FFmpeg, install the HyperFrames core skills,
+create /refs, /motion-library, /renders and NOTES.md.
+Render a 3-second test clip to prove the pipeline works and show me the path.</code></pre>
+<p lang="en">2 · Reference breakdown</p>
+<pre><code>Watch refs/{{FILE}} with sound. Break it into scenes with timestamps.
+For each scene: what moves, how it eases, how long it holds, what sound lands on it.
+Then tell me which 5 moves are worth saving as components.</code></pre>
+<p lang="en">3 · Ideas first</p>
+<pre><code>Concept: {{CONCEPT}}. Length: {{SECONDS}}s. Audience: {{WHO}}.
+Give me 10 scene ideas with the transition between each. Build nothing yet.</code></pre>
+<p lang="en">4 · First cut</p>
+<pre><code>Build the first cut from ideas {{NUMBERS}} using /motion-library for motion.
+60 fps, sound effects included. Render, watch, fix, then send the MP4.</code></pre>
+<p lang="en">5 · Self-review</p>
+<pre><code>Watch renders/{{FILE}} twice, once for motion and once for sound.
+List every problem with a timestamp. Fix all of them. Render again. Watch again.</code></pre>
+<p lang="en">6 · Overnight run</p>
+<pre><code>/goal Apply every note in NOTES.md and deliver renders/final.mp4.
+At most {{HOURS}} hours. Use subagents per scene. Watch the result before you stop.</code></pre>
+<p lang="en">7 · 3D shot</p>
+<pre><code>Build the {{SHOT}} scene in Blender. Generate a reference image first,
+then match its light, materials and depth of field.
+Render at 60 fps, watch it, and fix any stutter between frames.</code></pre>
+<p lang="en">8 · Soundtrack</p>
+<pre><code>Here are {{N}} tracks in /music. Listen to each against renders/final.mp4.
+Pick the one whose tempo fits the cuts, tell me why,
+and move the cut points up to 4 frames so the hits land on the beat.</code></pre>
+<p lang="en">9 · Animate a still</p>
+<pre><code>Here is {{IMAGE}}. Turn it into a 10-second HyperFrames clip.
+Split it into layers, give each layer its own track,
+and bring them in one after another. End on a clean card with {{LINE}}.</code></pre>
+<p lang="en">10 · Fix a failed render</p>
+<pre><code>The render failed. Here is the full output: {{PASTE}}.
+Find the cause, fix it, run the check, render again,
+and tell me in one line what was wrong.</code></pre>
+<h3 id="o-wb" lang="en">Where Astra Still Breaks</h3>
+<ul>
+<li lang="en">It is not a video generator. Live-action people and photoreal footage still come from a camera, from 3D or from a video model.</li>
+<li lang="en">It is not free. Codex needs a paid plan, and the first cut of the launch film alone took 30M tokens, 40M with research.</li>
+<li lang="en">Renders take real time. That is what Persistent mode is for.</li>
+<li lang="en">Taste is still yours.</li>
+</ul>
+<p lang="en">Astra gave 14 ideas. A human picked four.</p>
+<h3 id="o-fe" lang="en">Your First Evening</h3>
+<ul>
+<li lang="en">Update Codex and switch to GPT-6.3 Astra (5 min).</li>
+<li lang="en">Run the two plugin commands from section 04 (2 min).</li>
+<li lang="en">Run prompt 1 and get the 3-second test clip (10 min).</li>
+<li lang="en">Drop three videos you made into /refs and run prompt 2 (20 min).</li>
+<li lang="en">Run prompt 3, pick your ideas, run prompt 4 (30 min).</li>
+<li lang="en">Turn on Persistent mode, send prompt 6, go to sleep.</li>
+</ul>
+<h3 id="o-cc" lang="en">Conclusion</h3>
+<p lang="en">A motion studio used to mean people, licenses and a calendar.</p>
+<p lang="en">Now it is a folder, a free repo and a model that can watch its own work.</p>
+<p lang="en">OpenAI trusted this setup with its own launch. You can trust it with your next product video.</p>
+<p lang="en">Sorry, motion studios..</p>
+<p lang="en">If this saved you a studio invoice, repost it so the next founder sees it before signing one.</p>
+<p lang="en">More setups like this, every day:</p>
+<p lang="en">Substack</p>
+<p lang="en">Telegram</p>
+<p lang="en">Product Hunt</p>
+</main><!-- /za:content -->
+</div>
+<footer class="za-foot">
+<!-- za:foot --><div class="za-foot-orig"><p>译自 slash1s（<a href="https://x.com/slash1sol" rel="noopener">@slash1sol</a>）的 X 长文「GPT-6.3 Astra: How to Turn It Into a Motion Studio (Full Course)」。原帖：<a href="https://x.com/slash1sol/status/2132187700958572639" rel="noopener">x.com/slash1sol/status/2132187700958572639</a>。本页为全文中译并附英文原文；封面为作者原文封面。下架请求：<a href="https://github.com/BreakDimbo/zh-blog-mirrors/issues/new?title=Removal%20request">提交 issue</a>。</p></div><!-- /za:foot -->
+<div class="za-foot-std" data-za-gen>
+<p>非官方中文镜像 / 翻译 / 评述，仅供阅读学习；原文与配图版权归原作者及权利人所有。原文：<a href="https://x.com/slash1sol/status/2132187700958572639" rel="noopener">x.com/slash1sol/status/2132187700958572639</a>。如需删除，请 <a href="https://github.com/BreakDimbo/zh-blog-mirrors/issues/new?title=Removal%20request">提交移除请求</a>。</p>
+<p><span class="mark">zh-blog-mirrors</span> · <a href="../">返回文库首页</a> · <a href="https://github.com/BreakDimbo/zh-blog-mirrors">GitHub</a></p>
+</div>
+</footer>
+</div>
+</body>
+</html>
