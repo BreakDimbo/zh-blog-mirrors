@@ -2962,5 +2962,20 @@
     "summary": "七个意识层级，每层一个陷阱；旅程不是上升，而是回来",
     "kind": "长文",
     "by": "The Fisherman @Thefishermanm"
+  },
+  {
+    "slug": "gabriel1-master-prompt",
+    "title": "「the master prompt」：主提示词，修好任何氛围编程出来的项目（gabriel）",
+    "desc": "gabriel（@gabriel1）于 2026-12-10 03:39（新加坡时间，UTC+8）在 X 发布长文《the master prompt (fix any vibecoded project)》。作者说他让 AI 翻遍自己写过的每一条提示词，把技巧收进一条主提示词。提示词分九步：先读完项目的全部原始提示词，找出真正的意图；退后十步拉远视角；质疑每一个大局决策；毫不留情地简化，目标把体量削减到原来的二分之一到四分之一；让人看到的东西极其简单；证明而不是假定；先把一小片做到完美；约定沟通方式；以及第一条回复要交回的七项内容。作者本人英文长文全文中译并附英文原文。原文没有配图，封面为本站制作的字标。帖文所称复杂度降低 10 倍，均为原文自报。",
+    "description": "一条用来审视和简化任何项目的主提示词：理解意图、拉远视角、质疑一切、毫不留情地简化、证明而不是假定。gabriel 的 X 长文全文中译，附英文原文。",
+    "source": "X · @gabriel1",
+    "date": "2026-12-10",
+    "type": "全文",
+    "subtitle": "the master prompt (fix any vibecoded project)  ·  长文全文中译",
+    "original_url": "https://x.com/gabriel1/status/2130749150522114306",
+    "spine": "主提示词",
+    "summary": "先找出真正的意图，再毫不留情地简化，并证明结果更好",
+    "kind": "提示词",
+    "by": "gabriel @gabriel1"
   }
 ]
