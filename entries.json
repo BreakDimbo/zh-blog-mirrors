@@ -2992,5 +2992,20 @@
     "summary": "让 Claude 连续两周设法弄垮服务并修好它，难撤销的改动交给人",
     "kind": "长文",
     "by": "Vivek Nair"
+  },
+  {
+    "slug": "openai-gpt-6-3-astra-guide",
+    "title": "使用 GPT-6.3 Astra：官方文档导读（OpenAI）",
+    "desc": "OpenAI 官方文档《Using GPT-6.3》独立中文导读：GPT-6.3 Astra 面向编程、视觉设计与专业工作，新带来持续推理（最长 24 小时）、原生音频理解和视频理解三项能力；从 GPT-6.2 Astra 迁移时改模型名，并处理不再支持的 Pro 与 Ultrafast 模式；提示词方面先逐条删去宽泛指令，再按独立判断、完成任务、进度更新、替他人写作、代码驱动动画五个方向微调。本页为独立中文导读，只用短引。封面为本站制作的字标。规格与能力描述均为文档原文所述。",
+    "description": "三项新能力、从 6.2 迁移的要点与提示词最佳实践：OpenAI 官方《Using GPT-6.3》文档的独立中文导读。",
+    "source": "OpenAI Developers 文档 · OpenAI",
+    "date": "2026-12-15",
+    "type": "导读",
+    "subtitle": "Using GPT-6.3 · 独立中文导读",
+    "original_url": "https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.3-astra",
+    "spine": "使用 GPT-6.3 Astra",
+    "summary": "持续推理、音频与视频理解；迁移改模型名并去掉 Pro / Ultrafast",
+    "kind": "文档",
+    "by": "OpenAI"
   }
 ]

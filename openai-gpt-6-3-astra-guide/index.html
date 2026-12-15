@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>使用 GPT-6.3 Astra：官方文档导读（OpenAI）</title>
+<meta name="description" content="OpenAI 官方文档《Using GPT-6.3》独立中文导读：GPT-6.3 Astra 的三项新能力（持续推理、音频理解、视频理解），从 GPT-6.2 迁移时要改的模型名与 Pro / Ultrafast 模式，以及提示词最佳实践：先删宽泛指令，再按独立判断、完成任务、进度更新、替他人写作、代码动画五个方向微调。">
+<meta property="og:title" content="使用 GPT-6.3 Astra：官方文档导读（OpenAI）">
+<meta property="og:description" content="官方文档导读：三项新能力、迁移要点与提示词最佳实践。只用短引，不是全文翻译。">
+<meta property="og:image" content="images/cover.webp">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600&family=Cormorant+Garamond:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/article.css"><script defer src="../assets/article.js"></script>
+
+<!-- zbm-nav:head --><link rel="stylesheet" href="../assets/nav.css"><script defer src="../assets/nav.js"></script><!-- /zbm-nav:head -->
+<!-- re:head --><script>(function(d){var r=d.documentElement,q=location.search,on=/[?&]re=on\b/.test(q),off=/[?&]re=off\b/.test(q);if(!off)on=true;try{var t=localStorage.getItem("zbm-theme");if(t==="light"||t==="dark")r.setAttribute("data-theme",t);localStorage.removeItem("zbm-re");if(/[?&]re=on\b/.test(q))localStorage.removeItem("zbm-re2");else if(off)localStorage.setItem("zbm-re2","off");else on=localStorage.getItem("zbm-re2")!=="off"}catch(e){}if(!("noModule" in d.createElement("script")))on=false;r.setAttribute("data-re",on?"on":"off");if(!on)return;var b="../assets/reading-effect/",l=d.createElement("link");l.rel="stylesheet";l.setAttribute("blocking","render");l.href=b+"reading-effect.css";d.head.appendChild(l);var m=d.createElement("script");m.type="module";m.src=b+"reading-effect.js";d.head.appendChild(m);r.classList.add("re-js");setTimeout(function(){if(!r.classList.contains("re-ready"))r.classList.remove("re-js")},8000)})(document)</script><!-- /re:head -->
+</head>
+<body class="za">
+<!-- zbm-nav --><a class="zbm-nav" data-zbm-nav href="../" aria-label="返回录像带书店首页"><span class="zbm-arrow" aria-hidden="true">←</span><span>录像带书店</span></a><!-- /zbm-nav -->
+<!-- za:article v1 -->
+<div class="za-page">
+<header class="za-head">
+<p class="za-kicker" data-za-gen><span>导读</span><time datetime="2026-12-15">2026.12.15</time></p>
+<h1 class="za-title">使用 GPT-6.3 Astra：官方文档导读（OpenAI）</h1>
+<p class="za-sub" lang="en" data-za-gen>Using GPT-6.3 · 独立中文导读</p>
+<p class="za-meta" data-za-gen><span>来源 · OpenAI Developers 文档 · OpenAI</span><span>收录 · 2026-12-15</span><span><a href="https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.3-astra" rel="noopener">查看原文 ↗</a></span></p>
+<!-- za:origin --><div class="za-origin"><p class="source">发布方：OpenAI，发表于 <a href="https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.3-astra">OpenAI Developers 文档</a>。原文：<a href="https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.3-astra">https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.3-astra</a>。本页是独立中文导读，只用短引，不是全文翻译；文档版权归 OpenAI 所有。封面为本站制作的字标。如需删除，请<a href="https://github.com/BreakDimbo/zh-blog-mirrors/issues/new?title=Removal%20request">提交移除请求</a>。</p></div><!-- /za:origin -->
+</header>
+<div class="za-layout"><aside class="za-toc" data-za-gen hidden></aside>
+<!-- za:content --><main class="za-content"><div class="related-guide"><strong>一句话：</strong>GPT-6.3 Astra 是 OpenAI 面向编程、视觉设计和专业工作的旗舰模型，目标是「用更少的来回解决更难的问题」。这一页文档讲三件事：它新带来的三项能力——持续推理、原生音频理解、视频理解；从 GPT-6.2 Astra 迁移时要改哪里；以及怎样为它调整提示词。</div>
+
+<figure>
+<img class="cover" src="images/cover.webp" width="1600" height="640" alt="字标封面：左侧大号数字 6.3 与斜体 Astra，右侧标题「使用 GPT-6.3 Astra」与副题「从 6.2 迁移，并调整你的提示词」，下方五个点依次标出持续推理、音频理解、视频理解、迁移、提示词。">
+<figcaption>字标封面（本站制作）。</figcaption>
+</figure>
+
+<p>本站此前收过两篇围绕 6.3 Astra 的作者长文：歸藏的<a href="../op7418-astra-playbook/">《藏师傅的 6.3 Astra 玩法和提示词大全》</a>，以及 slash1s 的<a href="../slash1sol-astra-motion-studio/">《GPT-6.3 Astra：如何把它变成一间动态设计工作室》</a>。那两篇讲的是使用者拿它做出了什么；本篇是 OpenAI 自己写的使用与迁移说明。</p>
+
+<h2>模型概览</h2>
+<p>文档把 GPT-6.3 Astra 称为「our flagship model for coding, visual design, and professional work」，并说它的设计目标是用更少的来回解决更难的问题。页面顶部可以切换 GPT-6.3、GPT-6.2 与「GPT-6 &amp; GPT-6.1」三个版本的说明，本页只讲 GPT-6.3 这一版。</p>
+<p>页面上的模型卡片列出以下规格（文档所列，本站 2026-12-15 核对）：</p>
+<div class="table-wrap"><table>
+<thead><tr><th>项目</th><th>文档所列</th></tr></thead>
+<tbody>
+<tr><td>上下文窗口</td><td>1.05M tokens</td></tr>
+<tr><td>最大输出</td><td>128K tokens</td></tr>
+<tr><td>输入价格</td><td>$8 / 1M tokens</td></tr>
+<tr><td>输出价格</td><td>$40 / 1M tokens</td></tr>
+</tbody></table></div>
+
+<h2>新在哪里：三项能力</h2>
+<p>文档说，随 GPT-6.3 Astra 发布，API 新增了三项能力：</p>
+<ol>
+<li><strong>持续推理（Persistent reasoning）。</strong>持续模式让 Astra 在单个任务上花的时间，比它通常会花的更多，即便已经把推理强度设到 <code>max</code> 也是如此。它让 Astra 能够质疑自己的假设，并用每次尝试中学到的东西改进下一次。文档称，Astra 可以连续工作最长 24 小时，去解决编程、科学、游戏等领域的难题。</li>
+<li><strong>音频理解（Audio understanding）。</strong>Astra 现在能原生理解音频，不再需要先把音频转成文字。文档认为，原生音频理解能捕捉说话人口气的变化或背景声音，而这些是文字稿很难保留的。</li>
+<li><strong>视频理解（Video understanding）。</strong>Astra 可以读取视频文件，并以智能体的方式、用不同的帧率查看视频的不同部分。为了让分析更快、更省，API 会把视频帧一起编码，以减少总的 token 用量。</li>
+</ol>
+
+<h2>从 GPT-6.2 Astra 迁移</h2>
+<p>在 Codex 里，文档建议用 OpenAI Docs 技能来迁移项目，命令是：</p>
+<pre><code>$openai-docs migrate this project to gpt-6.3-astra</code></pre>
+<p>在 Responses API 或 Agents API 里，把模型从 <code>gpt-6.2-astra</code> 改成 <code>gpt-6.3-astra</code> 即可。大多数其他 API 设置、工具和推理强度都可以保持不变。需要注意的是，<strong>GPT-6.3 Astra 不支持 Pro 模式和 Ultrafast 模式</strong>：</p>
+<ul>
+<li><strong>Pro 模式。</strong>如果在 <code>reasoning</code> 对象里把 <code>mode</code> 设成了 <code>"pro"</code>，就删掉 <code>mode</code>。Responses API 默认使用标准模式。</li>
+<li><strong>Responses API 里的 Ultrafast 模式。</strong>把 <code>service_tier</code> 从 <code>"ultrafast"</code> 改成 <code>"fast"</code>（即 Fast 模式），或者干脆不写，使用项目默认的服务等级。</li>
+<li><strong>Agents API 里的 Ultrafast 模式。</strong>如果已保存的智能体或会话用的是 <code>"ultrafast"</code>，要在改模型的同一个请求里一起改服务等级；不写的话会保留 <code>"ultrafast"</code>，更新就会失败。
+<ul>
+<li>已保存的智能体：把 <code>service_tier</code> 设为 <code>"fast"</code> 或 <code>"auto"</code>，与 <code>model</code> 一起提交。这项改动只影响新会话。</li>
+<li>已有的会话：把 <code>agent.service_tier</code> 设为 <code>"fast"</code> 或 <code>null</code>，与 <code>agent.model</code> 一起提交；<code>null</code> 表示恢复自动选择服务等级。</li>
+</ul></li>
+</ul>
+<p>文档最后照例建议，依靠应用里扎实的评测，用一组有代表性的输入来检验新模型的表现。</p>
+
+<h2>提示词最佳实践</h2>
+<p>文档的总原则是从现有提示词出发，而不是重写。可以试着把关于格式、编码风格和前端设计的宽泛指令一条一条拿掉。例如，如果你的应用只需要一行状态更新，就删掉「总是附上总结和下一步」这类指令。应用依赖的约定、设计要求和输出格式则要保留。</p>
+<p>每改一处，都用生产环境所用的推理设置、在同一批任务上做对比。如果需要微调某一种具体行为，文档给出了几段摘自 Codex 系统提示词的文字作为起点。</p>
+
+<h3>独立判断</h3>
+<p>用户提出的不同意见，可能带来新信息，也可能忽略了重要的东西。文档建议给模型留出重新考虑建议的余地，并允许它质疑与现有证据冲突的假设。示例文字的意思是：用户质疑你的工作时，按意见本身的道理来评估；如果推理仍然站得住，就为自己辩护；如果不确定，就进一步调查；如果确实错了，就承认具体的错误并改正。</p>
+
+<h3>完成任务</h3>
+<p>对于无人监督运行的任务，要定义怎样验证结果，并给模型留出尝试不同做法的空间；如果要换成另一种结果，先请模型询问用户。如果某个障碍只影响任务的一部分，就让模型把其余部分做完，并说明哪些没能完成、为什么。示例文字的意思是：如果所选做法造成了让你停下或暂停的障碍，就在任务范围内换一种做法继续，除非用户的指示、适用的政策或真正的技术依赖独立地要求那个条件。</p>
+
+<h3>进度更新</h3>
+<p>如果应用会显示进度更新，就告诉模型多久发一次、报告什么。例如，让它一开始先概述计划，并在用户还能介入时标出关键发现或方向变化。如果模型在等待期间没有变化，可以跳过例行更新。示例文字建议在持续工作期间，大约每 60 秒发一次简短的说明更新，在当前步骤之后的自然时机发出，然后继续任务。</p>
+
+<h3>替他人写作</h3>
+<p>当应用要把内部笔记变成一条对外消息时，要在请求里写明目标读者和用途。比如一封关于故障的客户邮件，可以要求模型说明哪些功能受影响、何时会有更新，同时不要把内部排查笔记写进邮件。示例文字的意思是：区分「帮助你写作的上下文」和「应该出现在这条沟通里的信息」，略去无关背景、内部讨论，以及用户按常理不会愿意向这位读者透露的信息。</p>
+
+<h3>代码驱动的动画</h3>
+<p>要描述动画应该怎样运动，并说明 WebGL、Blender 这类技术只是例子，不是硬性要求。如果模型能查看渲染出来的画面序列，就让它检查帧与帧之间的运动，例如角色的脚在迈出下一步之前应该保持不动。示例文字的意思是：对于用 WebGL、Blender 等软件做的代码驱动 2D 和 3D 动画，高质量的生成要结合真实的物理、准确的解剖结构和有构图的场景，避免把图像生成模型做出的图片做扁平的 2D 扭曲或变形。</p>
+<p>这一节和 slash1s 课程里「让它观看自己的作品」「带时间点指出问题」的做法可以互相参照。</p>
+
+<h2>版权与来源</h2>
+<p>OpenAI 官方文档，版权归 OpenAI 所有；本页为独立中文导读，仅用短引。文档中的规格、能力描述与时长等说法，均为文档原文所述。原文：<a href="https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.3-astra">developers.openai.com/api/docs/guides/latest-model?model=gpt-6.3-astra</a>。如需删除，请<a href="https://github.com/BreakDimbo/zh-blog-mirrors/issues/new?title=Removal%20request">提交移除请求</a>。</p></main><!-- /za:content -->
+</div>
+<footer class="za-foot">
+<!-- za:foot --><div class="za-foot-orig"><p>非官方中文导读，仅供阅读学习；原文与设计版权归 OpenAI 所有。原文：<a href="https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.3-astra">developers.openai.com/api/docs/guides/latest-model</a>。如需删除，请<a href="https://github.com/BreakDimbo/zh-blog-mirrors/issues/new?title=Removal%20request">提交移除请求</a>。</p></div><!-- /za:foot -->
+<div class="za-foot-std" data-za-gen>
+<p>非官方中文镜像 / 翻译 / 评述，仅供阅读学习；原文与配图版权归原作者及权利人所有。原文：<a href="https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.3-astra" rel="noopener">developers.openai.com/api/docs/guides/latest-model?model=gpt</a>。如需删除，请 <a href="https://github.com/BreakDimbo/zh-blog-mirrors/issues/new?title=Removal%20request">提交移除请求</a>。</p>
+<p><span class="mark">zh-blog-mirrors</span> · <a href="../">返回文库首页</a> · <a href="https://github.com/BreakDimbo/zh-blog-mirrors">GitHub</a></p>
+</div>
+</footer>
+</div>
+</body>
+</html>
