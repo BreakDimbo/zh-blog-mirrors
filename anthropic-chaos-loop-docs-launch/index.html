@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>用「混沌循环」加固 Claude Docs 上线：官方文章导读</title>
+<meta name="description" content="Vivek Nair 在 claude.dev 的官方文章《Using a &quot;chaos loop&quot; to harden the Claude Docs launch》独立中文导读：上线前两周，让 Claude 在预发布环境里持续压测、诊断、修复服务；配上可追溯的遥测与 Rust、少依赖的技术选择。各项上线数字、推理费用均为原文自报。">
+<meta property="og:title" content="用「混沌循环」加固 Claude Docs 上线：官方文章导读">
+<meta property="og:description" content="独立中文导读：让 Claude 连续两周在预发布环境里设法弄垮服务并修好它。只用短引，不是全文翻译。">
+<meta property="og:image" content="images/cover.webp">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600&family=Cormorant+Garamond:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/article.css"><script defer src="../assets/article.js"></script>
+
+<!-- zbm-nav:head --><link rel="stylesheet" href="../assets/nav.css"><script defer src="../assets/nav.js"></script><!-- /zbm-nav:head -->
+<!-- re:head --><script>(function(d){var r=d.documentElement,q=location.search,on=/[?&]re=on\b/.test(q),off=/[?&]re=off\b/.test(q);if(!off)on=true;try{var t=localStorage.getItem("zbm-theme");if(t==="light"||t==="dark")r.setAttribute("data-theme",t);localStorage.removeItem("zbm-re");if(/[?&]re=on\b/.test(q))localStorage.removeItem("zbm-re2");else if(off)localStorage.setItem("zbm-re2","off");else on=localStorage.getItem("zbm-re2")!=="off"}catch(e){}if(!("noModule" in d.createElement("script")))on=false;r.setAttribute("data-re",on?"on":"off");if(!on)return;var b="../assets/reading-effect/",l=d.createElement("link");l.rel="stylesheet";l.setAttribute("blocking","render");l.href=b+"reading-effect.css";d.head.appendChild(l);var m=d.createElement("script");m.type="module";m.src=b+"reading-effect.js";d.head.appendChild(m);r.classList.add("re-js");setTimeout(function(){if(!r.classList.contains("re-ready"))r.classList.remove("re-js")},8000)})(document)</script><!-- /re:head -->
+</head>
+<body class="za">
+<!-- zbm-nav --><a class="zbm-nav" data-zbm-nav href="../" aria-label="返回录像带书店首页"><span class="zbm-arrow" aria-hidden="true">←</span><span>录像带书店</span></a><!-- /zbm-nav -->
+<!-- za:article v1 -->
+<div class="za-page">
+<header class="za-head">
+<p class="za-kicker" data-za-gen><span>导读</span><time datetime="2026-12-15">2026.12.15</time></p>
+<h1 class="za-title">用「混沌循环」加固 Claude Docs 上线：官方文章导读</h1>
+<p class="za-sub" lang="en" data-za-gen>Using a &quot;chaos loop&quot; to harden the Claude Docs launch · 独立中文导读</p>
+<p class="za-meta" data-za-gen><span>来源 · claude.dev Blog · Vivek Nair / Anthropic</span><span>收录 · 2026-12-15</span><span><a href="https://claude.dev/blog/chaos-loop-claude-docs-launch/" rel="noopener">查看原文 ↗</a></span></p>
+<!-- za:origin --><div class="za-origin">
+
+<p class="source">原作者：Vivek Nair，发布方 Anthropic，发表于 <a href="https://claude.dev/blog/chaos-loop-claude-docs-launch/">claude.dev Blog</a>（栏目 Engineering），原文标注日期 2026-11-17。本页是独立中文导读，只用短引，不是全文翻译。文章、配图与设计版权归 Anthropic 或其许可方所有；本页未转载原图与官方分享图，封面为本站制作的字标。如需删除，请<a href="https://github.com/BreakDimbo/zh-blog-mirrors/issues/new?title=Removal%20request">提交移除请求</a>。</p>
+<img class="cover" src="images/cover.webp" alt="字标封面：用「混沌循环」加固 Claude Docs 上线" width="1200" height="630"></div><!-- /za:origin -->
+</header>
+<div class="za-layout"><aside class="za-toc" data-za-gen hidden></aside>
+<!-- za:content --><main class="za-content">
+<p>Claude Docs 是一款文档编辑器，你、你的队友和 Claude 可以在同一份文档里一起工作：任何地方的 Claude 会话，无论是聊天还是 Claude Code，都能打开同一份文档，在你旁边实时阅读、写作和评论。Docs 于 2026 年 9 月 16 日发布。这篇文章讲的是支撑它的那套服务。</p>
+
+<p>作者回忆，公开前三周，Docs 还只是跑在单台节点上的概念验证，Anthropic 内部几千人在用。团队赶着一个雄心勃勃的上线日期，自己的估算是头几天就会出现数以百万计的文档。结果是：9 月 16 日上线，到 9 月 22 日，人们创建了超过 460 万份文档；在 20 亿次请求中只出现 60 次服务器错误，而且从未需要回滚。整个 Docs 服务跑在大约 50 个内存优化型 pod 上。</p>
+
+<p>作者把结果归到两个决定：</p>
+<ul>
+<li><strong>按上线规模运行的混沌循环。</strong>团队在预发布环境里搭了一个测试框架，让 Claude 连续两周不停地设法弄垮服务。它给基础设施的每个部分加压，并修好任何倒下的地方。</li>
+<li><strong>让服务对 Claude 更可读。</strong>只有系统每一轮都能给出准确的遥测，Claude 才能有效地闭环修复。团队很早就决定避开那些以代码不易控制的方式使用内存或 CPU 的运行时（例如带垃圾回收的运行时）。这样，当某个遥测信号看起来不对时，Claude 能容易地追溯到一个缺陷或某项具体的设计决定。</li>
+</ul>
+<p>作者坦言，这之所以行得通，是因为前沿模型近来进步很大（他用的是一个内部研究模型，大致相当于 Claude Fable 5.2）。按他的经验，这些模型现在能在这样的运行里连续几周守住同一个目标，这帮助团队在紧张的时间里达到上线规模。</p>
+
+<h2>混沌循环</h2>
+<p>几千名内部用户在一台机器上的表现，说明不了服务能否扛住上线，而团队显然也没有上线流量可以拿来测试。为了有真实证据来决定能以多快速度推出，作者在 9 月 4 日，也就是上线前约两周，让 Claude 驱动一个镜像生产环境的预发布集群，每天处理超过一百万份合成文档，并故意破坏核心组件。然后，他说，自己就让它一直跑着。</p>
+<p>设置并不复杂。这个循环是一个一直开着的 Claude Code 会话：选一个场景，运行测试框架，读遥测，提出修复，发布到预发布环境，再重复。这个会话充当协调者，把大部分工作交给子智能体。在最忙的一周，通常同时有约 11 个子智能体在跑，峰值达到 30 个。协调者还通过 Slack MCP 与 Anthropic 内部版本的 Claude Tag 对话，向扩展过类似服务的其他基础设施团队取经；那些团队的智能体检查了这边的扩展方案，看有没有他们已经踩过的坑。</p>
+<p>作者说，有趣的部分是挑选那些他认为近乎偏执的场景：</p>
+<ul>
+<li>一天内新建 1000 万份文档</li>
+<li>2.2 万个实时连接同时重连</li>
+<li>一份热门文档有数百名观看者，服务器在它仍在加载文档时被杀掉，同时数据库停顿</li>
+</ul>
+<p>每一轮都一样。测试框架选一个功能，比如文档创建，把创建量推到饱和。Claude 通过 Datadog MCP 读取遥测，带回一份简短的选项菜单和一条建议。如果建议容易撤销，Claude 就写好改动、部署到预发布环境并重跑测试。服务执行的每个操作都有遥测：比如每条数据库查询都报告它的名字，以及它扫描了多少行、返回了多少行，这样 Claude 就能发现糟糕的查询并重写它。</p>
+<p>原文图 1 画的是循环的一轮，其中有两处决定由人来做。</p>
+<p>循环开始前，作者告诉 Claude 哪些决定需要他批准：基本上是任何难以撤销的事，比如改数据库模式或键布局，或改变文档的存储与物化方式。遇到这类情况，Claude 会停下来问他，通常带着一条他最后会批准的建议。模式变更是他希望被咨询的典型情形：通常有几种合理答案，而掉头往往很痛苦。</p>
+<p>整个测试过程中，Claude 必须遵守两条不变量：</p>
+<ol>
+<li>文档必须几乎瞬间打开（即使是历史很长的文档）</li>
+<li>一旦服务器确认了一次编辑，测试必须表明这次编辑仍然存在</li>
+</ol>
+
+<h2>让服务对 Claude 可读</h2>
+<p>作者提到同事 Felix Rieseberg 写过一篇关于如何对模型更有野心的教程，核心想法是提高向 Claude 提问的「高度」：要你想要的结果，而不是单个任务。于是，与其让 Claude 修一个个崩溃，不如让它让你的应用不再崩溃。作者说自家应用还没有完全做到，但这是他们取得实际进展的方式。要以这个高度工作，就得把代码布置好，让 Claude 能自己拉取崩溃报告，并运行一个能复现每个崩溃、检查修复的测试框架。书店里已有这篇教程的<a href="../felix-ambitious/">中文版本</a>。</p>
+<p>对他们来说，想要的结果是一个能扛住上线的服务。为此，他们做了两件事，尽量让服务对 Claude 可读：一个诊断循环，以及可读的技术选择。</p>
+
+<h3>诊断循环</h3>
+<p>每一轮，Claude 读遥测，并补上它认为缺少的部分。手写遥测很繁琐，所以过去大多数遥测往往是在出了事之后才加的；现在 Claude 边做边写。</p>
+<p>内存是最好的例子。测试框架运行早期，一份大文档在它的 pod 上占用了约 3 GB。Claude 第一次尝试修复，是缩小其中一个缓存，让服务器更早淘汰文档。下一轮测试显示，内存其实在某个依赖内部的另一个缓存里，于是 Claude 撤掉了那次改动。随后它用更细粒度的内存剖析不断缩小范围，最终发现每一次按键都会把文档复制进好几种不同的数据结构，每次多出几 MB。Claude 把这些结构改成写时复制，让它们共享同一个引用，而不是各自保存一份副本。</p>
+<p>经过大约三天的迭代，那份文档的占用最高降到约 180 MB，团队对上线所需资源的估计，也从 500 多个内存优化型 pod 降到约 50 个。</p>
+<p>原文图 2 画的是这个诊断循环。</p>
+
+<h3>可读的技术选择</h3>
+<p>团队对服务的运行时和依赖很挑剔：他们希望 Claude 测到的任何一个数字，都能追溯到自己写的代码。原因是模型在信号干净时最擅长爬山式改进；他们预计垃圾回收器会带来噪声，因为内存和延迟会随回收器的节奏变化。</p>
+<p>两项选择帮助最大：</p>
+<ol>
+<li><strong>用 Rust 写服务。</strong>没有垃圾回收器，一份文档的全部内存都在他们自己定义的结构里，所以内存增长时，Claude 能指出是哪一个结构导致的，改掉它，再看下一轮内存是否下降。作者说明，Anthropic 也有很好的 Go 工具链，他们并没有把两种语言拿来对比，所以这只是他们使用 Rust 的经验。他从过去用 Go 的经历出发，欣赏的是几乎不必操心代码用完之后内存是否还留着。</li>
+<li><strong>把依赖减到最少。</strong>每个库都会带来不是自己写的、不易说清的数据结构。少数确实需要的库，他们把代码纳入自己的仓库，以便自己阅读和测量。</li>
+</ol>
+<p>Rust 对人来说难写，几年前这会是选型时的重要顾虑。作者说，Claude 写 Rust 和大多数其他语言都没问题，所以这一点现在没那么重要了。</p>
+<p>原文图 3 对照了两条路径：所选的路径让内存能被自己的代码解释；避开的路径（垃圾回收和不是自己写的库）会带来说不清的内存和更嘈杂的信号。图中注明，避开后者是一种押注，而不是一次试验。</p>
+
+<h2>上线那一周</h2>
+<p>服务在上线规模下站住了。第一个一百万份文档大约在 30 小时内出现，到 9 月 22 日已超过 460 万份。团队在 9 月把生产环境发布了 629 次，一次也没有回滚。</p>
+<p>作者说，上线那一周有种奇怪的熟悉感。Claude 很擅长想象服务可能失败的方式，在上线前就为其中大多数做好了准备。他们在预发布环境演练过的十个场景里，有七个真的在生产环境发生了。那时测试框架已经让预发布环境经历了其中大部分情况，Claude 把修复放在运行时开关后面发布。基础设施的某一部分承压时，通常只要拨一下开关。</p>
+
+<h2>为什么现在才行</h2>
+<p>作者说，几个月前这大概还行不通。旧模型通过 MCP 服务器读遥测没有问题，但在长循环里跑到第十或第二十轮时，它们会开始忘记在优化什么，他就得重申目标。其他 Anthropic 员工把这称为「目标漂移」。书店里<a href="../anthropic-claude-code-verification/">关于验证的那篇导读</a>也谈到，长任务里要靠可运行的检查把智能体拉回正轨。</p>
+<p>较新的前沿模型是为长时间运行的工作而造的。Claude 在多次压缩上下文之后仍守住了所有不变量，作者一次也没有重述过。</p>
+<p>作者还提到，这样做的不止他们一家：Vercel 用一个与此很相似的、有人监督的智能体循环，让 Turborepo 最高提速 96%。</p>
+
+<h2>花了多少</h2>
+<p>按 Claude Fable 5.2 的 API 标价（截至 2026 年 11 月），从 8 月底到上线当天，作者用了大约 12.5 万美元的推理。他估计，几年前这种规模的工作大概需要一个工程师团队做六个月左右。大部分花费用于读遥测、写方案、生成修复和评审代码。</p>
+<p>关于成本，他补充了两点：一是这次上线特别庞大，相当一部分钱花在只有这种规模才需要的基础设施上，而理解这些基础设施也需要更多推理；二是他在摸索流程时也烧掉了很多 token，循环在他试验设置时不停地跑，以现在的认识，他认为大约一半的花费可以省下来。</p>
+
+<h2>自己试一试</h2>
+<p>作者认为，这对小得多的服务同样适用，而且应该便宜得多。为了估个数，他给一套经典的小团队配置（几台规模适中的 Kubernetes 节点和一个 Postgres 实例）算了价，再逐一看过 8 月底到上线当天落地的改动，去掉这种配置不需要的工作：与其他内部服务的对接、与扩展工作混在一起的客户端和产品工作、跨多个 pod 运行，以及细粒度限流。剩下的改动约占三分之一。把花费按这个比例缩小，再去掉摸索流程时犯的错，他估计这样一场为期两周的冲刺，按同样标价大约在 3000 到 1 万美元之间；他自己也注明没有实际跑过，所以只是一个粗略的感觉。</p>
+<p>下面的步骤假定由一名工程师配合 Claude Code、一个预发布环境和一个可观测性服务商来做。协调者加子智能体有助于加快进程，但如果它们每小时烧掉的 token 太多，退回单个智能体也应该相当好用。作者建议：</p>
+<ol>
+<li>让 Claude 能访问你的遥测。大多数可观测性服务商都有 Claude 可用的 MCP 服务器。</li>
+<li>让 Claude 写一个压测脚本，用十倍于真实流量的负载打预发布环境里的服务副本，并故意搞破坏。杀掉一个实例、让数据库停顿、在流量高峰中部署，都是不错的起点。然后让 Claude 持续修好任何倒下的地方。</li>
+<li>选技术栈时，偏向 Claude 最容易测量的方案。对他们来说，就是 Rust 和尽量少的依赖。</li>
+<li>开始前，写下你最重要的技术不变量，交给 Claude。</li>
+<li>对难以撤销的事，让 Claude 停下来，给你几个选项和一条明确的建议。</li>
+</ol>
+<p>文末，作者感谢 Docs 团队在同样三周里落地了数千个编辑器修复，也感谢平台和存储团队搭建了这一切所依托的基础。</p>
+
+<p>以下均为原文自报：上线后的文档数、请求数、服务器错误数、pod 数量与发布次数；子智能体内存占用与 pod 估算的变化；内存占用从约 3 GB 降到约 180 MB；约 12.5 万美元的推理费用、「一半可以省下」的判断，以及小团队场景 3000 到 1 万美元的估算（作者本人注明未实际运行）；「几年前需要一个团队约六个月」的估计；Vercel 让 Turborepo 最高提速 96% 的说法。</p>
+<p>署名：Vivek Nair / Anthropic。原文：<a href="https://claude.dev/blog/chaos-loop-claude-docs-launch/">https://claude.dev/blog/chaos-loop-claude-docs-launch/</a>。如需删除，请<a href="https://github.com/BreakDimbo/zh-blog-mirrors/issues/new?title=Removal%20request">提交移除请求</a>。</p>
+</main><!-- /za:content -->
+</div>
+<footer class="za-foot">
+<!-- za:foot --><div class="za-foot-orig"><p>非官方中文导读，仅供阅读学习；原文、配图与设计版权归 Anthropic 或其许可方所有。原文：<a href="https://claude.dev/blog/chaos-loop-claude-docs-launch/">claude.dev/blog/chaos-loop-claude-docs-launch</a>。如需删除，请<a href="https://github.com/BreakDimbo/zh-blog-mirrors/issues/new?title=Removal%20request">提交移除请求</a>。</p></div><!-- /za:foot -->
+<div class="za-foot-std" data-za-gen>
+<p>非官方中文镜像 / 翻译 / 评述，仅供阅读学习；原文与配图版权归原作者及权利人所有。原文：<a href="https://claude.dev/blog/chaos-loop-claude-docs-launch/" rel="noopener">claude.dev/blog/chaos-loop-claude-docs-launch/</a>。如需删除，请 <a href="https://github.com/BreakDimbo/zh-blog-mirrors/issues/new?title=Removal%20request">提交移除请求</a>。</p>
+<p><span class="mark">zh-blog-mirrors</span> · <a href="../">返回文库首页</a> · <a href="https://github.com/BreakDimbo/zh-blog-mirrors">GitHub</a></p>
+</div>
+</footer>
+</div>
+</body>
+</html>

@@ -2977,5 +2977,20 @@
     "summary": "先找出真正的意图，再毫不留情地简化，并证明结果更好",
     "kind": "提示词",
     "by": "gabriel @gabriel1"
+  },
+  {
+    "slug": "anthropic-chaos-loop-docs-launch",
+    "title": "用「混沌循环」加固 Claude Docs 上线：官方文章导读",
+    "desc": "Vivek Nair 在 claude.dev 的官方文章《Using a \"chaos loop\" to harden the Claude Docs launch》独立中文导读：上线前两周，让 Claude 在预发布环境里持续压测、诊断并修复 Docs 服务；配上可追溯的遥测，以及 Rust、少依赖的技术选择。上线前让 Claude 连续两周设法弄垮服务，难撤销的改动交人决定。各项上线数字与推理费用均为原文自报。",
+    "description": "让 Claude 连续两周在预发布环境里设法弄垮服务并修好它：claude.dev 官方文章《Using a \"chaos loop\" to harden the Claude Docs launch》独立中文导读。",
+    "source": "claude.dev Blog · Vivek Nair / Anthropic",
+    "date": "2026-12-15",
+    "type": "导读",
+    "subtitle": "Using a \"chaos loop\" to harden the Claude Docs launch · 独立中文导读",
+    "original_url": "https://claude.dev/blog/chaos-loop-claude-docs-launch/",
+    "spine": "混沌循环",
+    "summary": "让 Claude 连续两周设法弄垮服务并修好它，难撤销的改动交给人",
+    "kind": "长文",
+    "by": "Vivek Nair"
   }
 ]
