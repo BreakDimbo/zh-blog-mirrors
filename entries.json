@@ -1,5 +1,20 @@
 [
   {
+    "slug": "openaidevs-gpt-6-3-astra-community-builds",
+    "title": "GPT-6.3 Astra：社区作品集（OpenAI Developers）",
+    "desc": "OpenAI Developers（@OpenAIDevs）于 2026-12-15 09:11（新加坡时间，UTC+8）在 X 发布长文《GPT-6.3 Astra: Community Builds》，汇集社区用 GPT-6.3 Astra 做出的 21 个作品：Blender / Unreal 科幻追逐、three.js 浏览器环球飞行模拟、一镜到底穿过烟花、纯代码 F1 赛车、鲸鱼跃出水面、一条提示词加 24 小时持续模式做出的赛车游戏、圣家堂 144 年建造史 3D 延时、4093 字节的从轨道到街面演示程序、出租车窗外车辆识别、板式网球影子陪练、吉他音符三维标注、仿真机器人用工具扫拢 50 个方块、ESP32 借 Wi-Fi 信号检测运动、多层电路板布线与口袋电脑减层、免疫细胞信号模拟、机器人显微胶片扫描仪，以及破解 1840 年代萨克森外交密码。本页为独立中文导读，每个作品附作者 @账号与原帖链接，只用短引；原文所附视频与图片未收录，封面为本站制作的字标。各作品的制作时长、规模与效果描述均为原文自报。本页持续更新。",
+    "description": "从科幻追逐到破解 1840 年代外交密码：OpenAI Developers 汇集的 21 个 GPT-6.3 Astra 社区作品，独立中文导读，附每位作者的原帖链接。持续更新。",
+    "source": "OpenAI Developers @OpenAIDevs · X 长文",
+    "date": "2026-12-15",
+    "type": "导读",
+    "subtitle": "GPT-6.3 Astra: Community Builds · 独立中文导读",
+    "original_url": "https://x.com/OpenAIDevs/status/2132644775132020982",
+    "spine": "Astra 社区作品集",
+    "summary": "21 个社区用 GPT-6.3 Astra 做出的作品，附原帖链接",
+    "kind": "演示",
+    "by": "OpenAI Developers"
+  },
+  {
     "slug": "slash1sol-astra-motion-studio",
     "title": "GPT-6.3 Astra：如何把它变成一间动态设计工作室（完整课程）（slash1s）",
     "desc": "slash1s（@slash1sol）于 2026-12-14 02:55（新加坡时间，UTC+8）在 X 发布长文《GPT-6.3 Astra: How to Turn It Into a Motion Studio (Full Course)》。以 OpenAI GPT-6.3 Astra 发布片为线索：Astra 不生成视频，而是写出画出每一帧的代码（HTML + HeyGen 开源框架 HyperFrames）；讲清技术栈、四种接入方式、10 分钟首次渲染、建立自己的动作库、像导演一样先要创意、让模型自查渲染、用持续模式设期限，附 10 条提示词与一个晚上的上手计划。作者本人长文全文中译并附英文原文。封面与配图为作者原作与软件界面截图，不是真人照片；原文所附视频未收录。文中制作时长、token 用量、组件与星标数量及效果描述均为原文自报。",

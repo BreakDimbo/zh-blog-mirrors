@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPT-6.3 Astra：社区作品集（OpenAI Developers）</title>
+<meta name="description" content="OpenAI Developers 在 X 发布的长文《GPT-6.3 Astra: Community Builds》独立中文导读：21 个社区用 GPT-6.3 Astra 做出的作品，从科幻追逐、飞行模拟、纯代码 F1 到电路板布线、机器人任务和破解 1840 年代外交密码，每个作品附作者账号与原帖链接。持续更新。">
+<meta property="og:title" content="GPT-6.3 Astra：社区作品集（OpenAI Developers）">
+<meta property="og:description" content="21 个社区用 GPT-6.3 Astra 做出的作品，独立中文导读，附原帖链接。持续更新。">
+<meta property="og:image" content="images/cover.webp">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600&family=Cormorant+Garamond:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/article.css"><script defer src="../assets/article.js"></script>
+<style data-za-legacy>
+/* page-specific components kept from the original page */
+.cb-status{display:inline-flex;align-items:center;gap:.55em;margin:0 0 1.4em;padding:.38em .95em;border:1px solid var(--rule,#d9d3c9);border-radius:999px;font-size:.86em;letter-spacing:.02em;color:var(--mute,#76716a)}
+.cb-status::before{content:"";width:.5em;height:.5em;border-radius:50%;background:#8a6d3b;box-shadow:0 0 0 3px rgba(138,109,59,.16)}
+.cb-list{list-style:none;margin:0 0 2.2em;padding:0;display:grid;gap:0}
+.cb-item{padding:1.25em 0 1.3em;border-top:1px solid var(--rule,#d9d3c9)}
+.cb-item:last-child{border-bottom:1px solid var(--rule,#d9d3c9)}
+.cb-item h3{margin:0 0 .35em;font-size:1.12em;line-height:1.55;font-weight:600}
+.cb-n{display:inline-block;min-width:2.1em;margin-right:.35em;font:italic 500 .95em/1 "Cormorant Garamond",Georgia,serif;color:#8a6d3b;letter-spacing:.04em}
+.cb-by{margin:0 0 .45em;font-size:.9em;color:var(--mute,#76716a)}
+.cb-item p:last-child{margin-bottom:0}
+.cb-lead{color:var(--mute,#76716a)}
+.cb-log{list-style:none;margin:0;padding:0 0 0 1.1em;border-left:1px solid var(--rule,#d9d3c9)}
+.cb-log li{position:relative;margin:0 0 .9em;padding:0}
+.cb-log li::before{content:"";position:absolute;left:calc(-1.1em - 4px);top:.65em;width:7px;height:7px;border-radius:50%;background:#8a6d3b}
+.cb-log time{font-family:"Cormorant Garamond",Georgia,serif;letter-spacing:.03em;margin-right:.6em}
+</style>
+<!-- zbm-nav:head --><link rel="stylesheet" href="../assets/nav.css"><script defer src="../assets/nav.js"></script><!-- /zbm-nav:head -->
+<!-- re:head --><script>(function(d){var r=d.documentElement,q=location.search,on=/[?&]re=on\b/.test(q),off=/[?&]re=off\b/.test(q);if(!off)on=true;try{var t=localStorage.getItem("zbm-theme");if(t==="light"||t==="dark")r.setAttribute("data-theme",t);localStorage.removeItem("zbm-re");if(/[?&]re=on\b/.test(q))localStorage.removeItem("zbm-re2");else if(off)localStorage.setItem("zbm-re2","off");else on=localStorage.getItem("zbm-re2")!=="off"}catch(e){}if(!("noModule" in d.createElement("script")))on=false;r.setAttribute("data-re",on?"on":"off");if(!on)return;var b="../assets/reading-effect/",l=d.createElement("link");l.rel="stylesheet";l.setAttribute("blocking","render");l.href=b+"reading-effect.css";d.head.appendChild(l);var m=d.createElement("script");m.type="module";m.src=b+"reading-effect.js";d.head.appendChild(m);r.classList.add("re-js");setTimeout(function(){if(!r.classList.contains("re-ready"))r.classList.remove("re-js")},8000)})(document)</script><!-- /re:head -->
+</head>
+<body class="za">
+<!-- zbm-nav --><a class="zbm-nav" data-zbm-nav href="../" aria-label="返回录像带书店首页"><span class="zbm-arrow" aria-hidden="true">←</span><span>录像带书店</span></a><!-- /zbm-nav -->
+<!-- za:article v1 -->
+<div class="za-page">
+<header class="za-head">
+<p class="za-kicker" data-za-gen><span>导读</span><time datetime="2026-12-15">2026.12.15</time></p>
+<h1 class="za-title">GPT-6.3 Astra：社区作品集（OpenAI Developers）</h1>
+<p class="za-sub" lang="en" data-za-gen>GPT-6.3 Astra: Community Builds · 独立中文导读</p>
+<p class="za-meta" data-za-gen><span>来源 · OpenAI Developers @OpenAIDevs · X 长文</span><span>收录 · 2026-12-15</span><span><a href="https://x.com/OpenAIDevs/status/2132644775132020982" rel="noopener">查看原文 ↗</a></span></p>
+<!-- za:origin --><div class="za-origin"><p class="source">发布方：OpenAI Developers（@OpenAIDevs），发表于 <a href="https://x.com/OpenAIDevs/status/2132644775132020982">X 长文</a>。原文：<a href="https://x.com/OpenAIDevs/status/2132644775132020982">https://x.com/OpenAIDevs/status/2132644775132020982</a>。本页是独立中文导读，只用短引，不是全文翻译；原文版权归 OpenAI 所有，各作品版权归各自作者。封面为本站制作的字标。如需删除，请<a href="https://github.com/BreakDimbo/zh-blog-mirrors/issues/new?title=Removal%20request">提交移除请求</a>。</p></div><!-- /za:origin -->
+</header>
+<div class="za-layout"><aside class="za-toc" data-za-gen hidden></aside>
+<!-- za:content --><main class="za-content">
+<!-- cb:status --><p class="cb-status" id="last-checked"><span>持续更新中 · 最近核对 <time datetime="2026-12-15T13:49+08:00">2026-12-15 13:49</time>（新加坡时间）</span></p><!-- /cb:status -->
+
+<div class="related-guide"><strong>一句话：</strong>OpenAI Developers 把社区用 GPT-6.3 Astra 做出的 21 个作品排成一篇长文，每个作品配一句介绍和原作者的帖子。作品从电影感的三维镜头、浏览器里的飞行模拟、赛车游戏，一直到电路板布线、机器人任务、显微胶片扫描和破解 1840 年代的外交密码。</div>
+
+<figure>
+<img class="cover" src="images/cover.webp" width="1600" height="640" alt="字标封面：左侧大号数字 21 与斜体 Community Builds，右侧标题「GPT-6.3 Astra 社区作品集」，下方一排小点代表 21 个社区作品。">
+<figcaption>字标封面（本站制作）。</figcaption>
+</figure>
+
+<p>长文开头说：「GPT-6.3 Astra is better at understanding what you want it to do, from writing code to designing an interface.」接着列出社区用它做出来的东西。本站此前收过 OpenAI 官方文档<a href="../openai-gpt-6-3-astra-guide/">《使用 GPT-6.3 Astra》导读</a>，以及歸藏的<a href="../op7418-astra-playbook/">《藏师傅的 6.3 Astra 玩法和提示词大全》</a>、slash1s 的<a href="../slash1sol-astra-motion-studio/">《GPT-6.3 Astra：如何把它变成一间动态设计工作室》</a>。其中好几位作者也提到了文档里的「持续模式」：模型连续运行十几到二十多个小时，自己推进一个大项目。</p>
+
+<h2>影像、三维场景与游戏</h2>
+<p class="cb-lead">从游戏引擎、Blender 到纯代码，社区用 Astra 做电影感镜头、飞行模拟、建筑延时和游戏。</p>
+<ol class="cb-list">
+<li class="cb-item" id="build-01" data-post-id="2132349886591013282" data-handle="kevin_t_ngo">
+<h3><span class="cb-n">01</span>屋顶上方的科幻追逐</h3>
+<p class="cb-by">作者 <a href="https://x.com/kevin_t_ngo" rel="noopener">@kevin_t_ngo</a> · <a href="https://x.com/kevin_t_ngo/status/2132349886591013282" rel="noopener">原帖 ↗</a></p>
+<p>作者说这是用 GPT 6.3 Astra 加上 Unreal、Blender 和 fal 在一天内完成的电影感技术演示，用的是真实的游戏资产。（原文提到 @UnrealEngine、@Blender 与 @fal）</p>
+</li>
+<li class="cb-item" id="build-02" data-post-id="2132050455282974891" data-handle="gofelixpy">
+<h3><span class="cb-n">02</span>用 @threejs 做的飞行模拟器，在浏览器里环游世界</h3>
+<p class="cb-by">作者 <a href="https://x.com/gofelixpy" rel="noopener">@gofelixpy</a> · <a href="https://x.com/gofelixpy/status/2132050455282974891" rel="noopener">原帖 ↗</a></p>
+<p>作者在更早的一条帖子里说，这是用 three.js 做的全球飞行模拟器，并让 Astra 在持续模式下一直做到「电影级真实感」。后来他说模型已连续运行超过 28 小时，夜里自己加了程序化生成的建筑，还建了几处地标，完成度约九成；为了不给它依赖的免费公共服务增加负担，他打算公开源码供学习，而不是托管在线演示。</p>
+</li>
+<li class="cb-item" id="build-03" data-post-id="2132090662145470798" data-handle="mizugame_22">
+<h3><span class="cb-n">03</span>一镜到底、10 秒穿过一朵烟花</h3>
+<p class="cb-by">作者 <a href="https://x.com/mizugame_22" rel="noopener">@mizugame_22</a> · <a href="https://x.com/mizugame_22/status/2132090662145470798" rel="noopener">原帖 ↗</a></p>
+<p>作者请 Astra 用 Blender 做一段无人机穿过烟花绽放的画面：10 秒、一台摄像机、一镜到底，不用视频生成模型，连声音也全部出自 6.3。</p>
+</li>
+<li class="cb-item" id="build-04" data-post-id="2131865004224000268" data-handle="lucent0x">
+<h3><span class="cb-n">04</span>每一帧都由代码生成的 F1 赛车</h3>
+<p class="cb-by">作者 <a href="https://x.com/lucent0x" rel="noopener">@lucent0x</a> · <a href="https://x.com/lucent0x/status/2131865004224000268" rel="noopener">原帖 ↗</a></p>
+<p>作者称整场 F1 比赛「全部是代码」，认为 6.3 Astra 把代码生成视频带到了新的水平，并说完整工作流在后续帖子里。</p>
+</li>
+<li class="cb-item" id="build-05" data-post-id="2132311506851405966" data-handle="EHuanglu">
+<h3><span class="cb-n">05</span>海洋模拟里的鲸鱼跃出水面</h3>
+<p class="cb-by">作者 <a href="https://x.com/EHuanglu" rel="noopener">@EHuanglu</a> · <a href="https://x.com/EHuanglu/status/2132311506851405966" rel="noopener">原帖 ↗</a></p>
+<p>作者说这段是 GPT Astra 6.3 在 Blender 里用 15 分钟做出来的。</p>
+</li>
+<li class="cb-item" id="build-06" data-post-id="2131468244158726622" data-handle="skirano">
+<h3><span class="cb-n">06</span>一条提示词，加上持续模式下的 24 小时，做出的赛车游戏</h3>
+<p class="cb-by">作者 <a href="https://x.com/skirano" rel="noopener">@skirano</a> · <a href="https://x.com/skirano/status/2131468244158726622" rel="noopener">原帖 ↗</a></p>
+<p>作者说这款游戏是用一条提示词、在持续模式下花 24 小时做出来的；他称 6.3 好到「几乎可以叫 GPT-7」，既是大语言模型，也是一个能原生理解音频和视频的世界模型。</p>
+</li>
+<li class="cb-item" id="build-07" data-post-id="2132175187894555069" data-handle="dhruvalgolakiya">
+<h3><span class="cb-n">07</span>从灰色的 3D 模型，到云层之上的科幻世界</h3>
+<p class="cb-by">作者 <a href="https://x.com/dhruvalgolakiya" rel="noopener">@dhruvalgolakiya</a> · <a href="https://x.com/dhruvalgolakiya/status/2132175187894555069" rel="noopener">原帖 ↗</a></p>
+<p>作者说 Astra 6.3 加 Blender 和 fal 的效果「越来越好」，这个场景的第一版用 6.3 花了 2 小时；他在回复里提到只用了一段参考视频。</p>
+</li>
+<li class="cb-item" id="build-08" data-post-id="2131793126889271687" data-handle="LexnLin">
+<h3><span class="cb-n">08</span>40 秒里，从积雪的山峰飞到热带海滩</h3>
+<p class="cb-by">作者 <a href="https://x.com/LexnLin" rel="noopener">@LexnLin</a> · <a href="https://x.com/LexnLin/status/2131793126889271687" rel="noopener">原帖 ↗</a></p>
+<p>作者说 6.3 做 3D「非常强」，请大家看细节；他在自己的后续帖里注明「全部是代码，Python/GLSL」。</p>
+</li>
+<li class="cb-item" id="build-09" data-post-id="2131877531280347304" data-handle="krishnerkar">
+<h3><span class="cb-n">09</span>圣家堂 144 年建造历程的 3D 延时重现</h3>
+<p class="cb-by">作者 <a href="https://x.com/krishnerkar" rel="noopener">@krishnerkar</a> · <a href="https://x.com/krishnerkar/status/2131877531280347304" rel="noopener">原帖 ↗</a></p>
+<p>作者给了 6.3 Astra 一条提示词，要它重现圣家堂 144 年建造史的电影感延时。他说模型在约 20 小时里查找历史档案、图片、图纸和卫星影像，在 Blender 里把整个模型建得非常细致。</p>
+</li>
+<li class="cb-item" id="build-10" data-post-id="2132522505122508988" data-handle="dhvanil">
+<h3><span class="cb-n">10</span>设计师把自己绘画机器人的 CAD 模型和运动数据做成了一部短片</h3>
+<p class="cb-by">作者 <a href="https://x.com/dhvanil" rel="noopener">@dhvanil</a> · <a href="https://x.com/dhvanil/status/2132522505122508988" rel="noopener">原帖 ↗</a></p>
+<p>作者说模拟和数字孪生部分在 Blender 里完成，音频经 Glif MCP 制作；他喜欢 AI 智能体能直接拿 CAD 模型、运动学数据和 100 Hz 的轨迹，生成讲这套装置本身的 3D 讲解片。</p>
+</li>
+</ol>
+
+<h2>小体积演示程序</h2>
+<p class="cb-lead">塞进几 KB 的演示程序。</p>
+<ol class="cb-list">
+<li class="cb-item" id="build-11" data-post-id="2131509568417284606" data-handle="janekm">
+<h3><span class="cb-n">11</span>4093 字节的程序，带你从轨道降到街面，还配了立体声配乐</h3>
+<p class="cb-by">作者 <a href="https://x.com/janekm" rel="noopener">@janekm</a> · <a href="https://x.com/janekm/status/2131509568417284606" rel="noopener">原帖 ↗</a></p>
+<p>作者称之为 Astra 6.3 又一个「离谱的 4KiB 演示」，并附上 demobench.janekm.com。</p>
+</li>
+</ol>
+
+<h2>看懂视频与声音</h2>
+<p class="cb-lead">让 Astra 分析视频里的车辆、动作，或从录音里找出音符。</p>
+<ol class="cb-list">
+<li class="cb-item" id="build-12" data-post-id="2132273031494197470" data-handle="gavinpurcell">
+<h3><span class="cb-n">12</span>出租车视频的作者，给路过的车标出了品牌、型号和估价</h3>
+<p class="cb-by">作者 <a href="https://x.com/gavinpurcell" rel="noopener">@gavinpurcell</a> · <a href="https://x.com/gavinpurcell/status/2132273031494197470" rel="noopener">原帖 ↗</a></p>
+<p>作者说从机场坐出租车无聊，就让 6.3 Astra 给出路过车辆的品牌、型号和 Kelly Blue Book 估价。</p>
+</li>
+<li class="cb-item" id="build-13" data-post-id="2131806638306734255" data-handle="gherget">
+<h3><span class="cb-n">13</span>板式网球回合中，一个影子选手示范该往哪里移动</h3>
+<p class="cb-by">作者 <a href="https://x.com/gherget" rel="noopener">@gherget</a> · <a href="https://x.com/gherget/status/2131806638306734255" rel="noopener">原帖 ↗</a></p>
+<p>作者把 6.3 Astra 当成新教练，给它的指令是：分析我的板式网球比赛，用一个影子示范我本该怎样移动。</p>
+</li>
+<li class="cb-item" id="build-14" data-post-id="2132140356338593848" data-handle="bilawalsidhu">
+<h3><span class="cb-n">14</span>从吉他录音里挑出音符，并在 3D 中标注</h3>
+<p class="cb-by">作者 <a href="https://x.com/bilawalsidhu" rel="noopener">@bilawalsidhu</a> · <a href="https://x.com/bilawalsidhu/status/2132140356338593848" rel="noopener">原帖 ↗</a></p>
+<p>作者把之前的 6.3 吉他实验推进了一步：升级了 3D 增强现实标注，接入 Suno，让 Astra 围绕他的即兴生成鼓和贝斯，分离音轨，再混回他原来的演奏。他把这个项目叫作 FretSight。</p>
+</li>
+</ol>
+
+<h2>硬件、机器人与科学</h2>
+<p class="cb-lead">电路板、传感器、机器人任务、生物模拟与历史研究。</p>
+<ol class="cb-list">
+<li class="cb-item" id="build-15" data-post-id="2131592184004755529" data-handle="runtimesi">
+<h3><span class="cb-n">15</span>仿真机器人抓起一件工具，一排一排地把 50 个方块扫到位</h3>
+<p class="cb-by">作者 <a href="https://x.com/runtimesi" rel="noopener">@runtimesi</a> · <a href="https://x.com/runtimesi/status/2131592184004755529" rel="noopener">原帖 ↗</a></p>
+<p>作者团队用 Embodied First Exam 里最难的 7 个机器人任务测试 6.3 Astra，称 6.3 解出了其中 4 个。在把 50 个方块移到指定区域的任务里，6.2 一个一个捡，6.3 在环境里找到工具，用来整排地扫；步数几乎相同，搬动的方块是 21 个对 50 个。他们还提到安全、灵巧度和视觉精度方面的对比。</p>
+</li>
+<li class="cb-item" id="build-16" data-post-id="2132056423597322548" data-handle="josegarciaor">
+<h3><span class="cb-n">16</span>用 Wi-Fi 信号和几块 ESP32 开发板检测运动</h3>
+<p class="cb-by">作者 <a href="https://x.com/josegarciaor" rel="noopener">@josegarciaor</a> · <a href="https://x.com/josegarciaor/status/2132056423597322548" rel="noopener">原帖 ↗</a></p>
+<p>作者（西班牙语）说家里有几块 ESP32，就问 6.3 Astra 能不能用 Wi-Fi 电波检测运动，没有别的传感器，也没有摄像头。</p>
+</li>
+<li class="cb-item" id="build-17" data-post-id="2131740127005483303" data-handle="Kellyv_ai">
+<h3><span class="cb-n">17</span>单块多层电路板上的 9,627 段走线</h3>
+<p class="cb-by">作者 <a href="https://x.com/Kellyv_ai" rel="noopener">@Kellyv_ai</a> · <a href="https://x.com/Kellyv_ai/status/2131740127005483303" rel="noopener">原帖 ↗</a></p>
+<p>作者（中文）说，之前用 GPT-5.6 做一块复杂 PCB 花了整整一个月，现在用 GPT-6.3 几乎一天就快做完；涉及高密度 BGA、多层板和复杂走线，规模是 564 个封装、9,627 段走线、1,450 个过孔。</p>
+</li>
+<li class="cb-item" id="build-18" data-post-id="2131852975228473699" data-handle="rameadows">
+<h3><span class="cb-n">18</span>口袋电脑的设计者在 @kicad_pcb 里把电路板从八层减到六层</h3>
+<p class="cb-by">作者 <a href="https://x.com/rameadows" rel="noopener">@rameadows</a> · <a href="https://x.com/rameadows/status/2131852975228473699" rel="noopener">原帖 ↗</a></p>
+<p>作者让 Astra 从他锁定的元件摆放出发，重建整个原理图并完成布线，称在 6.3 Astra Ultra 上用 KiCad 花了约 31 分钟，把 8 层板减到 6 层，为此挪动了 87 个辅助元件；布线长度减少 22%，过孔减少 33%，并留出整整两层做地。</p>
+</li>
+<li class="cb-item" id="build-19" data-post-id="2131507984966504682" data-handle="DeryaTR_">
+<h3><span class="cb-n">19</span>跟随一个信号穿过模拟的免疫细胞</h3>
+<p class="cb-by">作者 <a href="https://x.com/DeryaTR_" rel="noopener">@DeryaTR_</a> · <a href="https://x.com/DeryaTR_/status/2131507984966504682" rel="noopener">原帖 ↗</a></p>
+<p>作者认为这是 6.3 Astra 做出的最复杂的免疫细胞信号模拟器，也是他第一个真正达到研究级的模拟，并相信自己能用 6.3 做出一整个虚拟免疫细胞。</p>
+</li>
+<li class="cb-item" id="build-20" data-post-id="2131737866803839245" data-handle="HistoryGPT">
+<h3><span class="cb-n">20</span>一位历史学者让 Astra 操作扫描仪，把一卷显微胶片数字化</h3>
+<p class="cb-by">作者 <a href="https://x.com/HistoryGPT" rel="noopener">@HistoryGPT</a> · <a href="https://x.com/HistoryGPT/status/2131737866803839245" rel="noopener">原帖 ↗</a></p>
+<p>作者说，最让他兴奋的是 6.3 Astra 操作了一台实体的机器人显微胶片扫描仪，把一卷胶片数字化。他估算每张高清图约 4 秒（含调整和拍摄），并认为类似项目的耗时可以减少约三分之二。</p>
+</li>
+<li class="cb-item" id="build-21" data-post-id="2131507816342966685" data-handle="deredleritt3r">
+<h3><span class="cb-n">21</span>一位研究者怎样破解了 1840 年代四封萨克森外交信件里的密码段落</h3>
+<p class="cb-by">作者 <a href="https://x.com/deredleritt3r" rel="noopener">@deredleritt3r</a> · <a href="https://x.com/deredleritt3r/status/2131507816342966685" rel="noopener">原帖 ↗</a></p>
+<p>作者说他和 6.3 Astra 破解了萨克森王国 1840 年代使用的外交密码，出现在 1841 至 1843 年间萨克森外交大臣写给驻圣彼得堡使节的四封信里，加密部分共 5,703 个数字，而且没有密钥。突破口之一是 Astra 猜到两人可能在谈「Gesandtschaft」（外交使团）。</p>
+</li>
+</ol>
+
+<p>长文结尾请读者关注 @OpenAIDevs 获取后续动态。</p>
+
+<h2 id="update-log-h">更新记录</h2>
+<!-- cb:update-log --><ol class="cb-log" id="update-log">
+<li data-checked="2026-12-15T13:49+08:00"><time datetime="2026-12-15">2026-12-15 13:49</time>首次收录：长文共列出 21 个社区作品，全部录入。</li>
+</ol><!-- /cb:update-log -->
+
+<h2>版权与来源</h2>
+<p>OpenAI Developers 的 X 长文，原文版权归 OpenAI 所有，各作品版权归各自作者；本页为独立中文导读，仅用短引，不收录原文所附视频与图片。各作品的制作时长、规模与效果描述，均为原文自报。原文：<a href="https://x.com/OpenAIDevs/status/2132644775132020982">x.com/OpenAIDevs/status/2132644775132020982</a>。如需删除，请<a href="https://github.com/BreakDimbo/zh-blog-mirrors/issues/new?title=Removal%20request">提交移除请求</a>。</p>
+</main><!-- /za:content -->
+</div>
+<footer class="za-foot">
+<!-- za:foot --><div class="za-foot-orig"><p>非官方中文导读，仅供阅读学习；原文版权归 OpenAI 所有，各作品版权归各自作者。原文：<a href="https://x.com/OpenAIDevs/status/2132644775132020982">x.com/OpenAIDevs/status/2132644775132020982</a>。如需删除，请<a href="https://github.com/BreakDimbo/zh-blog-mirrors/issues/new?title=Removal%20request">提交移除请求</a>。</p></div><!-- /za:foot -->
+<div class="za-foot-std" data-za-gen>
+<p>非官方中文镜像 / 翻译 / 评述，仅供阅读学习；原文与配图版权归原作者及权利人所有。原文：<a href="https://x.com/OpenAIDevs/status/2132644775132020982" rel="noopener">x.com/OpenAIDevs/status/2132644775132020982</a>。如需删除，请 <a href="https://github.com/BreakDimbo/zh-blog-mirrors/issues/new?title=Removal%20request">提交移除请求</a>。</p>
+<p><span class="mark">zh-blog-mirrors</span> · <a href="../">返回文库首页</a> · <a href="https://github.com/BreakDimbo/zh-blog-mirrors">GitHub</a></p>
+</div>
+</footer>
+</div>
+</body>
+</html>
