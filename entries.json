@@ -3022,5 +3022,20 @@
     "summary": "持续推理、音频与视频理解；迁移改模型名并去掉 Pro / Ultrafast",
     "kind": "文档",
     "by": "OpenAI"
+  },
+  {
+    "slug": "addyosmani-claude-code-build-apps",
+    "title": "我如何用 Claude Code 做应用（Addy Osmani）",
+    "desc": "Addy Osmani（@addyosmani）于 2026-12-15 15:18（新加坡时间，UTC+8）在 X 发布长文《How I use Claude Code to build apps》。他以自己用 Claude Code 做的圣诞滑雪游戏 Shred The Halls 为例，给出 10 条建议：要有野心，把整个构建交给它；只和一个 Claude 对话，让它调度其他会话；把应用做成 Claude 能自己验证的样子；在 artifact 里做品味上的决定；按任务性质决定给子智能体多少上下文；用 TLA+ 检查状态机里的顺序问题；把长任务放到云端后合上笔记本；把本地会话当作收件箱；让它压缩并在 CLAUDE.md 里留下理由；让 Claude 搭建你的配置。作者本人英文长文全文中译并附英文原文。原文所附图片与视频未收录，封面为本站制作的字标。文中的测试次数、耗时、分数与案例均为原文自报。",
+    "description": "要有野心，给 Claude 一种验证自己工作的办法，卡住时问它缺了什么。Addy Osmani 的 X 长文全文中译，附英文原文。",
+    "source": "Addy Osmani @addyosmani · X 长文",
+    "date": "2026-12-15",
+    "type": "全文",
+    "subtitle": "How I use Claude Code to build apps  ·  长文全文中译",
+    "original_url": "https://x.com/addyosmani/status/2132737146096353512",
+    "spine": "用 Claude Code 做应用",
+    "summary": "要有野心，让 Claude 能验证自己的工作，卡住时问它缺了什么",
+    "kind": "长文",
+    "by": "Addy Osmani"
   }
 ]
