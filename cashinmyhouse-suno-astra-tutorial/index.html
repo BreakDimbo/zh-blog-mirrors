@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suno 保姆级教程：AI 音乐全流程，配合 GPT-6.3 Astra，从入门到商用级（CASH 卡师）</title>
+<meta name="description" content="CASH 卡师（@cashinmyhouse）X 长文：Suno 从注册、提示词与元标签、Cover 与 Voice、导出与分轨、新手避坑，到用 MCP 让 Agent 控制 Suno、配合 GPT-6.3 Astra 还原成「纯原创」工程。作者本人中文长文照录，并附导读。价格、版权规则与效果均为原文自报。">
+<meta property="og:title" content="Suno 保姆级教程：AI 音乐全流程，配合 GPT-6.3 Astra，从入门到商用级（CASH 卡师）">
+<meta property="og:description" content="从提示词、Cover 到导出分轨，再到 MCP 与 GPT-6.3 Astra 配合。CASH 卡师的 Suno 中文教程照录，并附导读。">
+<meta property="og:image" content="images/cover.webp">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600&family=Cormorant+Garamond:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/article.css"><script defer src="../assets/article.js"></script>
+
+<!-- zbm-nav:head --><link rel="stylesheet" href="../assets/nav.css"><script defer src="../assets/nav.js"></script><!-- /zbm-nav:head -->
+<!-- re:head --><script>(function(d){var r=d.documentElement,q=location.search,on=/[?&]re=on\b/.test(q),off=/[?&]re=off\b/.test(q);if(!off)on=true;try{var t=localStorage.getItem("zbm-theme");if(t==="light"||t==="dark")r.setAttribute("data-theme",t);localStorage.removeItem("zbm-re");if(/[?&]re=on\b/.test(q))localStorage.removeItem("zbm-re2");else if(off)localStorage.setItem("zbm-re2","off");else on=localStorage.getItem("zbm-re2")!=="off"}catch(e){}if(!("noModule" in d.createElement("script")))on=false;r.setAttribute("data-re",on?"on":"off");if(!on)return;var b="../assets/reading-effect/",l=d.createElement("link");l.rel="stylesheet";l.setAttribute("blocking","render");l.href=b+"reading-effect.css";d.head.appendChild(l);var m=d.createElement("script");m.type="module";m.src=b+"reading-effect.js";d.head.appendChild(m);r.classList.add("re-js");setTimeout(function(){if(!r.classList.contains("re-ready"))r.classList.remove("re-js")},8000)})(document)</script><!-- /re:head -->
+</head>
+<body class="za">
+<!-- zbm-nav --><a class="zbm-nav" data-zbm-nav href="../" aria-label="返回录像带书店首页"><span class="zbm-arrow" aria-hidden="true">←</span><span>录像带书店</span></a><!-- /zbm-nav -->
+<!-- za:article v1 -->
+<div class="za-page">
+<header class="za-head">
+<p class="za-kicker" data-za-gen><span>全文镜像</span><time datetime="2026-12-16">2026.12.16</time></p>
+<h1 class="za-title">Suno 保姆级教程：AI 音乐全流程，配合 GPT-6.3 Astra，从入门到商用级（CASH 卡师）</h1>
+<p class="za-sub" lang="en" data-za-gen>Suno 保姆级教程  ·  中文长文照录</p>
+<p class="za-meta" data-za-gen><span>来源 · CASH 卡师 @cashinmyhouse · X 长文</span><span>收录 · 2026-12-16</span><span><a href="https://x.com/cashinmyhouse/status/2133176732635242821" rel="noopener">查看原文 ↗</a></span></p>
+<!-- za:origin --><div class="za-origin"><p class="source">原作者：CASH 卡师（<a href="https://x.com/cashinmyhouse" rel="noopener">@cashinmyhouse</a>） · 原帖：<a href="https://x.com/cashinmyhouse/status/2133176732635242821" rel="noopener">x.com/cashinmyhouse/status/2133176732635242821</a>（X 长文，2026-12-16 20:25，新加坡时间 UTC+8）。本页为作者本人中文长文照录，并附导读；版权归原作者所有。原文所附图片未收录，封面为本站制作的字标。文中的价格、积分、版权规则、模型效果与「纯原创」说法，以下均为原文自报。如需删除，请<a href="https://github.com/BreakDimbo/zh-blog-mirrors/issues/new?title=Removal%20request">提交移除请求</a>。</p></div><!-- /za:origin -->
+</header>
+<div class="za-layout"><aside class="za-toc" data-za-gen hidden></aside>
+<!-- za:content --><main class="za-content">
+
+<div class="related-guide"><strong>一句话：</strong>先把提示词和段落标签写对，再用 Cover 在满意的版本上定向修改，导出前用 Max Mode 和 Remaster 提音质；抽卡抽的是可用片段，多抽几次挑出最好的人声和伴奏拼起来。最后可以让 GPT-6.3 Astra 扒带并用代码重做音色。</div>
+
+<figure>
+<img class="cover" src="images/cover.webp" width="1600" height="640" alt="字标封面：左侧一条抽象声波，右侧标题「Suno 保姆级教程」，副题「AI 音乐全流程，从入门到商用级」，下方八个点标出教程的八个部分。">
+<figcaption>字标封面（本站制作）。</figcaption>
+</figure>
+
+<nav class="toc"><strong>目录</strong><ol>
+<li><a href="#guide">导读</a></li>
+<li><a href="#original">中文原文照录</a>
+<ol>
+<li><a href="#s1">一、从零认识 Suno</a></li>
+<li><a href="#s2">二、核心创作全流程</a></li>
+<li><a href="#s3">三、进阶必学：Cover 与 Voice</a></li>
+<li><a href="#s4">四、做完之后怎么导出？</a></li>
+<li><a href="#s5">五、新手避坑指南（FAQ）</a></li>
+<li><a href="#s6">六、关于抽卡的核心焚绝</a></li>
+<li><a href="#s7">七、怎么用 MCP 让 Agent 控制 Suno？</a></li>
+<li><a href="#s8">八、GPT-6.3 Astra 如何配合 Suno 一起使用？</a></li>
+<li><a href="#s9">最后</a></li>
+</ol>
+</li>
+</ol></nav>
+
+<h2 id="guide">导读</h2>
+<p>CASH 卡师（X 账号 @cashinmyhouse）在 2026 年 12 月 16 日 20:25（新加坡时间，UTC+8）发布了这篇中文 X 长文。作者说，这是把一门 2888 元的 AI 音乐付费课改写成的免费教程，只解决一个问题：哪怕完全不懂乐理，怎么用 Suno 从零做出能直接赚钱的音乐。全文分八个部分。</p>
+<ol class="subs">
+<li><strong>认识 Suno。</strong>Suno 输入一段文字就能生成带人声和编曲的完整歌曲。作者比较了网页版与手机 App、免费版与三个付费档位，并提醒：付费会员期内生成并导出的歌，取消订阅后商用版权仍归你；免费期间生成的歌，事后开会员也不能追溯拿到商用权。</li>
+<li><strong>核心创作流程。</strong>高级模式分别填写歌词和风格。歌词栏用英文中括号写结构元标签，如 [Intro]、[Verse]、[Hook]。风格栏按「风情乐声」四方面写：曲风、情绪、乐器、人声。省事的办法是让 GPT-6.3 Astra 先拆解一首参考歌，再按你的主题生成英文提示词，还可以把 BPM、调性、和弦进行写进去。More Options 里可调排除词、人声性别、时长、脑洞程度、风格遵循度等。</li>
+<li><strong>Cover 与 Voice。</strong>Cover 的逻辑是保留旋律，重新生成编曲和人声，适合修小瑕疵、去掉某件乐器、把哼唱变成品、给伴奏填词。Voice 把一首歌里满意的音色和唱腔保存下来，之后固定用这位「专属 AI 歌手」。</li>
+<li><strong>导出与提音质。</strong>作者建议三步：选定版本后 Cover 一次并打开 Max Mode；再用 Remaster 微调（作者常用最轻的 Subtle + Natural）；最后按用途下载 MP3、WAV 或分轨。分轨有自动分轨、单独提取、高级分轨三种模式。</li>
+<li><strong>新手避坑。</strong>中文吞字和多音字、元标签被唱出来、男女对唱、副歌太平、中途断开或结尾仓促，每一项都给出了具体改法。</li>
+<li><strong>抽卡的心得。</strong>抽卡抽的是「可用的素材片段」，不要指望一抽就是完美的歌。参数固定后多抽几次，挑出最好的人声片段和伴奏，让 Codex 组合并做简单混音。</li>
+<li><strong>MCP 控制 Suno。</strong>通过统一地址 <span>https://api.suno.com/mcp</span> 让 Codex、Antigravity、Claude 替你在 Suno 里写歌、改歌、分轨，不需要 API Key，登录授权即可。文中给出了三种连接方式。</li>
+<li><strong>配合 GPT-6.3 Astra。</strong>作者认为 Suno V6.1 快速出商用级 demo 仍更强，而 GPT-6.3 Astra 强在音频分析和「AI 音乐转纯原创」：扒带后用代码捏音色，1:1 还原 Suno 生成的 demo，建议开持续模式，最后由 Codex 输出音色源代码、分轨音频和混音源代码。</li>
+</ol>
+<p>文末作者附上自己整理的 <a href="https://cashcash.dev/suno" rel="noopener">100 套 Suno 提示词 + 元标签</a>，覆盖 50 种曲风。</p>
+<p>几点提醒：文中的价格、积分、下载次数、模型版本和效果均为原文自报。「纯原创」「100% 过纯原创音乐审核」是作者的说法，用代码重做一首 Suno 生成的歌是否构成原创、能否取得相应版权，取决于平台条款和法律判断。原文两处提到借助「第三方工具」处理受版权保护的音频或实现无限次下载，这类做法可能违反平台条款或版权规定，请自行判断。</p>
+
+
+<h2 id="original">中文原文照录</h2>
+<p class="caption">以下为 CASH 卡师 X 长文原文，按原文结构照录；原文所附图片未收录。原帖正文：「完全开源🔥🔥AI 音乐拿纯原创版权收益的最新方法！ Suno 配合 GPT-6.3 Astra 使用，最高效的版本答案来了！」</p>
+<h3>Suno 保姆级教程：AI 音乐 7000 字全流程，配合 GPT-6.3 Astra 使用，从入门到商用级（附提示词模板）</h3>
+
+<p>2888 的 AI 音乐付费课，我写成这篇 7000 字的教程，免费送给 X 的朋友们。同时更新了近期 GPT-6.3 Astra 出来之后 AI 音乐的最新玩法，以及 100% 过纯原创音乐审核，拿纯原创版权收益的玩法。</p>
+<p>去年花了半年，我做到了抖音 AI 音乐教学赛道的 Top 2。国内现在玩 AI 音乐的人，大概有一半都看过我的教程。</p>
+<p>这篇文章只解决一个问题：</p>
+<p>哪怕你完全不懂乐理，怎么用 Suno 从零做出能直接为你赚钱的音乐。</p>
+<p>不管你在做 AI 短剧、AI 电影、AI 游戏、还是数字人，声音都是绕不开的一部分。这两天 Suno 刚刚发布了最新模型 V6.1，人声音质提升了一大截，正好可以搭配 GPT-6.3 Astra 一起使用。</p>
+<p>我们直接开始。</p>
+<h2 id="s1">一、从零认识 Suno</h2>
+<h3>01. Suno 是什么？</h3>
+<p>一句话：Suno 是目前全球独一档的 AI 音乐生成工具。</p>
+<p>输入一段文字提示词，它就能生成一首完整的歌，包含逼真的人声演唱和完整编曲，也可以只生成纯音乐。</p>
+<h3>02. 它能帮你做什么？</h3>
+<p>从零写歌：输入主题或歌词，一键生成完整歌曲。</p>
+<p>制作配乐：给短视频、播客、游戏生成专属 BGM。</p>
+<p>改编与延长：给已有旋律换风格，或把半成品片段延长成完整曲目。</p>
+<p>分轨导出：把歌拆成人声、伴奏等独立音轨，方便后期剪辑和混音。</p>
+<h3>03. 注册入口</h3>
+<p>网页版（推荐主力使用）：电脑浏览器打开 suno.com，支持手机号、Google、Apple ID 、Discord 等第三方账号注册。国内手机号经常收不到验证码，建议优先用 Google 或 Discord 注册。</p>
+<p>手机 App：在海外版 App Store 或 Google Play 搜索“Suno”下载。</p>
+<h3>04. 网页版和 App 有什么区别？</h3>
+<p>网页版：功能最全，完整支持参数微调、分轨下载、音频编辑、Cover 等高阶功能，适合精细创作。</p>
+<p>手机 App：主打随手用，适合听歌、随时记灵感“抽卡”，或者用麦克风录一段哼唱直接生成歌。</p>
+<h3>05. 免费版和付费版的区别</h3>
+<p>每点一次生成 “抽卡”，消耗 10 积分，一次出 2 个版本。Suno 目前有四个档位：</p>
+<p>免费版（Basic）：适合新手体验</p>
+<p>价格：免费，每天送 50 积分（当天清零），每天能抽 5 次，共 10 首。</p>
+<p>模型：只有基础模型，加上新模型的有限试用。</p>
+<p>下载与版权：终身只能下载 7 次（仅 MP3/视频），不可商用，版权归 Suno。</p>
+<p>专业版（Pro）：性价比最高，适合大多数创作者</p>
+<p>价格：$10/月（年付约 $8/月），每月 2,500 积分，可抽 250 次，共 500 首。</p>
+<p>模型：优先用最新旗舰模型，音质明显更好。</p>
+<p>下载与版权：每月 20 次下载，支持无损 WAV 和人声/伴奏分轨，可商用（付费期间下载的歌版权归你）。</p>
+<p>尊享版（Premier）：适合高频产出、专业工作室</p>
+<p>价格：$30/月（年付约 $24/月），每月 10,000 积分，可抽 1,000 次，共 2,000 首。</p>
+<p>模型：最新旗舰模型，并解锁 Suno Studio 和高级自定义分轨。</p>
+<p>下载与版权：常规界面每月 60 次，Suno Studio 内不限次数，全套高阶格式，可商用。</p>
+<p>白金版（Platinum）：顶配，适合“音乐 + 视觉”一站式的重度玩家</p>
+<p>价格：$120/月（年付约 $100/月，目前只能网页端订阅），每月 15,000 音乐积分（约 3,000 首），另送 20,000 视觉积分，能直接在 Suno 里给歌生成配图和视频片段。</p>
+<p>模型：包含 Premier 全部功能（旗舰模型、Suno Studio、三种分轨模式）。</p>
+<p>下载与版权：常规界面每月 120 次，同样有 Suno Studio，全套高阶格式，可商用。</p>
+<p>关于版权：只要是在 Pro、Premier 或 Platinum 会员期内生成并导出的歌，以后取消订阅，商用版权也还是你的。但免费版期间生成的歌，就算后来开了会员，也不能追溯拿到商用权。</p>
+<p>怎么付款？</p>
+<p>网页端：支付宝、Visa/Mastercard 信用卡，部分地区支持 Link。</p>
+<p>App 端：Apple Pay、Google Pay。</p>
+<p>国内用户：直接用支付宝最省事。</p>
+<h2 id="s2">二、核心创作全流程</h2>
+<h3>01. 两种创作模式</h3>
+<p>进入创作界面（Create），你会看到两种模式：</p>
+<p>简单模式（Simple）：一句话描述主题和风格，AI 自动写词、作曲、演唱。适合第一次体验“一键出歌”。</p>
+<p>高级模式（Advanced）：分别填写歌词（Lyrics）和风格（Style of Music），还能调各种高级参数。想做出符合预期的作品，必须学会这个模式，以及它的王牌功能 Cover。</p>
+<h3>02. 歌词栏怎么填？</h3>
+<p>歌词栏里除了写歌词，更重要的是用结构元标签（Metatags）：用英文中括号 [] 括起来的指令，控制歌曲的段落编排。</p>
+<h3>03. 基础段落编排</h3>
+<p>想要一首歌有前奏、主歌、副歌、尾奏，这样写：</p>
+<pre><code>[Intro]
+
+[Verse]
+（这里填主歌歌词）
+
+[Hook]
+（这里填副歌歌词，也可以写 [Chorus]）
+
+[Outro]</code></pre>
+<h3>04. 进阶：指定每段用什么乐器</h3>
+<p>在段落标签里补上乐器：</p>
+<pre><code>[Intro - piano solo]
+
+[Verse - piano, guitar]
+（这里填主歌歌词）
+
+[Hook - piano, guitar, drums]
+（这里填副歌歌词）
+
+[Outro - piano solo]</code></pre>
+<p>纯音乐小技巧：只想要没有人声的纯音乐，在歌词栏开头写上 [Instrumental] 就行。</p>
+<h3>05. 提示词怎么写？</h3>
+<p>风格栏（Style of Music）里，一套好用的提示词通常包含 4 个维度。我把它总结成“风情乐声”法则：</p>
+<p>风（曲风）：K-Pop、80s Synth-pop、Lo-fi Hip Hop</p>
+<p>情（情绪）：Dreamy（梦幻）、High Energy（高能量）、Melancholic（忧郁）</p>
+<p>乐（乐器）：Acoustic Guitar（原声吉他）、Heavy Distortion Guitar（重失真吉他）、Analog Synthesizer（模拟合成器）</p>
+<p>声（人声）：Female Breathy Voice（女声气声）、Soulful Male Vocals（深情男声）</p>
+<h3>06. 最省事的做法：让 AI 帮你写提示词</h3>
+<p>专业的英文乐理和乐器词，很少有人记得住。没关系，直接让 Agent 帮你“拆解 + 翻译”，尤其现在 GPT 6.3 Astra可以听懂音频了，分两步：</p>
+<p>第一步：喂一首参考歌，让 AI 拆解</p>
+<pre><code>请从【曲风风格】、【情绪氛围】、【乐器编制】、【人声特质】这四个方面，帮我专业地拆解一下这首歌：《阴天》。</code></pre>
+<p>第二步：结合你的主题，生成 Suno 英文提示词</p>
+<pre><code>我要做一首歌，主题是【冬日】。请根据以上你拆解学习的内容，帮我写一组 Suno 专用的英文提示词。要求包含具体的曲风风格、情绪氛围、乐器编曲、人声特质。请直接给我英文关键词，用逗号隔开，不要有长难句。</code></pre>
+<h3>07. 高阶：乐理控制</h3>
+<p>让 GPT-6.3 Astra 分析出曲速（BPM）、调性和和弦进行，直接写进提示词：</p>
+<pre><code>[BPM 75], [D major], [chord progression: 4-5-3-6-2-5-1]</code></pre>
+<h3>08. 更多选项参数详解</h3>
+<p>展开 More Options，可以对生成做更细的微调：</p>
+<p>排除词（Exclude Styles）：不想出现的元素。比如不要吉他，就填 guitar。</p>
+<p>人声性别（Vocal Gender）：选男声或女声，没要求就留空。</p>
+<p>歌曲时长：用滑块或选项设定想要的长度。</p>
+<p>音质增强（Max Mode 等）：花双倍积分，换更高的音频解析度和更细腻的混音。</p>
+<p>脑洞程度（Weirdness）：往左拉中规中矩，往右拉是放开手脚创作。</p>
+<p>风格遵循度（Style Influence）：越高，越严格照你的提示词执行。</p>
+<p>变化幅度（Variety）：调低更稳定常规，调高旋律和编曲变化更丰富。</p>
+<p>个性化（Personalize）：Suno 会根据你的点赞、点踩、完播、切歌，学习你的口味。想让它按你一贯的喜好来，就打开。</p>
+<p>歌曲标题（Title）：给作品起个名字。</p>
+<p>全部填好，点 Create 生成，成品出现在右侧列表。</p>
+<h2 id="s3">三、进阶必学：Cover 与 Voice</h2>
+<h3>01. Cover（翻唱/重编）：保留旋律，重塑一切</h3>
+<p>和所有生成式 AI 一样，Suno 也离不开“抽卡”。</p>
+<p>Cover 的价值在于：你可以在一个已经不错的版本上继续定向修改，而不是推倒重来。</p>
+<p>场景 1：整体满意，只想修个小瑕疵</p>
+<p>对这首歌点 Cover，左上角会出现这首原曲，直接再点 Create。Suno 会在原曲框架下重新抽，把瑕疵“洗”掉。</p>
+<p>场景 2：喜欢旋律，但不想要某件乐器</p>
+<p>比如你只想去掉吉他：</p>
+<p>对这首歌点 Cover，回到左侧编辑栏。</p>
+<p>在风格提示词里删掉 guitar。</p>
+<p>在排除词（Exclude Styles）里写上 guitar。</p>
+<p>检查歌词栏，确保所有元标签里都没有 guitar。</p>
+<p>重新生成。Suno 会保留原旋律，新编曲里去掉吉他。</p>
+<h3>02. 举一反三：Cover 的更多玩法</h3>
+<p>Cover 最核心的逻辑就一句话：保留旋律，重新生成编曲和人声。 想通这一点，玩法就打开了：</p>
+<p>哼唱变成品：用手机录一段清唱或哼唱上传，Suno 会顺着你的旋律编成一首完整的歌。</p>
+<p>旧歌新唱：上传一段音频，用全新的曲风和人声翻唱出来。（注意：Suno 官方只允许上传原创或已授权的音频。如需处理受版权保护的音频，需要借助特殊的第三方工具，有需要的朋友可以联系我交流。）</p>
+<p>伴奏填词：只上传一段纯伴奏，再填上歌词，Suno 会以伴奏为底，帮你写人声旋律并唱出来。</p>
+<p>毫不夸张地说，Cover 就是 Suno 常年稳坐 AI 音乐赛道头把交椅的最核心功能。用好它，你的音乐创作灵感将几乎没有上限。</p>
+<h3>03. Voice（专属音色）：打造你的固定 AI 歌手</h3>
+<p>用 Suno 久了，一定会遇到这个痛点：每次抽出来的歌手声音都是随机的。 提示词一模一样，也很难保证两次是“同一个人”在唱。</p>
+<p>为此 Suno 推出了 Voice 功能：把一首满意歌曲里的音色、唱腔和演唱习惯提取保存下来，以后写新歌直接调用，让这位“专属 AI 歌手”帮你唱。</p>
+<p>怎么创建和使用？</p>
+<p>保存音色：在作品库里找到人声最满意的那首，点右侧更多菜单（...），选择创建 Voice。起个名字、写句备注，保存。</p>
+<p>调用写新歌：回到创作界面，在 Voice 入口选中这位歌手，正常填新歌词和风格，点 Create。</p>
+<p>三个实用技巧</p>
+<p>母版一定挑人声干净的：Voice 不只学音色，还学咬字和声学特征。原曲人声发糊、有电音毛刺、吐字不清，这些毛病都会“遗传”到新歌里。</p>
+<p>用风格词把它带过去：Voice 会自带原曲的氛围。想彻底换曲风，就把目标曲风和乐器写清楚，必要时调高 Style Influence，防止被原曲带偏。</p>
+<p>Voice + Cover 联动：有一段喜欢的旋律，又有一个喜欢的歌手？Cover 原曲的同时挂上你的 Voice，等于请你的专属歌手来翻唱。</p>
+<h2 id="s4">四、做完之后怎么导出？</h2>
+<p>AI 音乐现在最大的痛点是音质偏糊，就像 480P 的视频：毛刺多，不够通透。</p>
+<p>想拿到尽量高质量的成品，导出前按顺序做这三步：</p>
+<p>第一步：Cover + Max Mode，锁定高音质母版</p>
+<p>Max Mode 要花双倍积分。省积分的做法是：抽卡找灵感时不开，选定最喜欢的版本后，再对它 Cover 一次并打开 Max Mode。 歌基本不变，音质拿到最高。</p>
+<p>第二步：Remaster，再榨一点音质</p>
+<p>拿到高音质版后，点歌曲菜单里的 Edit → Remaster 再跑一遍，可以微调混音，再提升一点音质。</p>
+<p>Remaster 有两个关键参数：</p>
+<p>左边 Variety（变化幅度）</p>
+<p>Subtle（轻微）：最贴近原曲，只润色声学细节和混音。</p>
+<p>Normal（标准，默认）：保持时长和整体风格，适度微调细节。</p>
+<p>High（高）：改动明显，可能改变乐器平衡甚至人声质感。</p>
+<p>右边 Style（声音倾向）</p>
+<p>Natural（自然）：温和，能削掉一些 AI 常见的刺耳高频，保留温暖感。</p>
+<p>Boost（增强）：提升响度和冲击力，更饱满有力。</p>
+<p>Clarity（清晰）：强化高频细节和分离度，人声和乐器更通透。</p>
+<p>想尽量保持原曲混音，我一般选最轻的 Subtle + Natural。Remaster 也会出两个版本，对比听，挑一个。</p>
+<p>第三步：下载与分轨（Stems &amp; MIDI）</p>
+<p>选定成品后点 Download，有 5 个选项：M4A、MP3、WAV、MP4 Video Asset、Stems &amp; MIDI。</p>
+<p>日常试听/分享：选 MP3 或 M4A，体积小、兼容好。想直接发带歌词和封面的短视频，选 MP4 Video Asset。</p>
+<p>要最高音质：选 WAV。无损格式，最适合做视频配乐、进专业软件混音，或发到音乐平台。</p>
+<p>要分轨做后期：选 Stems &amp; MIDI（付费会员专享），有三种模式：</p>
+<p>Auto Split（自动分轨）：一键拆成最多 12 条音轨（鼓、贝斯、吉他、键盘、人声等），消耗 50 积分。适合整首歌导进专业软件重新混音。</p>
+<p>Split from Mix（单独提取）：精准提取某一个乐器或人声（比如只要主唱，或只要吉他），同时生成一条“去掉它之后的剩余伴奏”。适合做消音伴奏，或替换某件乐器。</p>
+<p>Advanced Split（高级分轨，Premier 和 Platinum 专享）：近 100 种乐器可选，像点菜一样勾你要拆的音轨，粒度最细。</p>
+<p>关于下载次数：免费版终身 7 次，Pro 每月 20 次，Premier 每月 60 次，Platinum 每月 120 次（Premier 及以上在 Suno Studio 内不限次数）。同一首歌重复下载或导出不同格式，只算 1 次。如果你的下载次数不够用，也可以借助第三方工具实现无限次下载，有需要的朋友可以直接联系我获取。</p>
+<h2 id="s5">五、新手避坑指南（FAQ）</h2>
+<p>刚上手 Suno，几乎人人都会遇到一些“翻车”。下面是新手最常踩的坑和解决办法，遇到了直接对照。</p>
+<h3>Q1：中文歌词吞字、多音字读错、节奏乱怎么办？</h3>
+<p>用同音字替换多音字和生僻字</p>
+<p>AI 有时分不清多音字，比如把“银行”唱成“银型”，把“长大”唱成“常大”。最直接的办法：改成同音的常见字，比如“长”改成“掌”，“行”改成“航”。</p>
+<p>每行字数相近，节奏才对得上</p>
+<p>中文歌词最怕长短不一。同一段里每句字数尽量接近（比如每行 7～10 个字），用逗号或空格断好句，AI 才能自然地分拍子，不会为了赶拍疯狂吞字。</p>
+<p>用标点制造换气</p>
+<p>需要停顿换气的地方，加 [ / ] ，别把一整段词挤成一大坨。</p>
+<p>风格词里写明中文语境</p>
+<p>在 Style 栏加上 Mandopop（华语流行）、C-Pop 或 Chinese Folk，能引导模型用更地道的中文咬字。</p>
+<h3>Q2：AI 把 [Verse]、[Intro] 或乐器提示唱出来了怎么办？</h3>
+<p>不要用中文括号：元标签必须用英文半角中括号 []，不能写成【】。</p>
+<p>标签不要太长：保持 1～3 个英文单词，比如 [Piano Solo]、[Soft Verse]。写成一整句长描述，AI 很容易当成念白唱出来。</p>
+<p>分清括号的用途：歌词栏里英文小括号 () 的内容常被当成和声/伴唱唱出来，比如 (oh yeah)。乐器指令统一放进中括号，比如 [Intro: Piano Solo]。</p>
+<h3>Q3：怎么让 Suno 唱出男女对唱？</h3>
+<p>高级选项里的 Vocal Gender 一定留空，不要单选男或女。</p>
+<p>风格栏写上：Male and Female Duet。</p>
+<p>歌词栏用标签分段指定：</p>
+<pre><code>[Verse 1 - Male Vocal]
+（男生唱的歌词）
+
+[Verse 2 - Female Vocal]
+（女生唱的歌词）
+
+[Chorus - Duet]
+（男女合唱的副歌歌词）</code></pre>
+<p>对唱也有抽卡概率，第一版没分清，多抽 1～2 次。更暴力的方式是同一首歌，男声出一版，女生出一版，提取出人声后，在剪辑软件里组合到一起。</p>
+<h3>Q4：副歌太平，没有情绪爆发怎么办？</h3>
+<p>有些歌从头平到尾没有情绪起伏，核心原因是缺少铺垫和动态指令：</p>
+<p>主歌和副歌之间加 [Pre-Chorus]：这是流行歌里专门“蓄力爬坡”的段落，加上它，Suno 会自动做情绪递进。</p>
+<p>给副歌加情绪和编曲标签：不要只写 [Chorus]，写 [Chorus - Explosive, Anthemic, Full Band]（爆发、宏大、全乐队），告诉 Suno 这里要炸。</p>
+<p>给副歌留出高音空间：如果前面主歌的音调太高，到了副歌Suno反而会降调唱，所以前面的主歌不要唱太高。</p>
+<h3>Q5：歌唱到一半突然断了，或结尾太仓促怎么办？</h3>
+<p>提前写好结尾标签：最后一句后面，养成加 [Outro]、[Fade Out] 或 [End] 的习惯，告诉 Suno 这里该收尾了。</p>
+<p>用 Extend 补救：抽到一首神曲，只是结尾断得突兀？对它用 Extend，起点拉到结尾前 10～15 秒，歌词栏只填 [Outro] 和 [Fade Out]，尾巴就能接上。</p>
+<h2 id="s6">六、关于抽卡的核心焚绝</h2>
+<p>做 AI  音乐和做 AI 视频是一样的，我们抽卡抽的是“可用的素材片段”，千万不要指望任何一抽是一首完美没有任何瑕疵的歌。尤其针对人声！我的做法是在确定了元标签、提示词以及各项参数不变之后，多抽几次，选择最好的几个人声片段，再选一版最好的伴奏，在让 Codex 组合起来，通过简单的后期混音完成最终的歌曲。</p>
+<h2 id="s7">七、怎么用 MCP 让 Agent 控制 Suno？</h2>
+<p>MCP 你可以理解成一根数据线，插上以后，Codex、Antigravity 这些 Agent 就能替你去 Suno 里写歌、改歌、分轨，你不用在两个网页之间来回复制粘贴。所有 Agent 连的都是同一个地址：</p>
+<p>https://api.suno.com/mcp</p>
+<p>不要 API Key，登录你的 Suno 账号点同意就行。免费版也能连，生成照样扣你套餐里的积分，歌会自动存进你的 Suno 曲库。想商用还是得是付费套餐。</p>
+<p>连接 Codex，在终端输入：</p>
+<pre><code>codex mcp add suno --url https://api.suno.com/mcp</code></pre>
+<p>连接 Antigravity，点 Agent 面板顶上的 …，进 MCP Servers，点 Manage MCP Servers 再点 View raw config，把这段粘进去：</p>
+<pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;suno&quot;: { &quot;serverUrl&quot;: &quot;https://api.suno.com/mcp&quot; }
+  }
+}</code></pre>
+<p>连接 Claude，在终端输入：</p>
+<pre><code>claude mcp add --transport http suno https://api.suno.com/mcp</code></pre>
+<p>进入 Claude Code 以后输入/mcp，登录 Suno。只加不登录，工具是不会出现的。</p>
+<p>连上 MCP 以后能让 Agent 干什么？</p>
+<p>做歌这件事你以后全用大白话指示就行。Agent 还能拿一段哼唱或者 loop 扩成整首，做翻唱、续写、混搭，拆分轨，导出 MIDI，生成音效和语音。一句话试试看：</p>
+<p>用 Suno 写一首 30 秒的纯音乐，给品牌广告用，前 10 秒安静，第 12 秒开始爆，生成两版，生成完分析两版的速度和高潮在第几秒，告诉我哪版更接近要求。</p>
+<h2 id="s8">八、GPT-6.3 Astra 如何配合 Suno 一起使用？</h2>
+<p>目前 Suno V6.1 模型快速出高品质商用级 demo 的能力还是要强过 GPT-6.3 Astra，十秒钟左右你就可以听到自己创意的反馈。</p>
+<p>而 GPT-6.3 Astra 的强项在于音频分析和AI音乐转纯原创。你可以把 Suno 生成的歌丢给它，让它扒带，再自己用代码捏音色，1:1的把Suno生成的demo 完完全全还原出来。这一步建议开GPT-6.3 Astra的persisent持续模式，它会一直修改到最精致的版本，连混音母带也顺带着给你做完了，中间你来监督提意见就行。</p>
+<p>整个过程中你甚至不需要开 DAW 软件，也不需要任何本地音源，各种乐器音色全是 GPT-6.3 Astra 自己照着 Suno 生成的样子捏的。最终 Codex 会给你输出完整的工程文件，包括音色源代码、分轨音频文件、混音源代码。至此你就有了一首纯原创音乐。</p>
+<h2 id="s9">最后</h2>
+<p>用 AI 做音乐，是一件很有意思的事。</p>
+<p>但想把一首歌真正做到能商用、能贴合视频画面，其实并不简单，中间全是细节。我也一直在研究新玩法，希望这篇能帮你少走点弯路。</p>
+<p>送大家我整理的 100 套完整【提示词 + 元标签】组合，覆盖 50 种曲风：</p>
+<p><a href="https://cashcash.dev/suno" rel="noopener">【100 套 Suno 提示词 + 元标签 — CASH 卡师】</a></p>
+<p>虽然现在有了 GPT-6.3 Astra 已经不需要学习任何提示词书写技巧了，但这些我整理筛选过的提示词希望可以在一定程度上帮助到你。</p>
+<p>我是 CASH 卡师，感谢支持。</p>
+
+</main><!-- /za:content -->
+</div>
+<footer class="za-foot">
+<!-- za:foot --><div class="za-foot-orig"><p>原文：CASH 卡师（<a href="https://x.com/cashinmyhouse" rel="noopener">@cashinmyhouse</a>）的 X 长文「Suno 保姆级教程：AI 音乐 7000 字全流程，配合 GPT-6.3 Astra 使用，从入门到商用级（附提示词模板）」。原帖：<a href="https://x.com/cashinmyhouse/status/2133176732635242821" rel="noopener">x.com/cashinmyhouse/status/2133176732635242821</a>。本页为中文原文照录并附导读；封面为本站制作的字标。下架请求：<a href="https://github.com/BreakDimbo/zh-blog-mirrors/issues/new?title=Removal%20request">提交 issue</a>。</p></div><!-- /za:foot -->
+<div class="za-foot-std" data-za-gen>
+<p>非官方中文镜像 / 翻译 / 评述，仅供阅读学习；原文与配图版权归原作者及权利人所有。原文：<a href="https://x.com/cashinmyhouse/status/2133176732635242821" rel="noopener">x.com/cashinmyhouse/status/2133176732635242821</a>。如需删除，请 <a href="https://github.com/BreakDimbo/zh-blog-mirrors/issues/new?title=Removal%20request">提交移除请求</a>。</p>
+<p><span class="mark">zh-blog-mirrors</span> · <a href="../">返回文库首页</a> · <a href="https://github.com/BreakDimbo/zh-blog-mirrors">GitHub</a></p>
+</div>
+</footer>
+</div>
+</body>
+</html>

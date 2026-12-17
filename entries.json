@@ -3037,5 +3037,20 @@
     "summary": "要有野心，让 Claude 能验证自己的工作，卡住时问它缺了什么",
     "kind": "长文",
     "by": "Addy Osmani"
+  },
+  {
+    "slug": "cashinmyhouse-suno-astra-tutorial",
+    "title": "Suno 保姆级教程：AI 音乐全流程，配合 GPT-6.3 Astra，从入门到商用级（CASH 卡师）",
+    "desc": "CASH 卡师（@cashinmyhouse）于 2026-12-16 20:25（新加坡时间，UTC+8）在 X 发布长文《Suno 保姆级教程：AI 音乐 7000 字全流程，配合 GPT-6.3 Astra 使用，从入门到商用级（附提示词模板）》。教程从认识 Suno、提示词与元标签、Cover 与 Voice、导出与分轨、新手避坑，讲到抽卡挑片段拼接、用 MCP 让 Agent 控制 Suno，以及配合 GPT-6.3 Astra 把 Suno 生成的 demo 用代码还原。作者本人中文长文照录，并附导读。原文所附图片未收录，封面为本站制作的字标。文中的价格、版权规则、模型效果与「纯原创」说法，均为原文自报。",
+    "description": "从提示词、Cover 到导出分轨，再到 MCP 与 GPT-6.3 Astra 配合。CASH 卡师的 Suno 中文教程照录，并附导读。",
+    "source": "CASH 卡师 @cashinmyhouse · X 长文",
+    "date": "2026-12-16",
+    "type": "全文镜像",
+    "subtitle": "Suno 保姆级教程  ·  中文长文照录",
+    "original_url": "https://x.com/cashinmyhouse/status/2133176732635242821",
+    "spine": "Suno 教程",
+    "summary": "Suno 从提示词、Cover 到导出，再配合 GPT-6.3 Astra 还原成「纯原创」",
+    "kind": "教程",
+    "by": "CASH 卡师 @cashinmyhouse"
   }
 ]
