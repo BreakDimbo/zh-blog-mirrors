@@ -3112,5 +3112,20 @@
     "summary": "Google 官方 70 条技巧与提示词，按主题分组导读",
     "kind": "教程",
     "by": "News from Google"
+  },
+  {
+    "slug": "bcherny-how-i-use-claude-code-2026",
+    "title": "我今天如何使用 Claude Code（Boris Cherny）",
+    "desc": "Boris Cherny（@bcherny）于 2026-12-24 03:36（UTC+8）在 X 发布线程，主帖说他在 2024 年创建了 Claude Code，现在的用法和一年前不一样了，随后用 12 条讲他今天的做法：95% 的工作在 Projects（项目）里、5% 在 Slack 的 Tag 里；全部放在云端运行；处处使用 auto mode（自动模式）；给 Claude 一种检查自己工作的办法；大量使用 routines（例行任务）；告诉 Claude 想要什么但不规定得太死；把工具和 MCP 交给 Claude；把产品原则、设计原则和威胁模型写进代码；自动化代码评审、stewarding 和批准；用 Claude 优化一切；让 Claude 做讲解视频和 artifacts（工件）；让 Claude 做那些自己觉得太难的事。作者本人英文线程全文中译并附英文原文，另收录作者在评论区补充了具体做法的回复。原文所附 3 张截图与 1 段视频未收录，封面为本站制作的字标。文中的比例、时长与效果描述均为原文自报。",
+    "description": "Projects、云端、auto mode、验证、routines：Claude Code 创建者 Boris Cherny 的 12 条用法，全文中译，附英文原文与评论区补充。",
+    "source": "Boris Cherny @bcherny · X 线程",
+    "date": "2026-12-24",
+    "type": "全文",
+    "subtitle": "This is how I use Claude Code today  ·  线程全文中译",
+    "original_url": "https://x.com/bcherny/status/2135821781680509089",
+    "spine": "Boris 的 cc 用法",
+    "summary": "Projects、云端、auto mode、验证：Boris Cherny 的 12 条用法",
+    "kind": "教程",
+    "by": "Boris Cherny"
   }
 ]
