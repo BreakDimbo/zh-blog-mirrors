@@ -3082,5 +3082,20 @@
     "summary": "抖音小站等推荐流互动小游戏：能赚什么、怎么构思、怎么申请与提审",
     "kind": "教程",
     "by": "睿奇Re7 @Re7_AI"
+  },
+  {
+    "slug": "pradeepxkapoor-orchard-of-moons",
+    "title": "「月亮果园」：Opus 5.6 的品味与一条导演提示词（Pradeep Kapoor）",
+    "desc": "Pradeep Kapoor（@pradeepXkapoor）于 2026-12-25 08:30（新加坡时间，UTC+8）在 X 发帖「Opus 5.6 has incredible taste! Prompt added」，并在同一时刻的自回复里贴出短片「THE ORCHARD OF MOONS」的完整提示词。提示词把模型设为一部短片的导演、动画师和声音设计师，要求完全用代码制作约 26 秒、1080p、60 fps 的带声短片：老园丁夜里在梯田果园收割月亮，一颗月亮滚落引出潮汐，最后山丘原来是一只巨大的沉睡月兔；并写明色板、世界观、镜头、画风、七条质量标准和五步工作法，包括至少五轮自评修改。作者本人英文帖子全文中译并附英文原文。原文所附视频未收录，封面为本站制作的字标。「品味好得惊人」等评价均为原文自报。",
+    "description": "把模型当成一部短片的导演、动画师和声音设计师：Pradeep Kapoor 公开的「月亮果园」提示词，全文中译，附英文原文。",
+    "source": "Pradeep Kapoor @pradeepXkapoor · X 帖子",
+    "date": "2026-12-25",
+    "type": "全文",
+    "subtitle": "Opus 5.6 has incredible taste!  ·  帖子与提示词全文中译",
+    "original_url": "https://x.com/pradeepXkapoor/status/2136258125313548640",
+    "spine": "月亮果园提示词",
+    "summary": "一条把模型当导演、动画师和声音设计师的代码短片提示词",
+    "kind": "提示词",
+    "by": "Pradeep Kapoor"
   }
 ]
