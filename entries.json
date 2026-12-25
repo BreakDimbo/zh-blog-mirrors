@@ -3097,5 +3097,20 @@
     "summary": "一条把模型当导演、动画师和声音设计师的代码短片提示词",
     "kind": "提示词",
     "by": "Pradeep Kapoor"
+  },
+  {
+    "slug": "newsfromgoogle-70-tips-2026",
+    "title": "2026 年最有用的 70 条技巧与提示词：Google 官方合集导读（News from Google）",
+    "desc": "News from Google（@NewsFromGoogle，Google 官方账号）于 2026-12-23 23:46（UTC+8）发布 X 长文《70 of our most helpful tips and prompts of 2026》，汇集 2026 年分享过的 70 条用法，涉及 Gemini 应用、搜索 AI 模式、Ask Maps、Chrome 中的 Gemini、Gmail、Google 相册、Workspace、Google Antigravity、AI Studio 与 Gemma 4 等。本页为独立中文导读，按主题分为九组，保留原文编号、产品名、数字、日期和适用条件，并列出适用条件与限时优惠：第 9 条至 2027 年 1 月 31 日，任何 Google 账号每月可生成的 AI 视频从 4 个增至 25 个。只用短引，不是全文翻译。原文 9 张图片未收录，封面为本站制作的字标。各项功能、数字与效果描述均为原文自报。",
+    "description": "Google 官方账号汇集的 70 条用法，按主题分组的独立中文导读，附适用条件与限时优惠一览。",
+    "source": "News from Google @NewsFromGoogle · X 长文",
+    "date": "2026-12-23",
+    "type": "导读",
+    "subtitle": "70 of our most helpful tips and prompts of 2026 · 独立中文导读",
+    "original_url": "https://x.com/NewsFromGoogle/status/2135763894199050439",
+    "spine": "谷歌七十条技巧",
+    "summary": "Google 官方 70 条技巧与提示词，按主题分组导读",
+    "kind": "教程",
+    "by": "News from Google"
   }
 ]
