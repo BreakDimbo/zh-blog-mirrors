@@ -3052,5 +3052,20 @@
     "summary": "Suno 从提示词、Cover 到导出，再配合 GPT-6.3 Astra 还原成「纯原创」",
     "kind": "教程",
     "by": "CASH 卡师 @cashinmyhouse"
+  },
+  {
+    "slug": "shijie-minimax-bunny-attention-harness",
+    "title": "面向人类注意力的 Harness 工程：拆解 MiniMax Bunny 的核心机制（ShiJie Xie）",
+    "desc": "ShiJie Xie（@Shijie_MiniMax）于 2026-12-24 12:37（UTC+8）在 X 发布长文《面向人类注意力的 Harness 工程：拆解 MiniMax Bunny 的核心机制》。文章从「模型可以无限扩展，人的注意力不能」出发，拆解 MiniMax Code 中常驻 AI 工作管家 Bunny 的四块核心机制：Inbox / Outbox 的事件驱动常驻底座、软硬异步压缩与持久状态层、一层派发与两步交付验收、克制的主动性。作者本人中文长文照录，并附导读。原文封面与文内图未收录，封面为本站制作的字标。文中的实验数据、行业报告数字与产品进展，均为原文自报。",
+    "description": "模型可以无限扩展，人的注意力不能。MiniMax Bunny 的事件驱动常驻、持久状态层、一层派发与两步验收、克制的主动性。中文原文照录，并附导读。",
+    "source": "ShiJie Xie @Shijie_MiniMax · X 长文",
+    "date": "2026-12-24",
+    "type": "全文镜像",
+    "subtitle": "MiniMax Bunny  ·  中文长文照录",
+    "original_url": "https://x.com/shijie_minimax/status/2135958034560291222",
+    "spine": "Bunny 管家",
+    "summary": "把协调开销交给常驻管家，把注意力留给人",
+    "kind": "长文",
+    "by": "ShiJie Xie @Shijie_MiniMax"
   }
 ]
