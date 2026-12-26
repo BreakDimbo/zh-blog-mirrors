@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>做了一支 45 秒 AI 动画短片，意外爆了：我是怎么做出「电影级三渲二」与丝滑一镜到底的？（全流程复盘）（星星AI）</title>
+<meta name="description" content="星星AI（@XinWEN2001）X 长文：AI 动画短片《当世界不再刻薄 / LESS MEAN, MORE LIGHT》全流程复盘，从内核与视觉隐喻、三渲二油画厚涂画风、6 个生图模型横评、两套风格提示词、角色一致性，到 Kling 4.5 Preview 九宫格分镜板与一镜到底的 4 个锦囊。作者本人中文长文照录，并附导读。数据、模型横评与模型版本均为原文自报。">
+<meta property="og:title" content="做了一支 45 秒 AI 动画短片，意外爆了：我是怎么做出「电影级三渲二」与丝滑一镜到底的？（全流程复盘）（星星AI）">
+<meta property="og:description" content="从内核、三渲二厚涂画风、风格提示词到九宫格分镜板与一镜到底。星星AI 的中文长文照录，并附导读。">
+<meta property="og:image" content="images/cover.webp">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600&family=Cormorant+Garamond:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/article.css"><script defer src="../assets/article.js"></script>
+
+<!-- zbm-nav:head --><link rel="stylesheet" href="../assets/nav.css"><script defer src="../assets/nav.js"></script><!-- /zbm-nav:head -->
+<!-- re:head --><script>(function(d){var r=d.documentElement,q=location.search,on=/[?&]re=on\b/.test(q),off=/[?&]re=off\b/.test(q);if(!off)on=true;try{var t=localStorage.getItem("zbm-theme");if(t==="light"||t==="dark")r.setAttribute("data-theme",t);localStorage.removeItem("zbm-re");if(/[?&]re=on\b/.test(q))localStorage.removeItem("zbm-re2");else if(off)localStorage.setItem("zbm-re2","off");else on=localStorage.getItem("zbm-re2")!=="off"}catch(e){}if(!("noModule" in d.createElement("script")))on=false;r.setAttribute("data-re",on?"on":"off");if(!on)return;var b="../assets/reading-effect/",l=d.createElement("link");l.rel="stylesheet";l.setAttribute("blocking","render");l.href=b+"reading-effect.css";d.head.appendChild(l);var m=d.createElement("script");m.type="module";m.src=b+"reading-effect.js";d.head.appendChild(m);r.classList.add("re-js");setTimeout(function(){if(!r.classList.contains("re-ready"))r.classList.remove("re-js")},8000)})(document)</script><!-- /re:head -->
+</head>
+<body class="za">
+<!-- zbm-nav --><a class="zbm-nav" data-zbm-nav href="../" aria-label="返回录像带书店首页"><span class="zbm-arrow" aria-hidden="true">←</span><span>录像带书店</span></a><!-- /zbm-nav -->
+<!-- za:article v1 -->
+<div class="za-page">
+<header class="za-head">
+<p class="za-kicker" data-za-gen><span>全文镜像</span><time datetime="2026-12-26">2026.12.26</time></p>
+<h1 class="za-title">做了一支 45 秒 AI 动画短片，意外爆了：我是怎么做出「电影级三渲二」与丝滑一镜到底的？（全流程复盘）（星星AI）</h1>
+<p class="za-sub" lang="en" data-za-gen>当世界不再刻薄  ·  中文长文照录</p>
+<p class="za-meta" data-za-gen><span>来源 · 星星AI @XinWEN2001 · X 长文</span><span>收录 · 2026-12-26</span><span><a href="https://x.com/XinWEN2001/status/2136802299020472450" rel="noopener">查看原文 ↗</a></span></p>
+<!-- za:origin --><div class="za-origin"><p class="source">原作者：星星AI（<a href="https://x.com/XinWEN2001" rel="noopener">@XinWEN2001</a>） · 原帖：<a href="https://x.com/XinWEN2001/status/2136802299020472450" rel="noopener">x.com/XinWEN2001/status/2136802299020472450</a>（X 长文，2026-12-26 20:32，UTC+8）。本页为作者本人中文长文照录，并附导读；版权归原作者所有。原文封面、文内图片与实拍动图未收录，封面为本站制作的字标。文中的播放与互动数据、模型横评体感及各模型名称与版本号，以下均为原文自报。如需删除，请<a href="https://github.com/BreakDimbo/zh-blog-mirrors/issues/new?title=Removal%20request">提交移除请求</a>。</p></div><!-- /za:origin -->
+</header>
+<div class="za-layout"><aside class="za-toc" data-za-gen hidden></aside>
+<!-- za:content --><main class="za-content">
+
+<div class="related-guide"><strong>一句话：</strong>星星AI 复盘 45 秒 AI 动画短片《当世界不再刻薄 / LESS MEAN, MORE LIGHT》的全流程：先定内核与视觉隐喻，再用 Midjourney 做「电影级三渲二油画厚涂」，用定妆图锁定角色，最后用 Kling 4.5 Preview 配合九宫格分镜板做长镜头一镜到底。</div>
+
+<figure>
+<img class="cover" src="images/cover.webp" width="1600" height="640" alt="字标封面：左侧英文「LESS MEAN, MORE LIGHT」，右侧标题「当世界不再刻薄」，副题「电影级三渲二与丝滑一镜到底 · 全流程复盘」，下方标注作者星星AI。">
+<figcaption>字标封面（本站制作）。</figcaption>
+</figure>
+
+<nav class="toc"><strong>目录</strong><ol>
+<li><a href="#guide">导读</a></li>
+<li><a href="#original">中文原文照录</a>
+<ol>
+<li><a href="#s1">一、先别急着研究模型：你的「内核与价值观」，才是爆火的真正开关</a></li>
+<li><a href="#s2">二、画风拍板：为什么放弃真人与普通 3D，死磕「电影级三渲二」？</a></li>
+<li><a href="#s3">三、硬核横评：同一套提示词，6 大主流生图模型谁才是「三渲二之王」？</a></li>
+<li><a href="#s4">四、直接可抄！纯文字稳控「三渲二厚涂画风」的 Prompt 公式</a></li>
+<li><a href="#s5">五、人物设定：怎么让主角在十几个场景里不「变脸」？</a></li>
+<li><a href="#s6">六、重头戏：Kling 4.5 Preview 怎么做到「丝滑一镜到底」？</a></li>
+<li><a href="#s7">七、写在最后：画风和技巧终究会过时，但「真诚」与「艺术」是永恒的</a></li>
+</ol>
+</li>
+<li><a href="#embeds">原文嵌入的帖子</a></li>
+<li><a href="#replies">评论区作者补充</a></li>
+</ol></nav>
+
+<h2 id="guide">导读</h2>
+<p>星星AI（X 账号 @XinWEN2001）在 2026 年 12 月 26 日 20:32（UTC+8）发布了这篇中文 X 长文。前一天，作者发布了自己做的 AI 动画短片 <a href="https://x.com/XinWEN2001/status/2136444926254563384" rel="noopener">《Less Mean, More Light》</a>；这篇长文按从 idea、图片到视频的顺序，复盘这支片子是怎么做出来的，并附上风格提示词。</p>
+<ol class="subs">
+<li><strong>内核与视觉隐喻。</strong>作者认为，真正让观众看完并收藏转发的是作品想表达什么，而不是某个「神级 Prompt」。片子想说的是：善良自律的普通人容易把别人随手丢来的恶意当成自己的错；压弯肩膀的重量很多时候并不属于自己；后半段应当明亮温暖。由此生出三组视觉隐喻：冷眼与恶意化作泛着红光、叠在背上的暗色巨石；放下不是喊叫，而是停下来凝视、轻轻一吹、化作轻灰；世界变好，则是同一张工位、同一节地铁从深青蓝翻转到落日暖金。作者把 Antigravity 里的 Gemini Neon 当作总导演兼制片调度，用来头脑风暴、推翻剧本、拆分镜和打磨提示词。</li>
+<li><strong>画风拍板。</strong>真人写实拍超现实隐喻容易出戏；光滑的传统 3D 或普通日漫平涂又太「塑料」。作者最终选择欧美电影级「三渲二油画厚涂风」，并提到《双城之战》《蜘蛛侠：平行宇宙》这一脉的 NPR 美学。作者比较了六个方向，最后选中方向 F：夸张的广角透视、利落的棱角切面和厚涂肌理，深青蓝的失重空间撞上炽烈红光。</li>
+<li><strong>6 个生图模型横评。</strong>作者用同一套刷牙开场提示词测试了 Midjourney、MiniMax H3、Seedream 5.5、Kling Img 4、GPT-Image 2.6 和 Nano Banana。作者的结论是 Midjourney 在艺术审美、构图大胆程度和「3D 体积感 + 2D 厚涂笔触」的平衡上断层领先，因此最终选用；其余五个各有长处，但在空间纵深、戏剧冲突、极端透视、画面呼吸感或立体光影上有所不足。</li>
+<li><strong>两套纯文字提示词与 4 个防塑料感关键词。</strong>模板 1 用于冷压高张力段（深青蓝 + 炽烈红光），模板 2 用于治愈大反转段（落日暖金 + 体积光），均为 16:9，复制后改主体即可。四个关键词是：<code>Stylized 2.5D painterly 3D animation film still</code> 定下三渲二电影剧照的骨架；<code>angular sculptural facial planes</code> 给面部加上雕塑感切面；<code>rough oil and gouache impasto brushstrokes, hand-painted matte texture</code> 换成厚涂油画与哑光手绘肌理；<code>vivid crimson-orange rim light</code> / <code>amber volumetric god rays</code> 用冷暖边缘光控制情绪。</li>
+<li><strong>角色一致性。</strong>出分镜之前，先用 3:4 竖屏生成全身定妆图和两张不同情绪的面部特写，固定三个锚点：深棕色低马尾、松垮的米白色棉质衬衫加深色直筒长裤和帆布包、略带欧美切面感的清秀东亚面孔。之后每张 16:9 分镜图都带上这份角色参考，MJ V7 用 <code>--oref</code>，V6.1 用 <code>--cref</code>。</li>
+<li><strong>Kling 4.5 Preview 与一镜到底的 4 个锦囊。</strong>① 作者说 Kling 4.5 Preview 只支持文生视频和首尾帧，不支持多图「全能参考」，于是把关键分镜按叙事顺序编号拼成 3×3 九宫格，作为参考图或首帧输入，并在提示词里要求按分镜板的美术设定与剧情序列演进，相当于「变相多参生视频」。② 跨场景一镜到底靠三个视觉锚点：所有局部场景悬浮在同一片深青蓝失重虚空里；角色始终带着动势，摄影机同步运动；场景交界处放入泡沫、碎瓷砖、纸页、金色微尘等粒子，充当转场遮罩。③ 用「四段式导演控制结构」写长镜脚本：开头放质感护栏词，然后写清镜头轨迹与焦段变化、物理与微表情联动，再加入视听节奏词。④ 用冷暖色温的对比，加上街角拂尘、同一工位前后镜像这样的闭环，拉出后半段的暖意；作者补充，这些素材最后没有用，是先做加法、后做减法。</li>
+</ol>
+<p>结尾一节回到作者的出发点：画风和技巧会过时，真诚与想传递的价值观才是作品能打动人的部分。</p>
+<p>几点提醒：文中的阅读、点赞与收藏数据，6 个生图模型与 Kling 4.5 Preview 的横评体感，以及各模型名称与版本号（如 Gemini Neon、MiniMax H3、Seedream 5.5、Kling Img 4、GPT-Image 2.6、Nano Banana、Kling 4.5 Preview），以下均为原文自报。原文所附图片与实拍动图本页未收录，正文在相应位置注明。</p>
+
+<h2 id="original">中文原文照录</h2>
+<p class="caption">以下为星星AI X 长文原文，按原文结构照录；原文所附图片与实拍动图未收录。原帖正文：「昨天做的AI动画突然爆了🔥！很多人问这种动画是怎么做的。那我干脆总结一篇文章吧，从idea到图片，再到视频全流程（附上风格提示词），希望对大家有用！人人都可以做出来爆款动画！」</p>
+<h3>做了一支 45 秒 AI 动画短片，意外爆了：我是怎么做出「电影级三渲二」与丝滑一镜到底的？（全流程复盘）</h3>
+
+<p>昨天晚上发了一支自己做的 AI 动画短片《当世界不再刻薄 / LESS MEAN, MORE LIGHT》，说实话发出去的时候完全没想过数据，只是想给这个世界留一点温柔。</p>
+<p>结果一觉醒来，消息直接炸了🔥🔥——短短十几个小时，阅读破 13k，370+ 点赞，220+ 收藏。评论区和私信里全都在问：“这画风绝了，到底怎么出的？”“为什么你的运镜这么丝滑？”“求完整工作流！”</p>
+<p>既然大家这么喜欢，与其一条<span class="garble">��</span><sup class="gn">〔注〕</sup>零碎回复，不如干脆写一篇毫无保留、真刀真枪的全流程复盘教程（我看到也有很多国外的朋友喜欢，那么可以把这个文章发给你的AI，翻译成对应的语言即可）。不管你是刚接触 AI 视频的新手，还是已经在做短片的创作者，希望看完这篇，你都能直接上手做出属于自己、有灵魂、有电影感的作品。</p>
+<h3 id="s1">一、先别急着研究模型：你的「内核与价值观」，才是爆火的真正开关</h3>
+<p>很多人一上来就问我：“求个神级 Prompt！”</p>
+<p>但我必须很真诚地说一句大实话：工具每天都在迭代，画风只是外衣，真正能让观众停下来看完、甚至红着眼眶点下收藏和转发的，永远是你到底想表达什么。</p>
+<p>这支片子之所以动笔，是因为前两天刷到了一些让人心里非常沉重、非常可惜的事。我不想去发泄戾气，也不想拍成一个苦大仇深的控诉片——那样太消耗情绪了，而且热点总会被新的热搜盖过去。</p>
+<p>我想表达的价值观其实很朴素，也很普世：</p>
+<p><strong>看见那些无声的重量：</strong>在成长的路上，无论是优绩主义的催促、餐桌上的沉默否定、冷漠的通勤车厢，还是职场里的区别对待，越是善良自律的普通人，越容易把别人随手丢来的恶意当成自己的错，默默背在肩上。</p>
+<p><strong>完成一次温柔的「去魅」：</strong>压弯你肩膀的那些重量，很多时候其实根本不属于你。别人的刻薄，你不往心里接，轻轻吹一口气，它就散成灰了。</p>
+<p><strong>留下善意的闭环：</strong>谁规定所有的花都要在同一阵风里盛开？我希望片子的后半段是明亮、温暖、充满阳光的——当世界少一点刻薄、多一点耐心和温柔，我们都会很好。</p>
+<p>有了这个足够扎实的内核，后面所有的视觉隐喻就自然生长出来了：</p>
+<p>冷眼与恶意 → 具象化为一块块泛着炽烈红光、不断叠加在背上的暗色巨石；</p>
+<p>去魅与放下 → 不靠大喊大叫，而是停下来凝视它，然后温柔一吹、化作轻灰；</p>
+<p>世界变好 → 同一张工位、同一节地铁，从冰冷窒息的深青蓝，在落日暖金里翻转成前辈耐心指教新人、陌生人顺手扶稳彼此的温柔画面。</p>
+<p><strong>关于我的「幕后总导演」：</strong>这次从头到尾，我是把 Antigravity 里的 Gemini Neon 当作我的总导演兼制片调度师来用的。无论是前期一起头脑风暴、推翻了三四版过于沉重或俗套的剧本，还是后来拆解分镜、把控冷暖节奏、打磨纯文字提示词，都是和它反复拉扯磨出来的。当然，大家完全可以换成任何自己顺手的 Agent，工具只是你的副驾驶，方向盘永远握在创作者自己的心里。</p>
+<h3 id="s2">二、画风拍板：为什么放弃真人与普通 3D，死磕「电影级三渲二」？</h3>
+<p>内核定好之后，下一个决定成片生死的问题就是：用什么美术语言去承载它？</p>
+<p>我一开始也在真人写实、纯 2D 动漫和 3D 之间纠结过：</p>
+<p><strong>真人写实风：</strong>用来拍“背着巨石狂奔、一吹成灰”这种超现实隐喻，非常容易出戏，像五毛特效的廉价网大；</p>
+<p>光滑的传统 3D / 普通日漫平涂：情绪质感太“轻”、太塑料，撑不起“压迫感与释怀感”的剧烈情绪反差。</p>
+<p>最终我把目光锁死在了欧美电影级「三渲二油画厚涂风」（类似《双城之战》《蜘蛛侠：平行宇宙》那一脉的 NPR 非真实感美学）：既有 3D 渲染精准的立体体积与光影穿透力，表面又覆盖着粗犷、充满情绪张力的手绘油画与刮刀笔触。</p>
+<p>以提示词为例：</p>
+<pre><code>Stylized 2.5D painterly 3D animation film still, extreme wide-angle dynamic close-up of a 22-year-old East Asian young woman in a loose cream-white shirt brushing her teeth energetically with white toothpaste foam around her mouth, eyes wide and bright with morning determination, leaning slightly toward the right, standing at a floating partial tiled bathroom wall and ceramic sink suspended inside a vast deep hazy teal-blue surreal void with faint drifting silhouettes of city furniture in the background, dramatic vivid crimson-orange rim light on her shoulder and messy dark hair, rough oil and gouache impasto brushstrokes, expressive hand-painted texture</code></pre>
+<p>即便确定了“三渲二”，细节方向也足足踩了好几轮坑。下面这组 3×2 画风探索实测图，能很直观看到我一步步筛掉哪些“差一口气”的方向，最终定下右下角那个视觉王炸：</p>
+<p class="caption">［原文此处配有一组 3×2 画风探索实测图，本页未收录。］</p>
+<p><strong>方向 A（重厚涂表现主义）：</strong>笔触太狂野，眼球和色彩偏暗黑猎奇，观众容易被吓到而不是共情；</p>
+<p><strong>方向 B（高饱和清透三渲二）：</strong>人物灵动，但画面太干净，少了那种情绪颗粒感；</p>
+<p><strong>方向 C/D/E：</strong>要么镜头透视太保守，要么五官边缘糊成一团，要么黏土质感太重不够灵巧；</p>
+<p>★ 最终选中（方向 F · 电影级三渲二油画厚涂）：既有极度夸张的广角透视张力，又有利落的棱角切面和厚涂肌理；深青蓝的失重空间撞上高饱和的炽烈红光，只看一帧，故事感和电影质感就直接溢出来了！</p>
+<h3 id="s3">三、硬核横评：同一套提示词，6 大主流生图模型谁才是「三渲二之王」？</h3>
+<p>为了帮大家省下试错的算力和会员费，我直接拿同一套刷牙开场提示词，把市面上 6 个热门生图模型拉出来溜了一圈，结果放在一起高下立判：</p>
+<p class="caption">［原文此处配有 6 个生图模型的对比图，本页未收录。］</p>
+<p>说下我最真实的实测体感：</p>
+<p>Midjourney（★ 最终选用 · 美学断层 TOP 1）：在艺术审美、构图大胆程度（极端仰角+失重碎片）以及“3D 体积感 + 2D 厚涂笔触”的融合平衡上，MJ 依然是断层领先的王者。那种“一眼大片”的高级感，目前确实最稳。</p>
+<p><strong>MiniMax H3：</strong>油画颜料堆积感给得很足，但整体偏纯 2D 平面油画，缺少三渲二该有的空间纵深与镜头冲击力。</p>
+<p><strong>Seedream 5.5：</strong>不得不夸，它画出来的光影通透度和人物美感非常讨喜！只是气质天然偏向唯美日系动漫，拿来做这套需要一点“粗粝锋芒与戏剧冲突”的片子，显得稍微太乖了一点。</p>
+<p><strong>Kling Img 4：</strong>氛围浪漫柔和，像文艺油画插画，但在极端透视变形和情绪张力上偏保守。</p>
+<p><strong>GPT-Image 2.6：</strong>指令遵循极强、笔触肌理也很扎实，但构图信息塞得有点满，画面呼吸感略逊一筹。</p>
+<p><strong>Nano Banana：</strong>欧美手绘漫画感很正，线稿干净利落，但立体光影偏平，少了电影镜头的大气感。</p>
+<p>结论很简单：如果你要做偏电影美学、强风格化的动画短片，出图环节无脑冲 Midjourney，底子打好了，后面进视频模型事半功倍！</p>
+<h3 id="s4">四、直接可抄！纯文字稳控「三渲二厚涂画风」的 Prompt 公式</h3>
+<p>很多朋友以为这种极具辨识度的质感必须靠很复杂的插件或外挂，其实只要把画风肌理、几何造型、色彩对撞、镜头透视四个维度的纯文字关键词写准、写透，Midjourney 就能稳定出这种电影剧照级质感。</p>
+<p>分享两个我实战打磨出来、直接复制改主体就能用的纯文字提示词模板（16:9 横屏）：</p>
+<p><strong>模板 1：冷压高张力段（深青蓝 + 炽烈红光对撞）</strong></p>
+<pre><code>Stylized 2.5D painterly 3D animation film still, extreme wide-angle dynamic close-up of a 22-year-old East Asian young woman in a loose cream-white shirt brushing her teeth energetically with white toothpaste foam around her mouth, eyes wide and bright with morning determination, standing at a floating partial tiled bathroom wall and ceramic sink suspended inside a vast deep hazy teal-blue surreal void with faint drifting silhouettes of city furniture in the background, angular sculptural facial planes, dramatic vivid crimson-orange rim light on her shoulder and messy dark hair, rough oil and gouache impasto brushstrokes, expressive hand-painted matte texture, subtle film grain --ar 16:9</code></pre>
+<p><strong>模板 2：治愈大反转段（高饱和落日暖金 + 体积光）</strong></p>
+<pre><code>Stylized 2.5D painterly 3D animation film still, joyful fluid medium tracking shot along a wide open golden-hour sunlit city boulevard lined with glowing autumn-gold trees and swaying wild yellow flowers in the grass, the young East Asian woman in her fluttering cream-white shirt walks and lightly jogs forward at her own relaxed happy pace, shoulders completely unburdened, smiling brightly with her hair blowing in the warm sunset breeze, radiant golden-hour backlighting, dreamy amber volumetric god rays and soft glowing halation, visible thick oil paint and palette knife brushstrokes --ar 16:9</code></pre>
+<p>拆解里面的 4 个「防塑料感」核心咒语：</p>
+<p>Stylized 2.5D painterly 3D animation film still：先定死“三渲二电影剧照”的骨架；</p>
+<p>angular sculptural facial planes：给面部加上雕塑感几何切面，瞬间告别甜腻网红脸和廉价 CG 脸；</p>
+<p>rough oil and gouache impasto brushstrokes, hand-painted matte texture：把光滑的 3D 塑料表面彻底替换成粗犷厚涂油画与哑光手绘肌理；</p>
+<p>vivid crimson-orange rim light / amber volumetric god rays：用极端冷暖边缘光打通全片的情绪开关。</p>
+<h3 id="s5">五、人物设定：怎么让主角在十几个场景里不「变脸」？</h3>
+<p>做 AI 叙事动画，最怕上一秒是清冷文艺女，下一秒变成韩系女团脸。我的秘诀是：在出分镜之前，先花精力把女主角的「视觉锚点」定死。</p>
+<p>我专门先用 3:4 竖屏 生成了全身比例定妆图和两张不同情绪的面部特写，把她最核心的几个识别符号极简化、强固定：</p>
+<p><strong>发型锚点：</strong>略微凌乱、带自然碎发的深棕色低马尾（有动态感，跑起来发丝飞扬极好看）；</p>
+<p><strong>穿搭锚点：</strong>一件略显松垮的米白色棉质衬衫 + 深色直筒长裤 + 帆布包（米白色在前半段深青蓝背景下极其醒目，打上红光或暖金光都能完美显色，堪称天然反光板！）；</p>
+<p><strong>五官锚点：</strong>略带欧美切面感的清秀东亚女孩，眼睛大而清澈，带着一点普通人的<span class="garble">��</span><sup class="gn">〔注〕</sup>真与倔强。</p>
+<p class="caption">［原文此处配有定妆图，本页未收录。］</p>
+<p>定妆图选好之后，后面让 Agent 帮我梳理全片分镜脚本，每生成一张 16:9 分镜图都带上她的固定角色参考（MJ V7 用 --oref，V6.1 用 --cref），全片的一致性直接稳如泰山。</p>
+<h3 id="s6">六、重头戏：Kling 4.5 Preview 怎么做到「丝滑一镜到底」？（附 4 大实战锦囊 + 实拍 GIF）</h3>
+<p>图片出得再美，动起来如果像“PPT 缓慢平移+人物僵硬抽搐”，观众三秒就划走了。这次视频生成我主力用的是 Kling 4.5 Preview——实话实说，它在动画物理动势、长镜头运镜调度和情绪微表情上的表现，真的把我惊艳到了（最高支持拉满到 45 秒！）。</p>
+<p>很多人在评论区疯狂夸我这支片子的运镜丝滑、场景切换像一镜到底、情绪张力极强。这里我不藏私，把我实测总结出来的 4 个核心锦囊妙计 一次性拆开讲透：</p>
+<h4>锦囊一：用「九宫格分镜板」，破解 Kling 4.5 不支持多参生视频的痛点！</h4>
+<p>目前 Kling 4.5 Preview 有个小限制：只支持文生视频和首尾帧，不支持像 Seedance 那样同时丢好几张图做“全能参考”。</p>
+<p>那如果想让模型在一段长镜头里，牢牢记住多个关键场景的美术、人物穿搭、色调演变和分镜构图怎么办？</p>
+<p>神技来了：直接把你的核心分镜图拼成一张 3×3 的「九宫格分镜板」！</p>
+<p class="caption">［原文此处配有九宫格分镜板图，本页未收录。］</p>
+<p>就像上面这张图一样，把关键帧按叙事顺序编好号排成九宫格，直接作为参考图/首帧输入给模型，并在提示词里明确指令按分镜板的美术设定与剧情序列依次演进。这相当于物理外挂级的“变相多参生视频”，能极大压低长镜头中段的人物漂移和画风跑偏，特别适合做强连续性的概念动画！</p>
+<h4>锦囊二：跨场景「一镜到底」丝滑不跳帧的秘密——三大视觉锚点</h4>
+<p>为什么很多人的首尾帧一生成，中间就变成诡异的“强行溶解变形”，而我的“刷牙 → 穿越虚空 → 落座悬浮工位”却像摄影机真实飞过去一样丝滑？</p>
+<p class="caption">［原文此处配有实拍动图，本页未收录。］</p>
+<p>核心在于写视频提示词时，必须主动给模型埋下三个「视觉锚点」：</p>
+<p><strong>公共空间锚点：</strong>前半段所有局部场景（洗漱台、工位、长廊、倾斜大道）全都悬浮在同一片「深青蓝色失重虚空」里。只要底层空气和色调不断裂，模型就能极度自然地把前一个场景的碎片甩到身后，把下一个场景推到眼前；</p>
+<p><strong>动势向量锚点：</strong>绝不让角色原地干站着切场！注意看上面动图，女孩刷完牙是向前俯冲跃出，摄影机同步高速旋转拉远再俯冲推近——用连贯的运动加速度，把观众的注意力死死锁在主角身上，场景切换就成了顺理成章的视觉魔术；</p>
+<p><strong>粒子遮罩转场：</strong>在两个场景的交界处，刻意塞入大量动态碎屑（如飞溅的牙膏泡沫、碎裂的瓷砖、轰然爆散的白色纸页、飞舞的金色微尘），这些粒子就是天然的“电影级动态转场遮罩”！</p>
+<h4>锦囊三：用「情绪加速度曲线」写长镜脚本，拒绝平铺直叙！</h4>
+<p>这是让 AI 视频瞬间拥有“大导演呼吸感”的最关键一招。不要只写“女孩在跑，后面有石头”，要把镜头当成一个有情绪的摄影师来指挥！</p>
+<p>看看这段从工位崩塌 → 红泡冷眼漩涡 → 背负红石山倾斜大道狂奔的实拍动图：</p>
+<p class="caption">［原文此处配有实拍动图，本页未收录。］</p>
+<p>再对比紧接着下一秒的骤停凝视 → 推进特写 → 轻触一吹成灰：</p>
+<p class="caption">［原文此处配有实拍动图，本页未收录。］</p>
+<p>注意到这两段强烈的快慢反差了吗？我在写 Kling 4.5 长镜提示词时，专门设计了一套「四段式导演控制结构」（大家可以直接套用这个结构去写自己的视频提示词）：</p>
+<p><strong>1. 质感护栏词（放最开头，防中段滑回写实 3D）：</strong>电影级三渲二油画厚涂动画一镜到底长镜头，全程严守粗犷油画与刮刀笔触肌理、雕塑感几何切面与高反差冷暖边缘光，高速运动边缘呈现飞散的油画笔触拖尾，严禁转为光滑写实 3D。</p>
+<p><strong>2. 镜头轨迹与焦段变化（明确告诉摄影机怎么飞）：</strong>不要只写“镜头拉远”，要写清空间运动动词——例如 超广角贴脸急推 → 360度螺旋拉远甩出 → 低机位广角仰拍高速贴地跟拍；到了抒情段落，立刻切换成 镜头近乎静止留白 2 秒 → 极其缓慢平稳地推轨绕移至眼部微距特写。</p>
+<p><strong>3. 物理与微表情联动（让角色真正“演”起来）：</strong>比如在“一吹成灰”那镜里，我细化到了肌肉与材质的微观联动：她原本紧绷微微起伏的肩膀彻底松弛，指尖轻触红石表面的一刹那，坚硬暗沉的岩石从触点处迅速龟裂失去重力，伴随轻柔的一口气息，崩解成无数毫无重量的炽红轻烟与细碎光尘向画面右侧轻盈飘散，眼底从疲惫戒备转为清澈释然的浅笑。</p>
+<p><strong>4. 视听节奏词引导（给模型暗埋“剪辑拍点”）：</strong>在提示词里直接加入 节奏全面加速、压迫感层层堆叠、世界仿佛瞬间静音、呼吸放缓、如春风拂面般舒展轻快 这类情绪节奏词，Kling 4.5 生成出来的物理运动速率会自带极其精准的“电影变速感”！</p>
+<h4>锦囊四：用「冷暖色温杠杆」+「场景镜像闭环」，把情绪后劲拉到满分</h4>
+<p>前半段我们把冷青蓝和炽烈红光的压迫感拉到了极致，后半段怎么让观众心里一下子暖起来？</p>
+<p>除了让女孩跨进落日暖金的大道自由奔跑，我还专门设计了两个极其温柔的细节：</p>
+<p><strong>第一处：</strong>街角拂尘，把“自救”升华为“接住他人”。 路过街角时，女孩看见另一个被红石压弯腰的陌生年轻人，没有高高在上的说教，只是微笑着伸手轻轻一拂——红石瞬间化作漫天金色星尘消散，两人沐浴在夕阳里相视而笑：</p>
+<p class="caption">［原文此处配有对应画面，本页未收录。］</p>
+<p><strong>第二处：</strong>前后镜像闭环——同一个工位，不同的温度。 前半段在冰冷的蓝色工位里，是冷脸转身和砸下来的文件山；而到了后半段暖金色的夕阳里，同样是一张办公桌，换成了戴眼镜、笑容慈祥的前辈俯下身，耐心地指着电脑屏幕一点点教新人，新人豁然开朗低头记笔记：</p>
+<p class="caption">［原文此处配有对应画面，本页未收录。］</p>
+<p>不需要喊一句“职场不要霸凌”的口号，光是把同一个日常场景放在“冷漠 vs 温柔”两套光影里做对照，观众心里就已经翻江倒海了。（当然这些素材最后没有用！选择了简单的方式做呈现。所以是先做加法，后做减法。）</p>
+<h3 id="s7">七、写在最后：画风和技巧终究会过时，但「真诚」与「艺术」是永恒的</h3>
+<p>复盘写到这里，该分享的选图、模型横评、提示词、九宫格玩法和运镜锦囊，差不多全都分享了。</p>
+<p>但在敲下最后这几行字的时候，我心里其实一直在想另一件事。</p>
+<p>这两天后台收到很多私信，有人夸画风惊艳，有人问技术细节，但最让我破防的，是那些只在评论区轻轻留下一句“看哭了”的陌生人。</p>
+<p>其实聊了这么多技巧，我越来越清楚一件事：画风好不好看、用了什么模型、运镜有多炫技，说到底都不是最重要的。 明年一定会有比今天强十倍的新模型，一键就能出比这更丝滑十倍的画面。</p>
+<p>真正不可替代、真正能穿透屏幕击中人心的，永远是你内心滚烫的表达欲，和你想传递的价值观。</p>
+<p>当我觉得这个世界似乎太急躁、太容易习惯性刻薄，需要多一点爱、多一点包容与温暖的时候，我就知道——我该用自己的方式发声了。</p>
+<p>不必激烈地去指责谁，也不必局限在某一件具体的事里。因为我们每个人，在漫长的人生里都难免会撞上几阵突如其来的寒风，都会有孤单、自我怀疑、觉得扛不住的脆弱时刻。</p>
+<p>热点很快会被时间冲淡，但艺术作品是永恒的。 我希望哪怕过了很久很久，当未来某一个深夜，又有某个同样认真、善良、却因为别人一句刻薄话而躲在被子里偷偷难过的年轻人，偶然刷到这支小小的短片时——它能像一盏一直亮着的暖黄色小灯，轻<span class="garble">���</span><sup class="gn">〔注〕</sup>拍拍他们的肩膀说：</p>
+<p>压弯你肩膀的那些重量，其实从来都不属于你。 谁规定，所有的花都要在同一阵风里盛开？ 每个人收获生命、面对这个世界，本身就已经付出了巨大的勇气和毅力。 其实，你已经很棒了。</p>
+<p>最后，还是那个最朴素、也最真挚的愿望： 希望这个世界少一点刻薄，多一点温柔。希望每一个认真活着的你，都能被世界温柔以待。</p>
+<p>我们一起加油 :)💛</p>
+
+<p class="caption">〔注〕原文文本中有三处字符无法正常显示（分别在「与其一条……零碎回复」、「普通人的……真与倔强」、「轻……拍拍他们的肩膀」），本页按原样保留这些字符，未作补写。</p>
+
+<h2 id="embeds">原文嵌入的帖子</h2>
+<p>原文嵌入了以下 7 条帖子。其中一条是作者 2026 年 12 月 25 日 20:52（UTC+8）发布的原片帖，另外 6 条是其他用户在原片帖下的评论。</p>
+<ul>
+<li>原片帖：星星AI（<a href="https://x.com/XinWEN2001" rel="noopener">@XinWEN2001</a>），<a href="https://x.com/XinWEN2001/status/2136444926254563384" rel="noopener">x.com/XinWEN2001/status/2136444926254563384</a>。「今天沉浸式做了一支小动画《Less Mean, More Light》 用midjourney出三渲二风格的美学图，搭配 Kling 4.5 preview做的，不得不说 kling 的动画效果还是强。……」</li>
+<li><a href="https://x.com/e2iwe/status/2136636448736682246" rel="noopener">@e2iwe 的评论</a>：「做的真好 有心了 愿世界温柔以待」</li>
+<li><a href="https://x.com/LusohanStudios/status/2136631202488483996" rel="noopener">@LusohanStudios 的评论</a>：「She's carrying way too much weight... such a battle」</li>
+<li><a href="https://x.com/0xInk_/status/2136657675928891858" rel="noopener">@0xInk_ 的评论</a>：「so good !」</li>
+<li><a href="https://x.com/sehansanjula/status/2136740188072415493" rel="noopener">@sehansanjula 的评论</a>：「There's something quite moving about making an animation for ordinary people just trying to get through their days. The message lands.」</li>
+<li><a href="https://x.com/iamsiyabend/status/2136788391287001485" rel="noopener">@iamsiyabend 的评论</a>：「çok güzel」</li>
+<li><a href="https://x.com/motionpalette_/status/2136789486285811795" rel="noopener">@motionpalette_ 的评论</a>：「かわいいー！！！」</li>
+</ul>
+
+<h2 id="replies">评论区作者补充</h2>
+<p>作者在这篇长文的评论区回复了读者，其中几条补充了做法或取舍：</p>
+<ul>
+<li><a href="https://x.com/leoji0788/status/2136835128307638501" rel="noopener">@leoji0788 问</a>：「风格提示词里，你觉得哪一部分对画风一致性影响最大？」<a href="https://x.com/XinWEN2001/status/2136840993202917678" rel="noopener">作者回复</a>：「开头的权重比较大」</li>
+<li><a href="https://x.com/DemiInsight/status/2136805325164753014" rel="noopener">@DemiInsight 评论</a>九宫格分镜板。<a href="https://x.com/XinWEN2001/status/2136805614009594326" rel="noopener">作者回复</a>：「解决了kling目前不支持“多参视频”的痛点hhhh 算个小技巧」</li>
+<li><a href="https://x.com/GrubDevAI/status/2136814980880282061" rel="noopener">@GrubDevAI 评论</a>：「先做加法再做减法那句也实在，镜像工位最后没用上，说明你剪的时候手够狠。」<a href="https://x.com/XinWEN2001/status/2136820090800931195" rel="noopener">作者回复</a>：「对对 先做加法 后做减法，觉得可能不需要那个片段了」</li>
+<li><a href="https://x.com/AdrianTu712/status/2136803918198034930" rel="noopener">@AdrianTu712 评论</a>真人风格容易显得廉价。<a href="https://x.com/XinWEN2001/status/2136805294017769622" rel="noopener">作者回复</a>：「yes，选择动画也是一种意向化的表达」</li>
+<li><a href="https://x.com/joetao8877/status/2136849763010289938" rel="noopener">@joetao8877 评论</a>内核与专业素养同样重要。<a href="https://x.com/XinWEN2001/status/2136862005244158001" rel="noopener">作者回复</a>：「是这样的 taste is all we need」</li>
+</ul>
+
+</main><!-- /za:content -->
+</div>
+<footer class="za-foot">
+<!-- za:foot --><div class="za-foot-orig"><p>原文：星星AI（<a href="https://x.com/XinWEN2001" rel="noopener">@XinWEN2001</a>）的 X 长文「做了一支 45 秒 AI 动画短片，意外爆了：我是怎么做出「电影级三渲二」与丝滑一镜到底的？（全流程复盘）」。原帖：<a href="https://x.com/XinWEN2001/status/2136802299020472450" rel="noopener">x.com/XinWEN2001/status/2136802299020472450</a>。本页为中文原文照录并附导读；封面为本站制作的字标。下架请求：<a href="https://github.com/BreakDimbo/zh-blog-mirrors/issues/new?title=Removal%20request">提交 issue</a>。</p></div><!-- /za:foot -->
+<div class="za-foot-std" data-za-gen>
+<p>非官方中文镜像 / 翻译 / 评述，仅供阅读学习；原文与配图版权归原作者及权利人所有。原文：<a href="https://x.com/XinWEN2001/status/2136802299020472450" rel="noopener">x.com/XinWEN2001/status/2136802299020472450</a>。如需删除，请 <a href="https://github.com/BreakDimbo/zh-blog-mirrors/issues/new?title=Removal%20request">提交移除请求</a>。</p>
+<p><span class="mark">zh-blog-mirrors</span> · <a href="../">返回文库首页</a> · <a href="https://github.com/BreakDimbo/zh-blog-mirrors">GitHub</a></p>
+</div>
+</footer>
+</div>
+</body>
+</html>
