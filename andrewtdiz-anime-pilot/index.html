@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>「Anime Pilot」：用 TypeScript 在 Clay Engine 里纯代码烘焙出的 3D 动漫角色</title>
+<meta name="description" content="andrewtdiz/anime-pilot 项目导读：不用 Blender、不用现成模型文件，用 TypeScript 在 Clay Engine 0.5.8 里纯代码烘焙出一个 3D 动漫角色，附通用 Claude Code 技能 anime-character-in-code。仓库为 MIT（Copyright (c) 2026 Andrew DiZenzo），prompt/ 下的参考图除外。本页为项目导读，附录为 README 全文中译、英文原文与 LICENSE 原文。封面为字标。耗时、面数、文件体积等均为 README 原文自述。">
+<meta property="og:title" content="「Anime Pilot」：用 TypeScript 在 Clay Engine 里纯代码烘焙出的 3D 动漫角色">
+<meta property="og:description" content="纯代码烘焙的 3D 动漫角色，附通用 Claude Code 技能。仓库 MIT（prompt/ 参考图除外）。导读 + README 中译。">
+<meta property="og:image" content="images/cover.webp">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600&family=Cormorant+Garamond:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/article.css"><script defer src="../assets/article.js"></script>
+
+<!-- zbm-nav:head --><link rel="stylesheet" href="../assets/nav.css"><script defer src="../assets/nav.js"></script><!-- /zbm-nav:head -->
+<!-- re:head --><script>(function(d){var r=d.documentElement,q=location.search,on=/[?&]re=on\b/.test(q),off=/[?&]re=off\b/.test(q);if(!off)on=true;try{var t=localStorage.getItem("zbm-theme");if(t==="light"||t==="dark")r.setAttribute("data-theme",t);localStorage.removeItem("zbm-re");if(/[?&]re=on\b/.test(q))localStorage.removeItem("zbm-re2");else if(off)localStorage.setItem("zbm-re2","off");else on=localStorage.getItem("zbm-re2")!=="off"}catch(e){}if(!("noModule" in d.createElement("script")))on=false;r.setAttribute("data-re",on?"on":"off");if(!on)return;var b="../assets/reading-effect/",l=d.createElement("link");l.rel="stylesheet";l.setAttribute("blocking","render");l.href=b+"reading-effect.css";d.head.appendChild(l);var m=d.createElement("script");m.type="module";m.src=b+"reading-effect.js";d.head.appendChild(m);r.classList.add("re-js");setTimeout(function(){if(!r.classList.contains("re-ready"))r.classList.remove("re-js")},8000)})(document)</script><!-- /re:head -->
+</head>
+<body class="za">
+<!-- zbm-nav --><a class="zbm-nav" data-zbm-nav href="../" aria-label="返回录像带书店首页"><span class="zbm-arrow" aria-hidden="true">←</span><span>录像带书店</span></a><!-- /zbm-nav -->
+<!-- za:article v1 -->
+<div class="za-page">
+<header class="za-head">
+<p class="za-kicker" data-za-gen><span>导读 + README 中译</span><time datetime="2026-12-27">2026.12.27</time></p>
+<h1 class="za-title">「Anime Pilot」：用 TypeScript 在 Clay Engine 里纯代码烘焙出的 3D 动漫角色</h1>
+<p class="za-sub" lang="en" data-za-gen>andrewtdiz/anime-pilot · 导读 + README 全文中译</p>
+<p class="za-meta" data-za-gen><span>来源 · GitHub · andrewtdiz/anime-pilot（andrewtdiz，MIT）</span><span>收录 · 2026-12-27</span><span><a href="https://github.com/andrewtdiz/anime-pilot" rel="noopener">查看原文 ↗</a></span></p>
+<!-- za:origin --><div class="za-origin"><p class="source">作者：andrewtdiz（<a href="https://github.com/andrewtdiz" rel="noopener">GitHub @andrewtdiz</a>） · 仓库：<a href="https://github.com/andrewtdiz/anime-pilot" rel="noopener">andrewtdiz/anime-pilot</a>（<a href="https://github.com/andrewtdiz/anime-pilot/blob/mainline/LICENSE" rel="noopener">MIT License</a>，Copyright (c) 2026 Andrew DiZenzo；<code>prompt/</code> 下的参考图除外） · 核对：2026-12-27（UTC+8） · <a href="https://github.com/BreakDimbo/zh-blog-mirrors/issues/new?title=Removal%20request">移除请求</a></p></div><!-- /za:origin -->
+</header>
+<div class="za-layout"><aside class="za-toc" data-za-gen hidden></aside>
+<!-- za:content --><main class="za-content">
+
+<p class="lede"><strong>Anime Pilot</strong> 是 andrewtdiz 放在 GitHub 上的一个开源项目：一个 3D 动漫角色，完全由 TypeScript 代码在 <a href="https://clayengine.com" rel="noopener">Clay Engine</a> 里“烘焙”出来。仓库里不用 Blender，不用网格生成器，也没有现成的模型文件；README 写明使用 Clay 0.5.8，第一次运行 <code>clay run</code> 时，角色会被烘焙成 <code>assets/models/pilot.glb</code>。仓库还附带一份通用的 Claude Code 技能 <code>anime-character-in-code</code>，把这个角色背后的制作方法整理成了可以复用的步骤。仓库以 MIT 许可发布，<code>prompt/</code> 下的参考图除外。</p>
+
+<div class="notice"><strong>版权说明：</strong>仓库以 MIT License 发布（Copyright (c) 2026 Andrew DiZenzo），<code>prompt/</code> 下的参考图除外。本页为项目导读，附录为 README 全文中译、英文原文与 LICENSE 原文；封面为字标，未收录仓库图片。作者：andrewtdiz · 原文：<a href="https://github.com/andrewtdiz/anime-pilot" rel="noopener">github.com/andrewtdiz/anime-pilot</a> · <a href="https://github.com/BreakDimbo/zh-blog-mirrors/issues/new?title=Removal%20request">移除请求</a>。</div>
+
+<figure>
+<img class="cover" src="images/cover.webp" width="1600" height="640" alt="字标封面：左侧英文「ANIME PILOT」与斜体「built from code」，右侧标题「代码烘焙的动漫角色」，副题「纯代码生成 3D 动漫角色 · 附通用 Claude Code 技能」，下方五个标签：切片建模、着色器眼睛、弹簧头发、六档步态、无窗口渲染。">
+<figcaption>字标封面（本站制作）。</figcaption>
+</figure>
+
+<nav class="toc"><strong>目录</strong><ol>
+<li><a href="#what">这是什么</a></li>
+<li><a href="#how">角色是怎么做出来的</a></li>
+<li><a href="#run">烘焙与运行</a></li>
+<li><a href="#files">代码放在哪里</a></li>
+<li><a href="#skill">随仓附带的 Claude Code 技能</a></li>
+<li><a href="#not-computed">哪些不是当场算出来的</a></li>
+<li><a href="#license-note">许可</a></li>
+<li><a href="#related">相关阅读</a></li>
+<li><a href="#readme-zh">附录 A：README 全文中译</a></li>
+<li><a href="#readme-en">附录 B：README 英文原文</a></li>
+<li><a href="#license">附录 C：LICENSE（MIT）原文</a></li>
+</ol></nav>
+
+<h2 id="what">这是什么</h2>
+<p>README 的第一句话是：“An anime character built entirely from code in Clay Engine.”——一个完全用代码在 Clay Engine 里做出来的动漫角色。紧接着说明：不用 Blender，不用网格生成器，仓库里也没有模型文件，角色由 TypeScript 在不到一分钟里自己烘焙出来。</p>
+<p>README 列出四个要点：</p>
+<ul>
+<li><strong>身体、脸、头发和衣服</strong>都由在图纸上量出的数字表计算而来，共 253,000 个三角形。</li>
+<li><strong>眼睛由着色器绘制</strong>，依据的是曲线，所以特写时依然清晰，会眨眼，并随视角移动而闪光。</li>
+<li><strong>头发和外套</strong>靠弹簧摆动，并贴靠在身体上。</li>
+<li><strong>每一步</strong>也都来自数字，从散步到冲刺共六种步态。</li>
+</ul>
+<p>以上耗时（不到一分钟）、面数（253,000 个三角形）以及下文的文件体积（15 MB），均为 README 原文自述。</p>
+
+<h2 id="how">角色是怎么做出来的</h2>
+<p>README 用一张表格配上制作过程影片的静帧，概括了六个部分的做法：</p>
+<div class="table-wrap"><table>
+<thead><tr><th>部分</th><th>README 的说明</th></tr></thead>
+<tbody>
+<tr><td><strong>身体</strong></td><td>每一行是一个切片：高度、宽度、深度。再围绕这些切片铺上一层表面。</td></tr>
+<tr><td><strong>头发</strong></td><td>发丝沿着从图纸上描出的点生长。</td></tr>
+<tr><td><strong>衣服</strong></td><td>外套是一张穿过各个横截面的薄片。改动下摆，它就会重新裁剪。</td></tr>
+<tr><td><strong>眼睛</strong></td><td>没有贴图，只有着色器里的曲线和颜色。</td></tr>
+<tr><td><strong>绑定</strong></td><td>每个点都知道是哪些骨骼带着它。</td></tr>
+<tr><td><strong>动作</strong></td><td>速度、倾斜、膝盖和手臂，每种步态对应一张很短的表。</td></tr>
+</tbody>
+</table></div>
+<p>换句话说，建模是“切片 + 铺面”，眼睛是着色器里的曲线，动作是按步态分表的数字。想验证这一点，README 建议改一个数字，比如 <code>models/coat.ts</code> 里 <code>HEM</code> 中的某个高度，再运行一次，外套就会变短或变长。</p>
+
+<h2 id="run">烘焙与运行</h2>
+<p>README 写明项目使用 Clay 0.5.8。在仓库文件夹里运行：</p>
+<pre><code>clay run</code></pre>
+<p>第一次运行会把角色烘焙成 <code>assets/models/pilot.glb</code>（15 MB），然后打开查看器。左右方向键改变步态，拖动可以转动视角。</p>
+<p>另外，<code>clay test tests/studio.ts --size 1000x1000 -- full bust face</code> 会从各个方向给角色拍照。这是一种无窗口的测试渲染，用来出图对照。</p>
+
+<h2 id="files">代码放在哪里</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>路径</th><th>作用</th></tr></thead>
+<tbody>
+<tr><td><code>models/pilot.ts</code></td><td>把角色组装起来，从这里开始</td></tr>
+<tr><td><code>models/bones.ts</code>、<code>rig.ts</code></td><td>骨骼和比例</td></tr>
+<tr><td><code>models/figure.ts</code>、<code>head.ts</code>、<code>hair.ts</code></td><td>素体、头部和头发</td></tr>
+<tr><td><code>models/torso.ts</code>、<code>legs.ts</code>、<code>coat.ts</code></td><td>角色穿的衣服</td></tr>
+<tr><td><code>models/form.ts</code>、<code>sculpt.ts</code></td><td>制作一切所用的造型工具</td></tr>
+<tr><td><code>models/gaits.ts</code>、<code>moves.ts</code></td><td>步态和其他动作</td></tr>
+<tr><td><code>src/player/face.ts</code>、<code>toon.ts</code></td><td>眼睛和脸，双色调光照与描边</td></tr>
+<tr><td><code>src/player/springs.ts</code></td><td>摆动的头发和布料</td></tr>
+<tr><td><a href="https://github.com/andrewtdiz/anime-pilot/blob/mainline/prompt" rel="noopener"><code>prompt/</code></a></td><td>最初的提示词及其图片</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="skill">随仓附带的 Claude Code 技能</h2>
+<p>仓库在 <a href="https://github.com/andrewtdiz/anime-pilot/blob/mainline/.claude/skills/anime-character-in-code/SKILL.md" rel="noopener"><code>.claude/skills/anime-character-in-code/</code></a> 附带一个 <a href="https://claude.com/claude-code" rel="noopener">Claude Code</a> 技能 <code>anime-character-in-code</code>。README 说它包含这个角色背后的方法：获取并测量图纸，在无窗口情况下渲染以便比较和调整，以及<a href="https://github.com/andrewtdiz/anime-pilot/blob/mainline/.claude/skills/anime-character-in-code/references/shading.md" rel="noopener">着色</a>、<a href="https://github.com/andrewtdiz/anime-pilot/blob/mainline/.claude/skills/anime-character-in-code/references/face.md" rel="noopener">脸和眼睛</a>、<a href="https://github.com/andrewtdiz/anime-pilot/blob/mainline/.claude/skills/anime-character-in-code/references/body.md" rel="noopener">身体、头发、衣服和动作</a>。它面向任何引擎编写，不用 Claude 也能读懂。</p>
+<p>用法：在本仓库的克隆里，Claude Code 会自己找到它，把图纸交给它并让它做出角色即可。要在别的项目里使用，把这个文件夹复制到该项目的 <code>.claude/skills/</code>，或者复制到 <code>~/.claude/skills/</code> 以供所有项目使用。</p>
+<p>技能文件本身把方法概括为一句话：<em>量一张图纸，把量出的结果写成数字表，由这些数字算出每一个部分，在无窗口情况下渲染，把渲染图叠在图纸上，然后改掉那个不对的数字。</em>它说明这样做行得通，是因为每一步都能被检查；凭印象判断“看起来差不多”一次次失败，而把两张图叠在一起对照则不会。技能列出的制作顺序是：参考图 → 渲染循环 → 骨架 → 素体 → 着色器 → 头部和脸 → 头发 → 衣服 → 接触阴影、接缝和印花 → 行走与待机、弹簧 → 真实场景；并强调靠前的步骤改起来代价大，靠后的步骤改起来便宜。它还写明适用于 three.js、Unity、Godot、Unreal、Blender 脚本和 Clay 等任意引擎。</p>
+
+<h2 id="not-computed">哪些不是当场算出来的</h2>
+<ul>
+<li>角色是从图纸上量出来的，这些图纸和最初的那条消息一起放在 <code>prompt/</code> 里。点名某张图的注释，比如 <code>7-back.png</code>，说明某个数字来自哪里。</li>
+<li>外套的褶皱，以及腰带和裤子上的印花，是 <code>assets/textures/</code> 里的三张小图。<code>tools/</code> 里的脚本画出其中两张（Python 加 Pillow），第三张是角色的徽章。</li>
+<li>骨骼名称及其静止方向与 Clay 的初始人体模型相同，因此为它制作的动画片段也适用于这个角色。</li>
+</ul>
+
+<h2 id="license-note">许可</h2>
+<p>仓库根目录的 <a href="https://github.com/andrewtdiz/anime-pilot/blob/mainline/LICENSE" rel="noopener">LICENSE</a> 是 MIT License 全文，版权行为 “Copyright (c) 2026 Andrew DiZenzo”。README 末尾写明：“MIT, except for the reference pictures in <code>prompt/</code>”，即 MIT，<code>prompt/</code> 中的参考图除外。因此 <code>prompt/</code> 目录下的参考图不在 MIT 许可范围内。LICENSE 原文见附录 C。</p>
+
+<h2 id="related">相关阅读</h2>
+<ul>
+<li><a href="../casmo-tree-js/">「tree.js」：一条定义、一颗种子，在 three.js 里长出会摇、会换季的树</a></li>
+<li><a href="../dylantarre-animation-principles/">「动画十二法则」：把迪士尼的手艺写成 144 份技能</a></li>
+<li><a href="../addyosmani-agent-skills/">「Agent Skills」：从规格到上线，二十六份给编码智能体的工程技能</a></li>
+<li><a href="../xinwen2001-less-mean-more-light-workflow/">做了一支 45 秒 AI 动画短片：电影级三渲二与丝滑一镜到底（星星AI）</a></li>
+<li><a href="../bcherny-how-i-use-claude-code-2026/">我今天如何使用 Claude Code（Boris Cherny）</a></li>
+</ul>
+
+<h2 id="readme-zh">附录 A：README 全文中译</h2>
+<p class="caption">以下为 README 英文原文的全文中译。原文中的图片未收录，以［图：…］标出原图的替代文字；链接保留原文指向。</p>
+
+<h3>Anime Pilot（动漫飞行员）</h3>
+<p>一个完全用代码在 <a href="https://clayengine.com" rel="noopener">Clay Engine</a> 里做出来的动漫角色。不用 Blender，不用网格生成器，这个仓库里也没有模型文件：她由 TypeScript 在不到一分钟里自己烘焙出来。</p>
+<p class="caption">［图：<a href="https://github.com/andrewtdiz/anime-pilot/blob/mainline/docs/pilot.jpg" rel="noopener">从四个方向看这位飞行员</a>］</p>
+<ul>
+<li><strong>身体、脸、头发和衣服</strong>都由在图纸上量出的数字表计算而来：253,000 个三角形</li>
+<li><strong>眼睛由着色器绘制</strong>，依据的是曲线，所以特写时依然清晰，会眨眼，并随视角移动而闪光</li>
+<li><strong>头发和外套</strong>靠弹簧摆动，并贴靠在她的身体上</li>
+<li><strong>每一步</strong>也都来自数字，从散步到冲刺共六种步态</li>
+</ul>
+<p class="caption">［图：<a href="https://github.com/andrewtdiz/anime-pilot/blob/mainline/docs/face.jpg" rel="noopener">她的脸，正面、四分之三侧面和侧面</a>］</p>
+
+<h4>烘焙与运行</h4>
+<p>使用 Clay 0.5.8 制作。在本文件夹中：</p>
+<pre><code>clay run</code></pre>
+<p>第一次运行会把她烘焙成 <code>assets/models/pilot.glb</code>（15 MB），然后打开查看器。左右方向键改变她的步态，拖动可以转动视角。</p>
+<p>想确认她确实是代码做的，可以改一个数字，比如 <code>models/coat.ts</code> 里 <code>HEM</code> 中的某个高度，再运行一次：她的外套会变短或变长。</p>
+
+<h4>她是怎么做出来的</h4>
+<p>制作过程影片的静帧：</p>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th></th></tr></thead>
+<tbody>
+<tr><td class="caption">［图：<a href="https://github.com/andrewtdiz/anime-pilot/blob/mainline/docs/body.jpg" rel="noopener">一行行数字变成她的头</a>］</td><td class="caption">［图：<a href="https://github.com/andrewtdiz/anime-pilot/blob/mainline/docs/hair.jpg" rel="noopener">她的头发一缕缕长出来</a>］</td></tr>
+<tr><td><strong>身体。</strong>每一行是一个切片：高度、宽度、深度。再围绕这些切片铺上一层表面。</td><td><strong>头发。</strong>发丝沿着从图纸上描出的点生长。</td></tr>
+<tr><td class="caption">［图：<a href="https://github.com/andrewtdiz/anime-pilot/blob/mainline/docs/edit.jpg" rel="noopener">拖动数字会改变她外套的长度</a>］</td><td class="caption">［图：<a href="https://github.com/andrewtdiz/anime-pilot/blob/mainline/docs/eye.jpg" rel="noopener">一只眼睛，旁边是绘制它的代码</a>］</td></tr>
+<tr><td><strong>衣服。</strong>外套是一张穿过各个横截面的薄片。改动下摆，它就会重新裁剪。</td><td><strong>眼睛。</strong>没有贴图，只有着色器里的曲线和颜色。</td></tr>
+<tr><td class="caption">［图：<a href="https://github.com/andrewtdiz/anime-pilot/blob/mainline/docs/rig.jpg" rel="noopener">以颜色显示的骨骼权重</a>］</td><td class="caption">［图：<a href="https://github.com/andrewtdiz/anime-pilot/blob/mainline/docs/run.jpg" rel="noopener">她的奔跑，旁边是生成它的数字</a>］</td></tr>
+<tr><td><strong>绑定。</strong>每个点都知道是哪些骨骼带着它。</td><td><strong>动作。</strong>速度、倾斜、膝盖和手臂，每种步态对应一张很短的表。</td></tr>
+</tbody>
+</table></div>
+
+<h4>各部分在哪里</h4>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th></th></tr></thead>
+<tbody>
+<tr><td><code>models/pilot.ts</code></td><td>把她组装起来。从这里开始</td></tr>
+<tr><td><code>models/bones.ts</code>、<code>rig.ts</code></td><td>她的骨骼和比例</td></tr>
+<tr><td><code>models/figure.ts</code>、<code>head.ts</code>、<code>hair.ts</code></td><td>素体、头部和头发</td></tr>
+<tr><td><code>models/torso.ts</code>、<code>legs.ts</code>、<code>coat.ts</code></td><td>她穿的衣服</td></tr>
+<tr><td><code>models/form.ts</code>、<code>sculpt.ts</code></td><td>制作一切所用的造型工具</td></tr>
+<tr><td><code>models/gaits.ts</code>、<code>moves.ts</code></td><td>她的步态和其他动作</td></tr>
+<tr><td><code>src/player/face.ts</code>、<code>toon.ts</code></td><td>眼睛和脸，双色调光照与描边</td></tr>
+<tr><td><code>src/player/springs.ts</code></td><td>摆动的头发和布料</td></tr>
+<tr><td><a href="https://github.com/andrewtdiz/anime-pilot/blob/mainline/prompt" rel="noopener"><code>prompt/</code></a></td><td>最初的提示词及其图片</td></tr>
+</tbody>
+</table></div>
+<p><code>clay test tests/studio.ts --size 1000x1000 -- full bust face</code> 会从各个方向给她拍照。</p>
+
+<h4>做你自己的角色</h4>
+<p>仓库附带一个 <a href="https://claude.com/claude-code" rel="noopener">Claude Code</a> 技能 <a href="https://github.com/andrewtdiz/anime-pilot/blob/mainline/.claude/skills/anime-character-in-code/SKILL.md" rel="noopener"><code>anime-character-in-code</code></a>，包含她背后的方法：获取并测量图纸，在无窗口情况下渲染以便比较和调整，<a href="https://github.com/andrewtdiz/anime-pilot/blob/mainline/.claude/skills/anime-character-in-code/references/shading.md" rel="noopener">着色</a>，<a href="https://github.com/andrewtdiz/anime-pilot/blob/mainline/.claude/skills/anime-character-in-code/references/face.md" rel="noopener">脸和眼睛</a>，<a href="https://github.com/andrewtdiz/anime-pilot/blob/mainline/.claude/skills/anime-character-in-code/references/body.md" rel="noopener">身体、头发、衣服和动作</a>。它面向任何引擎编写，不用 Claude 也能读懂。</p>
+<p>在本仓库的克隆里，Claude Code 会自己找到它：把你的图纸交给它，并让它做出这个角色。要在别的项目里使用，把这个文件夹复制到该项目的 <code>.claude/skills/</code>，或者复制到 <code>~/.claude/skills/</code> 以供所有项目使用。</p>
+
+<h4>哪些不是当场算出来的</h4>
+<ul>
+<li>她是从图纸上量出来的，这些图纸和最初的那条消息一起放在 <a href="https://github.com/andrewtdiz/anime-pilot/blob/mainline/prompt" rel="noopener"><code>prompt/</code></a> 里。点名某张图的注释，比如 <code>7-back.png</code>，说明某个数字来自哪里。</li>
+<li>外套的褶皱，以及她腰带和裤子上的印花，是 <code>assets/textures/</code> 里的三张小图。<code>tools/</code> 里的脚本画出其中两张（Python 加 Pillow）。第三张是她的徽章。</li>
+<li>骨骼名称及其静止方向与 Clay 的初始人体模型相同，因此为它制作的动画片段也适用于她。</li>
+</ul>
+
+<h4>许可证</h4>
+<p><a href="https://github.com/andrewtdiz/anime-pilot/blob/mainline/LICENSE" rel="noopener">MIT</a>，<code>prompt/</code> 中的参考图除外</p>
+
+<h2 id="readme-en">附录 B：README 英文原文</h2>
+<p class="caption">以下为 README 英文原文，按原文结构照录。原文中的图片未收录，以［image: …］标出原图的替代文字。</p>
+<div lang="en">
+<h3>Anime Pilot</h3>
+<p>An anime character built entirely from code in <a href="https://clayengine.com" rel="noopener">Clay Engine</a>. No Blender, no mesh generator, and no model file in this repo: she bakes herself from TypeScript in under a minute.</p>
+<p class="caption">［image: <a href="https://github.com/andrewtdiz/anime-pilot/blob/mainline/docs/pilot.jpg" rel="noopener">The pilot from four sides</a>］</p>
+<ul>
+<li><strong>Body, face, hair and clothes</strong> are computed from tables of numbers measured on drawings: 253,000 triangles</li>
+<li><strong>Eyes drawn by a shader</strong> from curves, so they stay sharp in close-ups, blink, and glisten as the view moves</li>
+<li><strong>Hair and coat</strong> swing on springs and rest on her body</li>
+<li><strong>Every step</strong> comes from numbers too, in six paces from a stroll to a sprint</li>
+</ul>
+<p class="caption">［image: <a href="https://github.com/andrewtdiz/anime-pilot/blob/mainline/docs/face.jpg" rel="noopener">Her face from the front, three-quarter and side</a>］</p>
+
+<h4>Bake and run</h4>
+<p>Made with Clay 0.5.8. From this folder:</p>
+<pre><code>clay run</code></pre>
+<p>The first run bakes her into <code>assets/models/pilot.glb</code> (15 MB), then opens the viewer. Left and right arrows change her pace, and dragging turns the view.</p>
+<p>To see that she really is code, change a number, such as a height in <code>HEM</code> in <code>models/coat.ts</code>, and run it again: her coat comes out shorter or longer.</p>
+
+<h4>How she is made</h4>
+<p>Stills from the making-of film:</p>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th></th></tr></thead>
+<tbody>
+<tr><td class="caption">［image: <a href="https://github.com/andrewtdiz/anime-pilot/blob/mainline/docs/body.jpg" rel="noopener">Rows of numbers become her head</a>］</td><td class="caption">［image: <a href="https://github.com/andrewtdiz/anime-pilot/blob/mainline/docs/hair.jpg" rel="noopener">Her hair grows strand by strand</a>］</td></tr>
+<tr><td><strong>Body.</strong> Each row is a slice: height, width, depth. A surface is laid round the slices.</td><td><strong>Hair.</strong> Strands follow points traced from the drawings.</td></tr>
+<tr><td class="caption">［image: <a href="https://github.com/andrewtdiz/anime-pilot/blob/mainline/docs/edit.jpg" rel="noopener">Dragging numbers changes the length of her coat</a>］</td><td class="caption">［image: <a href="https://github.com/andrewtdiz/anime-pilot/blob/mainline/docs/eye.jpg" rel="noopener">An eye beside the code that draws it</a>］</td></tr>
+<tr><td><strong>Clothes.</strong> A coat is a sheet through cross-sections. Change the hem and it is recut.</td><td><strong>Eyes.</strong> No texture, only curves and colours in a shader.</td></tr>
+<tr><td class="caption">［image: <a href="https://github.com/andrewtdiz/anime-pilot/blob/mainline/docs/rig.jpg" rel="noopener">Bone weights shown as colours</a>］</td><td class="caption">［image: <a href="https://github.com/andrewtdiz/anime-pilot/blob/mainline/docs/run.jpg" rel="noopener">Her run beside the numbers that make it</a>］</td></tr>
+<tr><td><strong>Rig.</strong> Every point knows which bones carry it.</td><td><strong>Movement.</strong> Speed, lean, knees and arms are one short table for each pace.</td></tr>
+</tbody>
+</table></div>
+
+<h4>Where things are</h4>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th></th></tr></thead>
+<tbody>
+<tr><td><code>models/pilot.ts</code></td><td>Puts her together. Start here</td></tr>
+<tr><td><code>models/bones.ts</code>, <code>rig.ts</code></td><td>Her skeleton and proportions</td></tr>
+<tr><td><code>models/figure.ts</code>, <code>head.ts</code>, <code>hair.ts</code></td><td>Bare body, head and hair</td></tr>
+<tr><td><code>models/torso.ts</code>, <code>legs.ts</code>, <code>coat.ts</code></td><td>What she wears</td></tr>
+<tr><td><code>models/form.ts</code>, <code>sculpt.ts</code></td><td>The shape tools everything is made with</td></tr>
+<tr><td><code>models/gaits.ts</code>, <code>moves.ts</code></td><td>Her paces and other moves</td></tr>
+<tr><td><code>src/player/face.ts</code>, <code>toon.ts</code></td><td>Eyes and face, two-tone light and outline</td></tr>
+<tr><td><code>src/player/springs.ts</code></td><td>Swinging hair and cloth</td></tr>
+<tr><td><a href="https://github.com/andrewtdiz/anime-pilot/blob/mainline/prompt" rel="noopener"><code>prompt/</code></a></td><td>The original prompt and its pictures</td></tr>
+</tbody>
+</table></div>
+<p><code>clay test tests/studio.ts --size 1000x1000 -- full bust face</code> photographs her from all sides.</p>
+
+<h4>Make your own</h4>
+<p>The repo includes a <a href="https://claude.com/claude-code" rel="noopener">Claude Code</a> skill, <a href="https://github.com/andrewtdiz/anime-pilot/blob/mainline/.claude/skills/anime-character-in-code/SKILL.md" rel="noopener"><code>anime-character-in-code</code></a>, with the method behind her: getting and measuring drawings, rendering without a window to compare and adjust, <a href="https://github.com/andrewtdiz/anime-pilot/blob/mainline/.claude/skills/anime-character-in-code/references/shading.md" rel="noopener">shading</a>, <a href="https://github.com/andrewtdiz/anime-pilot/blob/mainline/.claude/skills/anime-character-in-code/references/face.md" rel="noopener">face and eyes</a>, <a href="https://github.com/andrewtdiz/anime-pilot/blob/mainline/.claude/skills/anime-character-in-code/references/body.md" rel="noopener">body, hair, clothes and motion</a>. It is written for any engine, and reads fine without Claude too.</p>
+<p>Claude Code finds it by itself in a clone of this repo: give it your drawings and ask for the character. To use it in another project, copy the folder into that project's <code>.claude/skills/</code>, or into <code>~/.claude/skills/</code> for all of them.</p>
+
+<h4>What is not computed on the spot</h4>
+<ul>
+<li>She was measured from drawings, which are in <a href="https://github.com/andrewtdiz/anime-pilot/blob/mainline/prompt" rel="noopener"><code>prompt/</code></a> with the message that started it all. Comments that name one, such as <code>7-back.png</code>, say where a number comes from.</li>
+<li>The coat's folds and the prints on her belt and trousers are three small pictures in <code>assets/textures/</code>. The scripts in <code>tools/</code> draw two of them (Python with Pillow). The third is her emblem.</li>
+<li>Bone names and their resting directions are those of Clay's starter mannequin, so clips made for it fit her.</li>
+</ul>
+
+<h4>License</h4>
+<p><a href="https://github.com/andrewtdiz/anime-pilot/blob/mainline/LICENSE" rel="noopener">MIT</a>, except for the reference pictures in <code>prompt/</code></p>
+</div>
+
+<h2 id="license">附录 C：LICENSE（MIT）原文</h2>
+<p class="caption">以下为仓库 <a href="https://github.com/andrewtdiz/anime-pilot/blob/mainline/LICENSE" rel="noopener">LICENSE</a> 文件原文。README 注明：MIT，<code>prompt/</code> 中的参考图除外。</p>
+<pre><code>MIT License
+
+Copyright (c) 2026 Andrew DiZenzo
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</code></pre>
+
+</main><!-- /za:content -->
+</div>
+<footer class="za-foot">
+<!-- za:foot --><div class="za-foot-orig"><p>andrewtdiz 的开源仓库 <a href="https://github.com/andrewtdiz/anime-pilot" rel="noopener">andrewtdiz/anime-pilot</a> 以 MIT License 发布（Copyright (c) 2026 Andrew DiZenzo），<code>prompt/</code> 下的参考图除外。本页为项目导读，附录为 README 全文中译、英文原文与 LICENSE 原文；封面为字标。原文：<a href="https://github.com/andrewtdiz/anime-pilot" rel="noopener">github.com/andrewtdiz/anime-pilot</a>。如需删除，请<a href="https://github.com/BreakDimbo/zh-blog-mirrors/issues/new?title=Removal%20request">提交移除请求</a>。</p></div><!-- /za:foot -->
+<div class="za-foot-std" data-za-gen>
+<p>非官方中文镜像 / 翻译 / 评述，仅供阅读学习；原文与配图版权归原作者及权利人所有。原文：<a href="https://github.com/andrewtdiz/anime-pilot" rel="noopener">github.com/andrewtdiz/anime-pilot</a>。如需删除，请 <a href="https://github.com/BreakDimbo/zh-blog-mirrors/issues/new?title=Removal%20request">提交移除请求</a>。</p>
+<p><span class="mark">zh-blog-mirrors</span> · <a href="../">返回文库首页</a> · <a href="https://github.com/BreakDimbo/zh-blog-mirrors">GitHub</a></p>
+</div>
+</footer>
+</div>
+</body>
+</html>

@@ -3142,5 +3142,20 @@
     "summary": "三渲二油画厚涂、风格提示词与九宫格分镜板一镜到底",
     "kind": "教程",
     "by": "星星AI @XinWEN2001"
+  },
+  {
+    "slug": "andrewtdiz-anime-pilot",
+    "title": "「Anime Pilot」：用 TypeScript 在 Clay Engine 里纯代码烘焙出的 3D 动漫角色",
+    "desc": "andrewtdiz/anime-pilot 项目导读：不用 Blender、不用现成模型文件，用 TypeScript 在 Clay Engine 0.5.8 里纯代码烘焙出一个 3D 动漫角色，切片建模、着色器绘制眼睛、弹簧物理头发与外套、表格驱动的六档步态，并附通用 Claude Code 技能 anime-character-in-code。仓库为 MIT（Copyright (c) 2026 Andrew DiZenzo），prompt/ 下的参考图除外。本页为项目导读，附录为 README 全文中译、英文原文与 LICENSE 原文。封面为字标。耗时、面数、文件体积等均为 README 原文自述。",
+    "description": "纯代码烘焙的 3D 动漫角色，附通用 Claude Code 技能。仓库 MIT（prompt/ 参考图除外）。导读 + README 中译。",
+    "source": "GitHub · andrewtdiz/anime-pilot（andrewtdiz，MIT）",
+    "date": "2026-12-27",
+    "type": "导读 + README 中译",
+    "subtitle": "andrewtdiz/anime-pilot · 导读 + README 全文中译",
+    "original_url": "https://github.com/andrewtdiz/anime-pilot",
+    "spine": "代码烘焙动漫角色",
+    "summary": "纯代码烘焙的 3D 动漫角色，附通用 Claude Code 技能",
+    "kind": "项目",
+    "by": "andrewtdiz"
   }
 ]
