@@ -3187,5 +3187,20 @@
     "summary": "信息降噪、AI 味成因、排版配色参数与负向约束自查",
     "kind": "教程",
     "by": "tutu @tutuMochi"
+  },
+  {
+    "slug": "cursor-pstack",
+    "title": "pstack：先往深处走，再谈速度——Lauren Tan（poteto）的 Cursor 工程技能包",
+    "desc": "cursor/plugins 仓库中 pstack 插件的中文导读：Lauren Tan（poteto）的工程技能包，主张“如果你想走得快，就先往深处走”；两步上手 /setup-pstack 与 /poteto-mode，二十二个 playbook，三十六项技能与二十四条原则，并说明在 Claude Code 中的安装方式与命令前缀差异。插件为 MIT（Copyright (c) 2026 Lauren Tan）。本页为项目导读，附录为 README 全文中译、英文原文与 LICENSE 原文。封面为字标。默认模型分工等为 README 原文自报。",
+    "description": "先往深处走，再谈速度：pstack 的 /setup-pstack 与 /poteto-mode、二十二个 playbook 与 Claude Code 安装方式。MIT 许可，导读 + README 全文中译。",
+    "source": "GitHub · cursor/plugins/pstack（Lauren Tan / poteto，MIT）",
+    "date": "2026-12-29",
+    "type": "导读 + README 中译",
+    "subtitle": "cursor/plugins · pstack · 导读 + README 全文中译",
+    "original_url": "https://github.com/cursor/plugins/tree/main/pstack",
+    "spine": "pstack工程技能包",
+    "summary": "先深后快的工程技能包，二十二个剧本与二十四条原则",
+    "kind": "项目",
+    "by": "Lauren Tan"
   }
 ]

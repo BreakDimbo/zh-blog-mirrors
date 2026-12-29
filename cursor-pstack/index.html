@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pstack：先往深处走，再谈速度——Lauren Tan（poteto）的 Cursor 工程技能包</title>
+<meta name="description" content="cursor/plugins 仓库中 pstack 插件的中文导读：Lauren Tan（poteto）的工程技能包，主张“如果你想走得快，就先往深处走”；两步上手 /setup-pstack 与 /poteto-mode，二十二个 playbook，三十六项技能与二十四条原则，并说明在 Claude Code 中的安装方式与命令前缀差异。插件为 MIT（Copyright (c) 2026 Lauren Tan）。本页为项目导读，附录为 README 全文中译、英文原文与 LICENSE 原文。封面为字标。默认模型分工等为 README 原文自报。">
+<meta property="og:title" content="pstack：先往深处走，再谈速度——Lauren Tan（poteto）的 Cursor 工程技能包">
+<meta property="og:description" content="先往深处走，再谈速度：pstack 的 /setup-pstack 与 /poteto-mode、二十二个 playbook 与 Claude Code 安装方式。MIT 许可，导读 + README 全文中译。">
+<meta property="og:image" content="images/cover.webp">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600&family=Cormorant+Garamond:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/article.css"><script defer src="../assets/article.js"></script>
+
+<!-- zbm-nav:head --><link rel="stylesheet" href="../assets/nav.css"><script defer src="../assets/nav.js"></script><!-- /zbm-nav:head -->
+<!-- re:head --><script>(function(d){var r=d.documentElement,q=location.search,on=/[?&]re=on\b/.test(q),off=/[?&]re=off\b/.test(q);if(!off)on=true;try{var t=localStorage.getItem("zbm-theme");if(t==="light"||t==="dark")r.setAttribute("data-theme",t);localStorage.removeItem("zbm-re");if(/[?&]re=on\b/.test(q))localStorage.removeItem("zbm-re2");else if(off)localStorage.setItem("zbm-re2","off");else on=localStorage.getItem("zbm-re2")!=="off"}catch(e){}if(!("noModule" in d.createElement("script")))on=false;r.setAttribute("data-re",on?"on":"off");if(!on)return;var b="../assets/reading-effect/",l=d.createElement("link");l.rel="stylesheet";l.setAttribute("blocking","render");l.href=b+"reading-effect.css";d.head.appendChild(l);var m=d.createElement("script");m.type="module";m.src=b+"reading-effect.js";d.head.appendChild(m);r.classList.add("re-js");setTimeout(function(){if(!r.classList.contains("re-ready"))r.classList.remove("re-js")},8000)})(document)</script><!-- /re:head -->
+</head>
+<body class="za">
+<!-- zbm-nav --><a class="zbm-nav" data-zbm-nav href="../" aria-label="返回录像带书店首页"><span class="zbm-arrow" aria-hidden="true">←</span><span>录像带书店</span></a><!-- /zbm-nav -->
+<!-- za:article v1 -->
+<div class="za-page">
+<header class="za-head">
+<p class="za-kicker" data-za-gen><span>导读 + README 中译</span><time datetime="2026-12-29">2026.12.29</time></p>
+<h1 class="za-title">pstack：先往深处走，再谈速度——Lauren Tan（poteto）的 Cursor 工程技能包</h1>
+<p class="za-sub" lang="en" data-za-gen>cursor/plugins · pstack · 导读 + README 全文中译</p>
+<p class="za-meta" data-za-gen><span>来源 · GitHub · cursor/plugins/pstack（Lauren Tan / poteto，MIT）</span><span>收录 · 2026-12-29</span><span><a href="https://github.com/cursor/plugins/tree/main/pstack" rel="noopener">查看原文 ↗</a></span></p>
+<!-- za:origin --><div class="za-origin"><p class="source">作者：Lauren Tan（poteto，<a href="https://x.com/poteto" rel="noopener">X @poteto</a>） · 仓库：<a href="https://github.com/cursor/plugins/tree/main/pstack" rel="noopener">cursor/plugins · pstack</a>（<a href="https://github.com/cursor/plugins/blob/main/pstack/LICENSE" rel="noopener">MIT License</a>，Copyright (c) 2026 Lauren Tan） · 版本：0.15.51 · 核对：2026-12-29（UTC+8） · <a href="https://github.com/BreakDimbo/zh-blog-mirrors/issues/new?title=Removal%20request">移除请求</a></p></div><!-- /za:origin -->
+</header>
+<div class="za-layout"><aside class="za-toc" data-za-gen hidden></aside>
+<!-- za:content --><main class="za-content">
+
+<p class="lede"><strong>pstack</strong> 是 Lauren Tan（poteto）放在 Cursor 官方插件库 <code>cursor/plugins</code> 里的一套工程技能包。它的出发点写在插件描述里：“if you want to go fast, go deep first.”——如果你想走得快，就先往深处走。作者认为 AI 写出的垃圾代码（slop）越来越多，而 pstack 的目标不是多写代码，而是“写出更少、但质量更高的代码”；当一个 agent 能被信任去写出良好、可验证的代码时，才谈得上放心地并行开多个 agent。插件以 MIT 许可发布。</p>
+
+<div class="notice"><strong>版权说明：</strong>pstack 以 MIT License 发布（Copyright (c) 2026 Lauren Tan）。本页为项目导读，附录为 README 全文中译、英文原文与 LICENSE 原文；封面为字标。作者：Lauren Tan（poteto） · 原文：<a href="https://github.com/cursor/plugins/tree/main/pstack" rel="noopener">github.com/cursor/plugins/tree/main/pstack</a> · <a href="https://github.com/BreakDimbo/zh-blog-mirrors/issues/new?title=Removal%20request">移除请求</a>。</div>
+
+<figure>
+<img class="cover" src="images/cover.webp" width="1600" height="640" alt="字标封面：左侧英文「pstack」与斜体「go deep first.」，右侧标题「先往深处走，再谈速度」，副题「pstack：Cursor 官方插件库里的工程技能包」「/setup-pstack 与 /poteto-mode · 二十二个 playbook」，下方五个标签：先深后快、二十二个剧本、二十四条原则、多模型评审、Claude Code 可用。">
+<figcaption>字标封面（本站制作）。</figcaption>
+</figure>
+
+<nav class="toc"><strong>目录</strong><ol>
+<li><a href="#what">这是什么：先往深处走</a></li>
+<li><a href="#start">两步上手：/setup-pstack 与 /poteto-mode</a></li>
+<li><a href="#playbooks">二十二个 playbook</a></li>
+<li><a href="#models">默认模型分工</a></li>
+<li><a href="#skills">技能、子 agent 与二十四条原则</a></li>
+<li><a href="#claude-code">在 Claude Code 里安装</a></li>
+<li><a href="#license-note">许可</a></li>
+<li><a href="#related">相关阅读</a></li>
+<li><a href="#readme-zh">附录 A：README 全文中译</a></li>
+<li><a href="#readme-en">附录 B：README 英文原文</a></li>
+<li><a href="#license">附录 C：LICENSE（MIT）原文</a></li>
+</ol></nav>
+
+<h2 id="what">这是什么：先往深处走</h2>
+<p>README 开头是作者的自我介绍：她在 Meta、Netflix 和 Cursor 处理过数百万行代码，也是 React 核心团队成员，参与构建和维护 React Compiler。接着她说自己同意“AI 写出的垃圾代码太多了”，不想“像一支由二十个垃圾代码制造者组成的团队那样交付”，“没有质量的产出量，不是我追求的目标”。</p>
+<p>README 随后给出三点：</p>
+<ul>
+<li><strong>pstack 是作者的答案</strong>：这些是她每天在 Cursor 交付高质量代码时所用的同一套技能，目标与最大化代码行数相反。</li>
+<li><strong>无所畏惧的并行</strong>：先在一个 agent 上深入，信任它写出可验证的代码，再用 <code>poteto-mode</code> 同时启动多个 agent。</li>
+<li><strong>兼得各家模型之长</strong>：pstack 可以搭配任何模型，许多技能采用多模型工作流。</li>
+</ul>
+<p>配套的 pstack 指南把这种用法概括为：少去微观管理 agent，描述你想要什么，以及你怎样才算它完成了；<code>/poteto-mode</code> 负责挑 playbook、按步骤调用其他技能，并给出证据。</p>
+
+<h2 id="start">两步上手：/setup-pstack 与 /poteto-mode</h2>
+<p>在 Cursor 里安装只需一条命令：<code>/add-plugin pstack</code>。之后 README 写的是两步：</p>
+<ol>
+<li>运行 <code>/setup-pstack</code>，选择推理预算，并挑选想用的模型。它会检测你能用的模型，写入一条简短的、始终生效的规则，把代码、判断、评审小组等角色映射到模型；没有这条规则时，各技能回退到默认值。</li>
+<li>每当做任何需要严谨的事情时，使用 <code>/poteto-mode</code>。输入任务前先从 <code>/</code> 菜单选中它，Cursor 才会把技能附加到消息上；若想让它跨多轮保持开启，选中后按 option+enter（mac）或 alt+enter（windows），它会成为自定义模式。</li>
+</ol>
+<p>README 说其他技能都是按场景使用的，mode 技能会在需要时替你调用。新手可以读 pstack 指南，卡住或不确定用哪个技能时可以问 <code>/poteto-help</code>。</p>
+
+<h2 id="playbooks">二十二个 playbook</h2>
+<p><code>/poteto-mode</code> 被调用后，会把任务匹配到一个 playbook，把该 playbook 的步骤逐字复制为待办清单的开头几项，再在各步骤触发时路由到其他技能。README 列出二十二个 playbook，按用途大致可以分成下面几组（分组是本站整理，名称与说明见附录）：</p>
+<div class="table-wrap"><table>
+<thead><tr><th>分组</th><th>playbook</th></tr></thead>
+<tbody>
+<tr><td>理解与调查</td><td>investigation（只读问题）</td></tr>
+<tr><td>缺陷与性能</td><td>bug fix、perf、hillclimb、runtime forensics、trace forensics</td></tr>
+<tr><td>构建与改造</td><td>feature、refactoring、prototype、visual parity、authoring a skill、eval</td></tr>
+<tr><td>评审与交付</td><td>babysit、shipping、opening a pr</td></tr>
+<tr><td>长任务与并行推进</td><td>autonomous run、autopilot-full、autopilot-stack、multi-phase plan</td></tr>
+<tr><td>接续与收尾</td><td>session pickup、pause safely、worktree cleanup</td></tr>
+</tbody>
+</table></div>
+<p>README 给的两个示例分别是修一个隐蔽的滚动漂移 bug（“先复现，再修复并验证”），以及睡前让它把一组堆叠 PR 在早上之前全部合并。</p>
+
+<h2 id="models">默认模型分工</h2>
+<p>以下均为原文自报。README 写到，开箱默认下，代码委派任务（功能、重构、修 bug、性能、hillclimb）、文字写作和判断都交给 opus 5.5，推理强度为 xhigh，并且没有任何角色会跑到 xhigh 以上；在评审小组之外，fable 5.2 只在用户点名、或同一份任务说明用 opus 5.5 跑了两次都失败之后才会运行；默认评审小组是 fable 5.2 / opus 5.5 / gemini 4 neon。<code>/setup-pstack</code> 可以更改其中任何一项。README 还提醒：默认值变化后，之前写下的规则仍会固定旧默认值，需要再运行一次 <code>/setup-pstack</code>。</p>
+
+<h2 id="skills">技能、子 agent 与二十四条原则</h2>
+<ul>
+<li><strong>技能表</strong>：README 的技能表共列出 36 项，包括入口 <code>/poteto-mode</code>、答疑用的 <code>/poteto-help</code>、配置模型的 <code>/setup-pstack</code>，以及 <code>/how</code>、<code>/why</code>、<code>/architect</code>、<code>/arena</code>、<code>/swarm</code>、<code>/interrogate</code>、<code>/tdd</code>、<code>/unslop</code>、<code>/no-comments</code>、<code>/statechart</code> 等。<code>/no-comments</code> 仍在表中，用途是“在评审前去掉注释”，它会启动只读的注释评审子 agent Comment Sicko。<code>/statechart</code> 会检查 TLA+ 模型或 Lean 4 证明，画成 Mermaid 图，并标出规则违反或未证明的缺口。</li>
+<li><strong>子 agent</strong>：<code>poteto-agent</code> 是运行期间委派任务的包装，开工前会完整阅读 <code>poteto-mode</code>；README 提醒不要用 <code>generalPurpose</code> 替代它。</li>
+<li><strong>二十四条原则</strong>：每条原则是一个简短技能，分为 core、architecture、verification、delegation、meta 五组，例如 laziness-protocol（偏向删除和最小改动）、prove-it-works（对照真实产物验证）、never-block-on-the-human（继续推进，只为不可逆操作保留确认）。</li>
+<li><strong>变成自己的风格</strong>：<code>/automate-me</code> 会从你最近的对话记录起草一个 <code>&lt;your-name&gt;-mode</code> 技能，底层仍经由 pstack 路由。</li>
+<li><strong>没有附带的</strong>：<code>/deslop</code>、<code>control-cli</code>、<code>control-ui</code> 在 <code>cursor-team-kit</code> 插件里；README 还说作者个人“不相信规划”，“最好的规格就是代码”。另附一个休眠的 benny 自动化包，只在 Cursor 中使用。</li>
+</ul>
+
+<h2 id="claude-code">在 Claude Code 里安装</h2>
+<p>README 给出的 Claude Code 安装方式是：</p>
+<pre><code>/plugin marketplace add cursor/plugins
+/plugin install pstack@cursor-plugins</code></pre>
+<ul>
+<li>Claude Code 对第三方市场默认关闭自动更新，pstack 会停在安装时的版本；可在 <code>/plugin</code> 的 marketplaces 标签页为 <code>cursor-plugins</code> 打开自动更新，或手动运行 <code>claude plugin update pstack@cursor-plugins</code>。</li>
+<li>命名前缀不同：Claude Code 会给插件命令和 agent 加前缀，所以 <code>/poteto-mode</code> 在那里是 <code>/pstack:poteto-mode</code>，其余名称的对应关系见仓库里的 Claude Code 适配说明。</li>
+<li>在 Claude Code 中，<code>/pstack:setup-pstack</code> 把模型选择写入 <code>~/.claude/rules/pstack-models.md</code>；需要 Cursor 专有功能（如 bugbot 或 automations）的步骤会被跳过，并留下一行说明。</li>
+</ul>
+
+<h2 id="license-note">许可</h2>
+<p>pstack 目录下的 LICENSE 为 MIT License 全文，版权行为 “Copyright (c) 2026 Lauren Tan”；插件清单 <code>plugin.json</code> 的 license 字段为 “MIT”，版本号为 0.15.51；README 末尾的许可证一节也写着 MIT。LICENSE 原文见附录 C。</p>
+
+<h2 id="related">相关阅读</h2>
+<ul>
+<li><a href="../poteto-all-code-is-slop/">「All Code Is Slop (Except Mine)」：先把约束写进代码，再加快出活</a></li>
+<li><a href="../poteto-agent-text-audit-prompt/">「非结构化文本是负债」：一份给代码库做体检的提示词</a></li>
+<li><a href="../poteto-2500-prs-talk/">Lauren（@poteto）：我上个月怎么往生产环境发了 2,500 个 PR</a></li>
+<li><a href="../unclebob-ub-mode/">ub-mode：Uncle Bob 给编码 Agent 的纪律（导读）</a></li>
+<li><a href="../kevintngo-statechart-art/">珍珠奶茶店的生意：四张过了模型检查的手绘状态图</a></li>
+<li><a href="../addyosmani-agent-skills/">「Agent Skills」：从规格到上线，二十六份给编码智能体的工程技能</a></li>
+</ul>
+
+<h2 id="readme-zh">附录 A：README 全文中译</h2>
+<p class="caption">译自 <a href="https://github.com/cursor/plugins/blob/main/pstack/README.md" rel="noopener">pstack/README.md</a>。原文中的命令、提示词示例与 playbook、技能、原则名称保留英文；折叠区块对应原文的 details。</p>
+<div lang="zh-CN">
+<h1>pstack</h1>
+<p>我是 <a href="https://x.com/poteto" rel="noopener">poteto</a>。我不是总裁或 CEO，但我在 Meta、Netflix 和 Cursor 处理过数百万行代码。我也是 react 核心团队成员，参与构建和维护 react compiler。</p>
+<p>越来越多人觉得，ai 写出的垃圾代码（slop）太多了。我同意。我不想像一支由二十个垃圾代码制造者组成的团队那样交付。没有质量的产出量，不是我追求的目标。如果你想走得快，就先往深处走。</p>
+<p><strong>pstack 就是我的答案。</strong> 这些就是我每天在 Cursor 交付高质量代码时所用的同一套技能。它把 cursor 变成一支真正的工程团队。目标不是最大化代码行数，事实上恰恰相反。pstack 帮你写出更少、但质量更高的代码。</p>
+<p><strong>pstack 给你无所畏惧的并行。</strong> 当你能在一个 agent 上深入下去，并相信它会写出良好、可验证的代码时，你才能真正放心地并行。用 <code>poteto-mode</code> 同时启动多个 agent，并相信它们会把严谨的工程原则用到工作中。</p>
+<p><strong>cursor 让你兼得各家之长。</strong> 每个前沿模型都有自己的长处和短处。pstack 可以搭配任何模型使用。事实上，我的许多技能采用多模型工作流，以发挥每个模型独特的长处。</p>
+<p>fork 它，改进它，把它变成你自己的。欢迎提 PR！</p>
+<h2>安装</h2>
+<pre><code class="language-bash">/add-plugin pstack
+</code></pre>
+<p>在 claude code 中：</p>
+<pre><code class="language-bash">/plugin marketplace add cursor/plugins
+/plugin install pstack@cursor-plugins
+</code></pre>
+<p>claude code 对第三方市场默认关闭自动更新，所以 pstack 会停留在你安装时的版本。要打开自动更新，运行 <code>/plugin</code>，打开 <strong>marketplaces</strong> 标签页，选择 <code>cursor-plugins</code>，再选择 <strong>enable auto-update</strong>。要手动更新一次，运行 <code>claude plugin update pstack@cursor-plugins</code>。</p>
+<p>claude code 会给插件命令和 agent 加前缀，所以 <code>/poteto-mode</code> 在那里是 <code>/pstack:poteto-mode</code>。<a href="https://github.com/cursor/plugins/blob/main/pstack/docs/harness/claude-code.md" rel="noopener">claude code 适配说明</a>列出了其余所有 cursor 名称的对应关系。在 claude code 中，<code>/pstack:setup-pstack</code> 会把你的模型选择写入 <code>~/.claude/rules/pstack-models.md</code>；如果某一步需要 cursor 专有功能，例如 bugbot 或 automations，这一步会被跳过，并留下一行说明。</p>
+<p>claude code 安装的是 pstack 的一份生成副本，包括这份 readme 和指南，来自仓库根目录下的 <a href="https://github.com/cursor/plugins/tree/main/harness/pstack" rel="noopener"><code>harness/pstack/</code></a>。修改 pstack 之后，在仓库根目录运行 <code>node scripts/generate-pstack-harness-trees.mjs</code> 并提交结果。只要生成的副本过期，ci 就会失败。</p>
+<h2>开始使用</h2>
+<p>两步：</p>
+<ol>
+<li>运行 <a href="https://github.com/cursor/plugins/blob/main/pstack/skills/setup-pstack/SKILL.md" rel="noopener"><code>/setup-pstack</code></a>，选择推理预算，并挑选你想用的模型。</li>
+<li>每当你做任何需要严谨的事情时，使用 <a href="https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/SKILL.md" rel="noopener"><code>/poteto-mode</code></a>。</li>
+</ol>
+<p>第一次用？<a href="https://github.com/cursor/plugins/blob/main/pstack/docs/guide/README.md" rel="noopener">pstack 指南</a>会带你完成第一个真实任务，从设置和写提示词，到验证和通宵运行。卡住了，或者不确定哪个技能合适？问问 <a href="https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-help/SKILL.md" rel="noopener"><code>/poteto-help</code></a>。</p>
+<p>就这些。其他技能都是按需使用的，mode 技能会在需要时替你调用它们。开箱默认下，代码委派任务（功能、重构、修 bug、性能、hillclimb）、文字写作和判断都交给 opus 5.5，推理强度为 xhigh，并且没有任何角色会跑到 xhigh 以上。在评审小组之外，fable 5.2 只在你点名要它、或者同一份任务说明用 opus 5.5 跑了两次都失败之后才会运行。默认评审小组是 fable 5.2 / opus 5.5 / gemini 4 neon。<a href="https://github.com/cursor/plugins/blob/main/pstack/skills/setup-pstack/SKILL.md" rel="noopener"><code>/setup-pstack</code></a> 可以更改其中任何一项。</p>
+<h2>用法</h2>
+<p>在任务开始时使用 <a href="https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/SKILL.md" rel="noopener"><code>/poteto-mode</code></a>。它会阅读你的请求，从一组 playbook（剧本）中挑选一个，并在各步骤需要时运行其他技能。</p>
+<p>在输入任务之前，先从 <code>/</code> 菜单里选中 <code>/poteto-mode</code>，这样 cursor 会把这个技能附加到消息上。</p>
+<h3>直接用 <a href="https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/SKILL.md" rel="noopener"><code>/poteto-mode</code></a></h3>
+<p>这个技能是主要的快捷入口。每当我需要 agent 做严谨的工程工作时，我都会用它。它带有二十二个 playbook：</p>
+<pre><code>/poteto-mode this pr has a subtle bug where the scroll drifts every 750ms even when idle. repro
+first, then fix and verify.
+</code></pre>
+<pre><code>/poteto-mode i'm going to bed. land the stack even if ci flakes. i want everything merged by
+morning.
+</code></pre>
+<details>
+<summary>二十二个 playbook</summary>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>playbook</th>
+<th>适用场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/investigation.md" rel="noopener">investigation</a></td>
+<td>只读的问题。x 是怎么工作的，y 当初为什么这样构建，我们确定吗。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/bug-fix.md" rel="noopener">bug fix</a></td>
+<td>复现缺陷，找到根因，并用运行时证据修复。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/perf-issue.md" rel="noopener">perf</a></td>
+<td>追踪一处测量出来的缓慢，并对照基线加以改进。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/hillclimb.md" rel="noopener">hillclimb</a></td>
+<td>针对一个目标，持续、科学地改进某一项指标：循环提出假设，做前后对比测量，每接受一次改进就提交一次。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/runtime-forensics.md" rel="noopener">runtime forensics</a></td>
+<td>借助插桩诊断一个正在发生的症状（泄漏、空闲时 CPU 空转、画面异常）。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/trace-forensics.md" rel="noopener">trace forensics</a></td>
+<td>诊断一份已捕获的性能分析产物（cpuprofile、trace、spindump、堆快照）。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/feature.md" rel="noopener">feature</a></td>
+<td>新增或改变行为，从一个命名的数据结构出发来构建。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/refactoring.md" rel="noopener">refactoring</a></td>
+<td>在保持行为不变的前提下改变结构或形态。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/prototype.md" rel="noopener">prototype</a></td>
+<td>一次性的草图，用来低成本地做出设计或行为上的决定，或通过观察来解决一个需要实证的分岔。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/visual-parity.md" rel="noopener">visual parity</a></td>
+<td>两种实现之间像素级一致的 ui。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/authoring-a-skill.md" rel="noopener">authoring a skill</a></td>
+<td>编写或修改 SKILL.md。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/eval.md" rel="noopener">eval</a></td>
+<td>以盲测方式检验某项技能或提示词改动对 agent 行为的影响。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/babysit.md" rel="noopener">babysit</a></td>
+<td>把一个 pr 或一组堆叠 pr 推进到可以合并：冲突、评审讨论串、ci。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/shipping.md" rel="noopener">shipping</a></td>
+<td>独立验证一组已通过检查的堆叠 pr，然后把连续验证通过的那一段从底部向上合入，默认通过 github，有 origin 时用 origin。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/autonomous-run.md" rel="noopener">autonomous run</a></td>
+<td>不停顿地把一个长任务推进到完成。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/autopilot-full.md" rel="noopener">autopilot-full</a></td>
+<td>让彼此独立的 pr 各自推进到合并，每个 pr 一个负责人。一群 agent 验证每个代码就绪的 head，之后对补丁的每次改动都会重新检查。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/autopilot-stack.md" rel="noopener">autopilot-stack</a></td>
+<td>不带合并的 autopilot-full。构建并验证 pr，交给操作者评审和合入；只有当一个 pr 建立在另一个 pr 之上时，才把它堆叠上去。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/session-pickup.md" rel="noopener">session pickup</a></td>
+<td>恢复或接手先前 agent 尚未完成的工作。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/pause-safely.md" rel="noopener">pause safely</a></td>
+<td>干净地暂停进行中的工作，以便之后恢复。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/multi-phase-plan.md" rel="noopener">multi-phase plan</a></td>
+<td>跨越多个阶段或堆叠 PR 的工作。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/worktree-cleanup.md" rel="noopener">worktree cleanup</a></td>
+<td>清理已合并或已放弃的 worktree 以及过期的 ios 模拟器来回收磁盘，带安全检查。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/opening-a-pr.md" rel="noopener">opening a pr</a></td>
+<td>用一串小而有序的提交开一个就绪的 pr，标题遵循 conventional commits，正文写成简报式。每个其他 playbook 结束时都会调用它。</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<p>被调用时，它会：</p>
+<ol>
+<li>把你的任务匹配到一个 <a href="https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/" rel="noopener">playbook</a>，并打开一份待办清单，清单开头几项就是该 playbook 的步骤，逐字复制进来。</li>
+<li>在各步骤触发时，路由到其他技能。</li>
+<li>写出去掉了 slop 的回复，面向使用者和维护者来组织。</li>
+</ol>
+<p>完整规则和 playbook 见 <a href="https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/SKILL.md" rel="noopener"><code>skills/poteto-mode/SKILL.md</code></a>。</p>
+<p>要让 <a href="https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/SKILL.md" rel="noopener"><code>/poteto-mode</code></a> 在多轮对话中一直开启，从 <code>/</code> 菜单选中它，然后按 option+enter（mac）或 alt+enter（windows），而不是直接按 enter。这样它会成为一个<a href="https://cursor.com/docs/skills#using-a-skill-as-a-custom-mode" rel="noopener">自定义模式</a>，cursor 在 agents 窗口和 cli 中都提供这种模式。在你退出该模式之前，它会每一轮都留在上下文里。直接按 enter 只会把它附加到一条消息上。</p>
+<p><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/SKILL.md" rel="noopener"><code>/poteto-mode</code></a> 与 cursor 的 <code>/loop</code> 命令配合得非常好。你可以让 cursor 连续工作很多个小时，而不牺牲严谨性。</p>
+<h2>技能</h2>
+<p><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/SKILL.md" rel="noopener"><code>/poteto-mode</code></a> 会在某个步骤需要时替你运行其中大部分（<code>why</code>、<code>architect</code>、<code>arena</code>、<code>swarm</code>、<code>interrogate</code>、<code>unslop</code>、<code>no-comments</code>、<code>technical-writing</code>、<code>tdd</code> 以及各项原则）。下表供你想直接调用某一个时使用：</p>
+<pre><code>/how do we cancel runs? do we have an n+1 when we look up every run to cancel?
+</code></pre>
+<pre><code>/interrogate review this pr.
+</code></pre>
+<details>
+<summary>全部技能</summary>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>技能</th>
+<th>什么时候用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/SKILL.md" rel="noopener"><code>/poteto-mode</code></a></td>
+<td>任何非平凡任务的默认入口。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-help/SKILL.md" rel="noopener"><code>/poteto-help</code></a></td>
+<td>你刚接触 pstack，或不确定哪个技能、playbook 或原则合适。它会弄清你想做什么，回答那一部分，并交给你一条可以输入的提示词。只有在你输入 <code>/poteto-help</code> 时才会运行。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/in-your-own-words/SKILL.md" rel="noopener"><code>/in-your-own-words</code></a></td>
+<td>你希望 agent 在开始之前，先复述你的目标和问题。只有在你输入 <code>/in-your-own-words</code> 时才会运行。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/sharpen/SKILL.md" rel="noopener"><code>/sharpen</code></a></td>
+<td>你希望在发送之前把提示词写得更深，而不是更长：一位顶尖专业人士会做、而你没有要求的事，他们会从哪些原始材料入手，他们的方法和工具，以及一项确认结果正确的外部检查。它交回改写后的提示词，其中要求 agent 对任何能用实验解决的选择先做原型，并把产品和偏好上的选择留给你。它不执行任务本身。只有在你输入 <code>/sharpen</code> 时才会运行。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/reframe/SKILL.md" rel="noopener"><code>/reframe</code></a></td>
+<td>你说不清自己在构建什么，所以没法清楚地向 agent 提出要求。它从你的文件和你自己的话出发。如果这些内容可能描述不止一个问题，它会列出可能的两三个，并给出区分它们的迹象，再选出最可能的那个。然后它给出 8 到 12 个专家术语，按它们会在多大程度上改变你所构建的东西排序，每个都对应到你描述中它所命名的部分，以及一个它核对过链接的真实项目。它会从 2 到 3 个在别的名字下解决过同一问题的相邻领域借用术语，说明每个类比在哪里不成立，然后用新的词改写你的描述。只有在你输入 <code>/reframe</code> 时才会运行。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/how/SKILL.md" rel="noopener"><code>/how</code></a></td>
+<td>你想要一份关于某个子系统如何工作的讲解。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/why/SKILL.md" rel="noopener"><code>/why</code></a></td>
+<td>你想知道某样东西当初为什么这样构建。它依据记录而不是代码来回答：引入它的提交和 pr 讨论、之后的每一次改动，以及在这条线索单薄时的其他来源。它引用作者写下的内容，标出自己的推断，并说明记录没有回答什么。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/recall/SKILL.md" rel="noopener"><code>/recall</code></a></td>
+<td>你正在开始或恢复工作，希望根据你自己的聊天记录和共享记录，重建你最近关于某个主题的上下文，并以一份紧凑的现状简报交还给你。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/ketchup/SKILL.md" rel="noopener"><code>/ketchup</code></a></td>
+<td>你想知道自你上一条消息以来这个聊天里发生了什么变化，用平实的语言和小图示呈现，并列出每一件等你决定的事，让你只看这条回复就能做出决定，即使这样回复会变长。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/ketchup-video/SKILL.md" rel="noopener"><code>/ketchup-video</code></a></td>
+<td>你想把 <code>/ketchup</code> 的进度补看做成一段带字幕的幻灯片短视频，等你决定的事项以文字列在视频下方。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/blast-radius/SKILL.md" rel="noopener"><code>/blast-radius</code></a></td>
+<td>你有一个看起来很小的改动，想知道它还可能弄坏什么，并且它之所以安全所依据的那一个事实，要靠运行代码来证明，而不是靠断言。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/architect/SKILL.md" rel="noopener"><code>/architect</code></a></td>
+<td>你即将编写跨越函数边界的代码，希望先把调用方的用法、类型和模块形态定下来。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/arena/SKILL.md" rel="noopener"><code>/arena</code></a></td>
+<td>你想对同一件事做 N 次并行尝试，然后取各家之长。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/swarm/SKILL.md" rel="noopener"><code>/swarm</code></a></td>
+<td>你想让 N 个并行工作者分别处理不同的切片或做不同的尝试，然后汇总成一份报告。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/interrogate/SKILL.md" rel="noopener"><code>/interrogate</code></a></td>
+<td>你有一份 diff，想让不同的模型设法把它攻破，只保留有运行结果证明的发现。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/automate-me/SKILL.md" rel="noopener"><code>/automate-me</code></a></td>
+<td>你想要一个根据你实际工作方式起草出来的、属于你自己的 <code>-mode</code> 技能。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/make-bot-ui/SKILL.md" rel="noopener"><code>/make-bot-ui</code></a></td>
+<td>你想要一个页面或仪表盘，上面的按钮通过 webhook 唤醒一个 Grok Bot，包括发送方密钥的交接和 Tailscale。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/setup-pstack/SKILL.md" rel="noopener"><code>/setup-pstack</code></a></td>
+<td>你想挑选 pstack 为每个角色使用哪些模型。它会检测你可用的模型，并写入一条配置规则。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/reflect/SKILL.md" rel="noopener"><code>/reflect</code></a></td>
+<td>一个长任务已经完成，你想把做法沉淀为对技能的修改。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/correct/SKILL.md" rel="noopener"><code>/correct</code></a></td>
+<td>你总是因为同样的错误去纠正 agent。它从历史中挖掘错误类别，在能起作用的最高层级上逐一修复（先是架构，然后是类型、lint 和 ci，再是测试，文档放在最后），并维护一张把每条规则与其执行手段配对的表。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/no-prose/SKILL.md" rel="noopener"><code>/no-prose</code></a></td>
+<td>你想削减面向 agent 的 markdown 文字冗余。它盘点文档、规则和技能，把可强制执行的说法替换为代码、类型、lint 或测试，删除失效的文字，并去掉在盲测消融中站不住脚的剩余文字。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/teach/SKILL.md" rel="noopener"><code>/teach</code></a></td>
+<td>你想真正理解一项改动或一个子系统，而不只是拿到一份摘要。它运行 how + why，并编织出一份平实的解释，一张图接一张图地逐步展开。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/tdd/SKILL.md" rel="noopener"><code>/tdd</code></a></td>
+<td>你在修 bug，而且有一条成本低的本地测试路径。先写失败的测试，再写修复。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/benchmark-checklist/SKILL.md" rel="noopener"><code>/benchmark-checklist</code></a></td>
+<td>你跑了一个基准测试，或测到了加速或回退。在你报告或据此行动之前，它会审查这个数字（限制因素、调优、误差、重复运行、与端到端的相关性）。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/no-comments/SKILL.md" rel="noopener"><code>/no-comments</code></a></td>
+<td>在评审前去掉注释；它会启动 Comment Sicko，修复被接受的发现，并为声称存在的约束提供编码方案。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/typescript-best-practices/SKILL.md" rel="noopener"><code>/typescript-best-practices</code></a></td>
+<td>你在阅读或编辑 typescript。它把“类型系统纪律”原则落实到具体语法上。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/figure-it-out/SKILL.md" rel="noopener"><code>/figure-it-out</code></a></td>
+<td>没有内置 playbook 适用。它为这个任务设计一个严谨、可审计的 playbook。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/show-me-your-work/SKILL.md" rel="noopener"><code>/show-me-your-work</code></a></td>
+<td>你想要一份可供评审的决策轨迹。它把决策记录到一个可以提交的 tsv 文件里。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/create-verification-skill/SKILL.md" rel="noopener"><code>/create-verification-skill</code></a></td>
+<td>你的项目没有脚本化的办法来证明应用行为。它生成一个项目本地的验证技能，附带功能地图，适用于任何语言或平台。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/maintain-verification-skill/SKILL.md" rel="noopener"><code>/maintain-verification-skill</code></a></td>
+<td>你的验证技能的功能地图已经和应用程序脱节。它做一轮源码梳理加一次实际运行，最多产出一个 PR，只包含已证明的修正。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/create-formal-verification-skill/SKILL.md" rel="noopener"><code>/create-formal-verification-skill</code></a></td>
+<td>测试触及不到那个会让竞态、重试、状态机、解析器或不安全代码出问题的情形。它用合适的工具验证一条性质，并生成一个项目本地技能，在每次改动时重新检查。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/maintain-formal-verification-skill/SKILL.md" rel="noopener"><code>/maintain-formal-verification-skill</code></a></td>
+<td>你的形式验证所覆盖的代码自上次检查以来发生了变化。它更新模型、测试框架或性质以匹配代码，重新运行，并说明每个失败是验证本身的漂移还是代码里的 bug。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/statechart/SKILL.md" rel="noopener"><code>/statechart</code></a></td>
+<td>负责该行为或证明的人需要看到它，而不是读一份规格。它检查一个 tla+ 模型或一份 lean 4 证明，把它画成 mermaid 图，标出每一处规则违反或未证明的缺口，并给出通往每一处的最短路径。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/unslop/SKILL.md" rel="noopener"><code>/unslop</code></a></td>
+<td>你在清理文字。它去掉 AI 腔。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/bro/SKILL.md" rel="noopener"><code>/bro</code></a></td>
+<td>你想让上一条消息用平实的人类语言重说一遍，不用术语。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/technical-writing/SKILL.md" rel="noopener"><code>/technical-writing</code></a></td>
+<td>分层的文档标准（Diátaxis + Google developer style + STE + Global English），适用于文档、RFC、readme、PR 描述和提交信息。</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h3>示例</h3>
+<p>大多数时候，我在任务开始时输入 <a href="https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/SKILL.md" rel="noopener"><code>/poteto-mode</code></a>，让它路由到某个 playbook。其他技能会在各步骤需要时启动。有几个我会直接调用。</p>
+<details>
+<summary>全部示例</summary>
+<pre><code>bug fix:           /poteto-mode this pr has a subtle bug where the scroll drifts every 750ms even
+                   when idle. repro first, then fix and verify.
+perf:              /poteto-mode a big list takes a second or two to load even though we virtualize.
+                   run a cpu trace and tell me why.
+feature:           /poteto-mode build a small feature behind a feature flag. verify it really works.
+prototype:         /poteto-mode build two prototypes of the markdown renderer so we can compare.
+                   spawn an agent for each.
+multi-phase:       /poteto-mode open source these skills as a plugin. nothing internal leaks, work
+                   in a temp dir, show me the dependency graph first.
+overnight run:     /poteto-mode i'm going to bed. land the stack even if ci flakes. i want
+                   everything merged by morning.
+babysit:           /poteto-mode check on pr 123. anything outstanding?
+visual parity:     /poteto-mode the row spacing is too tall when this flag is on. the second image
+                   is correct. repro and fix until it matches.
+figure it out:     /poteto-mode i'm stepping away. migrate every caller from the synchronous store
+                   to the new async one, keeping behavior identical. i want to trust it was done
+                   right when i'm back.
+how:               /how do we cancel runs? do we have an n+1 when we look up every run to cancel?
+why:               /why is this feature flag not on yet?
+architect:         design this instrumentation to be high signal with no false positives. /architect
+                   this first.
+arena:             /arena take my prompt to the arena verbatim. i want to compare their proposals
+                   with yours.
+swarm:             /swarm check every package under packages/ against its check.sh. one worker per
+                   package. one report.
+interrogate:       /interrogate review this pr.
+tdd:               /tdd implement
+unslop:            can we unslop and tighten the new changes?
+reflect:           /reflect that took too long. capture what we learned so the next run doesn't
+                   repeat it.
+correct:           /correct
+no-prose:          /no-prose
+show-me-your-work: /show-me-your-work keep a decision trail i can review when i'm back.
+automate-me:       /automate-me
+help:              /poteto-help which skill should i use to review this branch?
+</code></pre>
+</details>
+<h2><code>poteto-agent</code> 与 Comment Sicko 子 agent</h2>
+<p><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/SKILL.md" rel="noopener"><code>/poteto-mode</code></a> 在接收它的那个聊天里运行。这个聊天负责 playbook、待办清单以及每一次子 agent 的启动。</p>
+<p>pstack 还附带 <a href="https://github.com/cursor/plugins/blob/main/pstack/agents/poteto-agent.md" rel="noopener"><code>subagent_type: "poteto-agent"</code></a>，作为运行期间所启动的委派任务的包装。它在做任何工作之前，会完整阅读 <code>poteto-mode</code>，包括其中内联的原则索引。换成 <code>generalPurpose</code> 会跳过这次阅读，并产生偏离。不要启动 <code>poteto-agent</code> 来运行 playbook 本身。</p>
+<p><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/SKILL.md" rel="noopener"><code>/poteto-mode</code></a> 和 <a href="https://github.com/cursor/plugins/blob/main/pstack/agents/poteto-agent.md" rel="noopener"><code>subagent_type: "poteto-agent"</code></a> 经由同一个包装来路由。</p>
+<p>pstack 还附带 <a href="https://github.com/cursor/plugins/blob/main/pstack/agents/comment-sicko.md" rel="noopener">Comment Sicko</a>，一个只读的注释评审者，可作为 <code>subagent_type: "comment-sicko"</code> 使用。通常通过 <a href="https://github.com/cursor/plugins/blob/main/pstack/skills/no-comments/SKILL.md" rel="noopener"><code>/no-comments</code></a> 调用它，而不是直接调用。</p>
+<h2>原则</h2>
+<p>二十四个简短的技能，每个对应一条原则。<code>poteto-mode</code> 在内部为它们建立索引，并在任务开始时阅读这份索引。这些独立文件的存在，是为了让其他技能能按名字引用某条原则，也让索引能指向每条原则的完整规则。</p>
+<details>
+<summary>全部二十四条原则</summary>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>原则</th>
+<th>分组</th>
+<th>规则</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/principle-laziness-protocol/SKILL.md" rel="noopener">laziness-protocol</a></td>
+<td>core</td>
+<td>偏向删除，偏向能解决问题的最小改动。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/principle-foundational-thinking/SKILL.md" rel="noopener">foundational-thinking</a></td>
+<td>core</td>
+<td>在编写逻辑之前应用：选择核心类型和数据结构，安排脚手架与功能工作的先后，追问并发的参与者共享了什么。把数据结构弄对，下游代码就会变得显而易见。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/principle-redesign-from-first-principles/SKILL.md" rel="noopener">redesign-from-first-principles</a></td>
+<td>core</td>
+<td>把这项需求当作从第一天起就存在的基础假设来重新设计，而不是事后把它加上去。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/principle-attack-the-premise/SKILL.md" rel="noopener">attack-the-premise</a></td>
+<td>core</td>
+<td>当两个或更多共享同一前提的修复在同一道关卡上失败时应用。先把这个前提写下来并直接检验它，再去写另一个以它为前提的修复。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/principle-subtract-before-you-add/SKILL.md" rel="noopener">subtract-before-you-add</a></td>
+<td>core</td>
+<td>先移除无用负担、冗余的校验器和残留引用，再在更简单的基础上构建。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/principle-minimize-reader-load/SKILL.md" rel="noopener">minimize-reader-load</a></td>
+<td>core</td>
+<td>数一数从问题到答案之间隔了多少层，以及读者脑中要记住多少隐藏状态；合并只有一个调用方的包装，缩小可变状态的范围。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/principle-outcome-oriented-execution/SKILL.md" rel="noopener">outcome-oriented-execution</a></td>
+<td>core</td>
+<td>在有明确阶段边界的计划性重写和迁移中应用。向目标架构收敛；不要用一次性的兼容代码去维持平滑的中间状态。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/principle-experience-first/SKILL.md" rel="noopener">experience-first</a></td>
+<td>core</td>
+<td>把用户的愉悦放在实现的便利之上；宁可交付更少但打磨到位的功能，也不要更多粗糙的功能。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/principle-exhaust-the-design-space/SKILL.md" rel="noopener">exhaust-the-design-space</a></td>
+<td>core</td>
+<td>在做出决定之前，构建 2 到 3 个相互竞争的原型并排比较。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/principle-build-the-lever/SKILL.md" rel="noopener">build-the-lever</a></td>
+<td>core</td>
+<td>适用于任何非平凡的工作，不只是批量工作：编辑、迁移、分析、检查。构建能完成它或证明它的工具（codemod、脚本、生成器，或子 agent 遵循的技能），而不是手工去做。这个工具就是评审者可以重新运行的产物。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/principle-model-the-domain/SKILL.md" rel="noopener">model-the-domain</a></td>
+<td>architecture</td>
+<td>把领域编码进一个结构，而不是散落各处的条件判断。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/principle-boundary-discipline/SKILL.md" rel="noopener">boundary-discipline</a></td>
+<td>architecture</td>
+<td>把防护集中在系统边界（CLI、配置、网络、外部 API）；信任内部类型，并把业务逻辑放在纯函数里。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/principle-type-system-discipline/SKILL.md" rel="noopener">type-system-discipline</a></td>
+<td>architecture</td>
+<td>让非法状态无法表示，为有语义的基本类型加上品牌标记，在边界处解析外部数据，穷尽所有变体，从权威 schema 派生。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/principle-make-operations-idempotent/SKILL.md" rel="noopener">make-operations-idempotent</a></td>
+<td>architecture</td>
+<td>无论之前是否部分运行过，都收敛到同一个最终状态。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/principle-migrate-callers-then-delete-legacy-apis/SKILL.md" rel="noopener">migrate-callers-then-delete-legacy-apis</a></td>
+<td>architecture</td>
+<td>在同一轮里迁移调用方并删除旧 API，而不是保留兼容层。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/principle-separate-before-serializing-shared-state/SKILL.md" rel="noopener">separate-before-serializing-shared-state</a></td>
+<td>architecture</td>
+<td>先消除共享；只有当单一共享写入者是真正的不变量时，才在结构上做串行化。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/principle-prove-it-works/SKILL.md" rel="noopener">prove-it-works</a></td>
+<td>verification</td>
+<td>在完成任务之后、宣布完成之前应用。对照真实产物来验证（运行功能、读取实际值、检查 diff），而不是对照替代物、自我报告或“它能编译”。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/principle-fix-root-causes/SKILL.md" rel="noopener">fix-root-causes</a></td>
+<td>verification</td>
+<td>把每个症状追溯到系统最初出错的地方，并在那里修复。只有当防护所处理的状态本身是合法的时，防护才算修复。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/principle-sequence-verifiable-units/SKILL.md" rel="noopener">sequence-verifiable-units</a></td>
+<td>verification</td>
+<td>适用于多步骤工作（批量清理、迁移、一连串相似的编辑），也适用于你如何堆叠提交和 PR。把工作拆成小单元，每个单元都以一个可验证的状态结束，检查完一个再做下一个，并安排交付顺序，让这个序列自己向评审者证明。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/principle-test-behavior-not-implementation/SKILL.md" rel="noopener">test-behavior-not-implementation</a></td>
+<td>verification</td>
+<td>在你编写、修改或保留一个测试时应用。断言代码的使用者能观察到的东西，这样当该行为被破坏时测试会失败，而只有内部实现改变时测试仍然通过。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/principle-explain-the-number/SKILL.md" rel="noopener">explain-the-number</a></td>
+<td>verification</td>
+<td>在你相信、报告或依据一个测量出来的数字行动之前应用：加速、回退、吞吐量、延迟或评测结果。找出限制它的因素，并排除它测量的其实不是你以为的那项工作。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/principle-guard-the-context-window/SKILL.md" rel="noopener">guard-the-context-window</a></td>
+<td>delegation</td>
+<td>把大批量工作交给子 agent；主线程只保留摘要，不保留原始数据。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/principle-never-block-on-the-human/SKILL.md" rel="noopener">never-block-on-the-human</a></td>
+<td>delegation</td>
+<td>继续推进，展示结果，让人在事后纠正；只为不可逆的操作保留确认。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/principle-encode-lessons-in-structure/SKILL.md" rel="noopener">encode-lessons-in-structure</a></td>
+<td>meta</td>
+<td>把规则编码成 lint、元数据标志、运行时检查或脚本，而不是更多的文字。</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h2>这里没有附带的东西</h2>
+<p><code>poteto-mode</code> 会引用、但没有打包进来的一些东西：</p>
+<ul>
+<li><code>/deslop</code> 和 <code>deslop</code> 技能随 <code>cursor-team-kit</code> 插件提供。</li>
+<li><code>control-cli</code>（用于 CLI 和 TUI）和 <code>control-ui</code>（用于浏览器、Electron、web）也随 <code>cursor-team-kit</code> 提供。</li>
+<li><code>/create-skill</code> 是 cursor 内置的。cursor 还内置了一个监视 pr 的 <code>/autopilot</code>。在 <code>poteto-mode</code> 内部，查询 pr 状态的请求会改由 <a href="https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/babysit.md" rel="noopener">babysit playbook</a> 处理。</li>
+</ul>
+<p>如果你想要完整的一套，可以在 pstack 旁边一起安装 <code>cursor-team-kit</code>。</p>
+<h2>为什么没有规划类技能？</h2>
+<p>cursor 已经有一个很好的 plan mode，和 pstack 配合得很好。但我个人不相信规划。最好的规格就是代码。如果你确实想做计划，<a href="https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/SKILL.md" rel="noopener"><code>/poteto-mode</code></a> 也能覆盖，但它不是默认做法。</p>
+<h2>把它变成你自己的</h2>
+<p><code>poteto-mode</code> 是我的风格。你可能不想要完全一样的东西。</p>
+<p>输入 <a href="https://github.com/cursor/plugins/blob/main/pstack/skills/automate-me/SKILL.md" rel="noopener"><code>/automate-me</code></a>。它会挖掘你最近的对话记录，根据你实际的工作方式起草一个 <code>&lt;your-name&gt;-mode</code> 技能，并在底层经由 pstack 路由。你保留 pstack 作为基础，同时在 <code>poteto-mode</code> 旁边得到一个属于你自己的路由技能。</p>
+<p>模型也可以配置。输入 <a href="https://github.com/cursor/plugins/blob/main/pstack/skills/setup-pstack/SKILL.md" rel="noopener"><code>/setup-pstack</code></a>。它会检测你能使用的模型，并写入一条简短的、始终生效的规则，把每个角色（代码、判断、评审小组）映射到一个模型。每个技能都会读取它，在规则不存在时回退到合理的默认值，所以你只需要覆盖你想改的部分。</p>
+<p>当默认值发生变化时，在变化之前写入的规则仍会固定旧的默认值，直到你再次运行 <code>/setup-pstack</code>。那次运行会替换它能识别的旧默认值，并保留其他任何模型与默认值不同的角色。要去掉一条它识别不了的固定设置，先删除该角色那一行或整个文件。</p>
+<h2>自动化</h2>
+<p>pstack 还附带一个处于休眠状态的 <a href="https://github.com/cursor/plugins/blob/main/pstack/automations/benny/" rel="noopener">benny 自动化包</a>。benny 会对 slack 上的问题报告做分流，然后用真实的 ui 证据复现并修复已确认的 bug。它的文件没有注册为斜杠技能。</p>
+<p>要设置它，让 cursor 阅读 <a href="https://github.com/cursor/plugins/blob/main/pstack/automations/benny/FOR_AGENTS.md" rel="noopener"><code>FOR_AGENTS.md</code></a>。设置过程会把这个包复制到目标仓库的 <code>.cursor/automations/benny/</code>，在那里启用 pstack 以共享技能，并把用户配置保留在复制的包之外。benny 运行在 cursor automations 上，所以它只能在 cursor 中使用。</p>
+<h2>许可证</h2>
+<p>MIT</p>
+</div>
+
+<h2 id="readme-en">附录 B：README 英文原文</h2>
+<div lang="en">
+<h1>pstack</h1>
+<p>i'm <a href="https://x.com/poteto" rel="noopener">poteto</a>. i'm not a president or ceo, but i've worked with millions of lines of code at Meta, Netflix, and Cursor. i'm also on the react core team where i help build and maintain react compiler.</p>
+<p>there's a growing sense that ai writes too much slop code. i agree. i don't want to ship like a team of twenty slop artists. throughput without quality is not a goal i aspire to. if you want to go fast, go deep first. </p>
+<p><strong>pstack is my answer.</strong> these are the same skills i use every day to ship high quality code at Cursor. this turns cursor into a real engineering team. the goal is not to maximize loc, in fact it's the opposite. pstack helps you write less, but higher quality code.</p>
+<p><strong>pstack gives you fearless parallelism.</strong> when you can go deep on one agent and trust it to write good, verifiable code, you can truly parallelize with confidence. start multiple agents up with <code>poteto-mode</code> and trust that they'll apply rigorous engineering principles to their work.</p>
+<p><strong>cursor gives you the best of all worlds.</strong> every frontier model has its strengths and weaknesses. use any model with pstack. in fact, many of my skills use multi-model workflows to take advantage of each model's unique strengths.</p>
+<p>fork it. improve it. make it yours. PRs are welcome! </p>
+<h2>install</h2>
+<pre><code class="language-bash">/add-plugin pstack
+</code></pre>
+<p>in claude code:</p>
+<pre><code class="language-bash">/plugin marketplace add cursor/plugins
+/plugin install pstack@cursor-plugins
+</code></pre>
+<p>claude code leaves auto-update off for third-party marketplaces, so pstack stays on the version you installed. to turn it on, run <code>/plugin</code>, open the <strong>marketplaces</strong> tab, select <code>cursor-plugins</code>, and choose <strong>enable auto-update</strong>. to update once by hand, run <code>claude plugin update pstack@cursor-plugins</code>.</p>
+<p>claude code prefixes plugin commands and agents, so <code>/poteto-mode</code> is <code>/pstack:poteto-mode</code>. the <a href="https://github.com/cursor/plugins/blob/main/pstack/docs/harness/claude-code.md" rel="noopener">claude code adapter</a> maps every other cursor name. in claude code, <code>/pstack:setup-pstack</code> writes your model choices to <code>~/.claude/rules/pstack-models.md</code>, and a step that needs a cursor-only feature, such as bugbot or automations, is skipped with a one-line note.</p>
+<p>claude code installs a generated copy of pstack, including this readme and the guide, from <a href="https://github.com/cursor/plugins/tree/main/harness/pstack" rel="noopener"><code>harness/pstack/</code></a> at the repository root. after you change pstack, run <code>node scripts/generate-pstack-harness-trees.mjs</code> from the repository root and commit the result. ci fails while the generated copy is out of date.</p>
+<h2>get started</h2>
+<p>two steps:</p>
+<ol>
+<li>run <a href="https://github.com/cursor/plugins/blob/main/pstack/skills/setup-pstack/SKILL.md" rel="noopener"><code>/setup-pstack</code></a>, pick a reasoning budget, and choose which models you want.</li>
+<li>use <a href="https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/SKILL.md" rel="noopener"><code>/poteto-mode</code></a> whenever you're doing anything that requires rigor.</li>
+</ol>
+<p>new here? the <a href="https://github.com/cursor/plugins/blob/main/pstack/docs/guide/README.md" rel="noopener">pstack guide</a> walks you through a first real task, from setup and prompting through verification and overnight runs. stuck, or unsure which skill fits? ask <a href="https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-help/SKILL.md" rel="noopener"><code>/poteto-help</code></a>.</p>
+<p>that's it. the other skills are situational, and the mode skill uses them for you as needed. out of the box, code delegates (feature, refactoring, bug fix, perf, hillclimb), prose, and judgment go to opus 5.5 at xhigh, and no role runs above xhigh. outside a review panel, fable 5.2 runs only when you name it or after two opus 5.5 runs of the same brief fail. the default panel is fable 5.2 / opus 5.5 / gemini 4 neon. <a href="https://github.com/cursor/plugins/blob/main/pstack/skills/setup-pstack/SKILL.md" rel="noopener"><code>/setup-pstack</code></a> changes any of it.</p>
+<h2>usage</h2>
+<p>use <a href="https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/SKILL.md" rel="noopener"><code>/poteto-mode</code></a> at the start of a task. it reads your request, picks from a set of playbooks, and runs the other skills as the steps need them.</p>
+<p>pick <code>/poteto-mode</code> from the <code>/</code> menu before you type your task, so cursor attaches the skill to the message.</p>
+<h3>just use <a href="https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/SKILL.md" rel="noopener"><code>/poteto-mode</code></a></h3>
+<p>this skill is the main shortcut. i use it whenever i need the agent to do rigorous engineering work. it comes with twenty-two playbooks:</p>
+<pre><code>/poteto-mode this pr has a subtle bug where the scroll drifts every 750ms even when idle. repro
+first, then fix and verify.
+</code></pre>
+<pre><code>/poteto-mode i'm going to bed. land the stack even if ci flakes. i want everything merged by
+morning.
+</code></pre>
+<details>
+<summary>the twenty-two playbooks</summary>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>playbook</th>
+<th>for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/investigation.md" rel="noopener">investigation</a></td>
+<td>a read-only question. how does x work, why was y built this way, are we sure.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/bug-fix.md" rel="noopener">bug fix</a></td>
+<td>reproduce a defect, root-cause it, and fix with runtime evidence.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/perf-issue.md" rel="noopener">perf</a></td>
+<td>trace a measured slowness and improve it against a baseline.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/hillclimb.md" rel="noopener">hillclimb</a></td>
+<td>sustained, scientific improvement of one metric against a target, looping hypotheses with before/after measurement and one commit per accepted win.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/runtime-forensics.md" rel="noopener">runtime forensics</a></td>
+<td>diagnose a live symptom (leak, idle-cpu spin, glitch) from instrumentation.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/trace-forensics.md" rel="noopener">trace forensics</a></td>
+<td>diagnose a captured profiling artifact (cpuprofile, trace, spindump, heap snapshot).</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/feature.md" rel="noopener">feature</a></td>
+<td>new or changed behavior, built from a named data shape.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/refactoring.md" rel="noopener">refactoring</a></td>
+<td>a behavior-preserving change to structure or shape.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/prototype.md" rel="noopener">prototype</a></td>
+<td>a throwaway sketch to make a design or behavioral decision cheaply, or to settle an empirical fork by observing it.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/visual-parity.md" rel="noopener">visual parity</a></td>
+<td>pixel-exact ui equivalence between two implementations.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/authoring-a-skill.md" rel="noopener">authoring a skill</a></td>
+<td>writing or editing a SKILL.md.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/eval.md" rel="noopener">eval</a></td>
+<td>test how a skill or prompt change affects agent behavior, blinded.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/babysit.md" rel="noopener">babysit</a></td>
+<td>drive a pr or a stack to merge-ready: conflicts, review threads, ci.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/shipping.md" rel="noopener">shipping</a></td>
+<td>independently verify a green stack, then land the contiguous verified run bottom-up through github by default or origin when available.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/autonomous-run.md" rel="noopener">autonomous run</a></td>
+<td>drive a long task to completion without stopping.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/autopilot-full.md" rel="noopener">autopilot-full</a></td>
+<td>run independent prs to merged with one owner per pr. a swarm verifies each code-ready head, and every later change to the patch gets a fresh check.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/autopilot-stack.md" rel="noopener">autopilot-stack</a></td>
+<td>autopilot-full without the merge. build and verify prs for the operator to review and land, stacking a pr only on a pr it builds on.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/session-pickup.md" rel="noopener">session pickup</a></td>
+<td>resume or take over a prior agent's in-flight work.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/pause-safely.md" rel="noopener">pause safely</a></td>
+<td>suspend in-flight work cleanly so it can be resumed later.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/multi-phase-plan.md" rel="noopener">multi-phase plan</a></td>
+<td>work that spans phases or stacked PRs.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/worktree-cleanup.md" rel="noopener">worktree cleanup</a></td>
+<td>reclaim disk by pruning merged or abandoned worktrees and stale ios simulators, safety-gated.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/opening-a-pr.md" rel="noopener">opening a pr</a></td>
+<td>open a ready pr from small ordered commits with a conventional commits title and a briefing-style body. invoked at the end of every other playbook.</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<p>when invoked it:</p>
+<ol>
+<li>matches your task to a <a href="https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/" rel="noopener">playbook</a> and opens a todo list whose first items are its steps, copied in verbatim.</li>
+<li>routes to the other skills as the steps fire.</li>
+<li>writes unslopped replies framed for the consumer and the maintainer.</li>
+</ol>
+<p>the full rules and playbooks live in <a href="https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/SKILL.md" rel="noopener"><code>skills/poteto-mode/SKILL.md</code></a>.</p>
+<p>to keep <a href="https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/SKILL.md" rel="noopener"><code>/poteto-mode</code></a> on across turns, pick it from the <code>/</code> menu and press option+enter (mac) or alt+enter (windows) instead of enter. that makes it a <a href="https://cursor.com/docs/skills#using-a-skill-as-a-custom-mode" rel="noopener">custom mode</a>, which cursor offers in the agents window and the cli. it stays in context every turn until you exit the mode. plain enter attaches it to one message only.</p>
+<p><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/SKILL.md" rel="noopener"><code>/poteto-mode</code></a> works extremely well with cursor's <code>/loop</code> command. you can make cursor work for many hours without sacrificing rigor.</p>
+<h2>skills</h2>
+<p><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/SKILL.md" rel="noopener"><code>/poteto-mode</code></a> runs most of these for you when a step needs them (<code>why</code>, <code>architect</code>, <code>arena</code>, <code>swarm</code>, <code>interrogate</code>, <code>unslop</code>, <code>no-comments</code>, <code>technical-writing</code>, <code>tdd</code>, and the principles). the table below is for when you want one directly:</p>
+<pre><code>/how do we cancel runs? do we have an n+1 when we look up every run to cancel?
+</code></pre>
+<pre><code>/interrogate review this pr.
+</code></pre>
+<details>
+<summary>all skills</summary>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>skill</th>
+<th>use it when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/SKILL.md" rel="noopener"><code>/poteto-mode</code></a></td>
+<td>default entry point for any non-trivial task.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-help/SKILL.md" rel="noopener"><code>/poteto-help</code></a></td>
+<td>you're new to pstack, or unsure which skill, playbook, or principle fits. finds out what you're trying to do, answers that part, and hands you a prompt to type. runs only when you type <code>/poteto-help</code>.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/in-your-own-words/SKILL.md" rel="noopener"><code>/in-your-own-words</code></a></td>
+<td>you want the agent to play back your goal and the problem before it starts. runs only when you type <code>/in-your-own-words</code>.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/sharpen/SKILL.md" rel="noopener"><code>/sharpen</code></a></td>
+<td>you want a prompt made deeper, not bigger, before you send it: what a top professional would do that you didn't ask for, the raw material they'd start from, their methods and tools, and an outside check that the result is right. hands back the rewritten prompt, which asks the agent to prototype any choice an experiment can settle and leaves product and preference choices to you. doesn't do the task. runs only when you type <code>/sharpen</code>.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/reframe/SKILL.md" rel="noopener"><code>/reframe</code></a></td>
+<td>you can't name what you're building, so you can't ask an agent for it clearly. starts from your files and your own words. if they could describe more than one problem, it lists the two or three it could be, with the sign that tells each apart, and picks the likeliest. then it gives 8 to 12 expert terms ranked by how much they'd change what you build, each tied to the part of your description it names and to a real project whose link it checked. borrows terms from 2 or 3 neighboring fields that solved the same problem under other names, says where each analogy breaks, then rewrites your description with the new words. runs only when you type <code>/reframe</code>.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/how/SKILL.md" rel="noopener"><code>/how</code></a></td>
+<td>you want a walkthrough of how a subsystem works.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/why/SKILL.md" rel="noopener"><code>/why</code></a></td>
+<td>you want to know why something was built this way. answers from the record, not the code: the commits and pr discussions that introduced it and each later change, and other sources when that trail is thin. cites what the authors wrote, marks its own inferences, and says what the record does not answer.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/recall/SKILL.md" rel="noopener"><code>/recall</code></a></td>
+<td>you're starting or resuming work and want your recent context on a topic rebuilt from your own chat history and the shared record, handed back as a tight current-state brief.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/ketchup/SKILL.md" rel="noopener"><code>/ketchup</code></a></td>
+<td>you want what changed in this chat since your last message, in plain words and small visuals, with every item waiting on you listed and decidable from the reply alone, even when that makes the reply long.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/ketchup-video/SKILL.md" rel="noopener"><code>/ketchup-video</code></a></td>
+<td>you want the <code>/ketchup</code> catch-up as a short subtitled video of slides, with the calls waiting on you as text under it.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/blast-radius/SKILL.md" rel="noopener"><code>/blast-radius</code></a></td>
+<td>you have a small-looking change and want to know what else it could break, with the one fact it's safe because of proven by running code, not asserted.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/architect/SKILL.md" rel="noopener"><code>/architect</code></a></td>
+<td>you're about to write code that crosses a function boundary and want the caller's usage, types, and module shape settled first.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/arena/SKILL.md" rel="noopener"><code>/arena</code></a></td>
+<td>you want N parallel attempts at the same thing, then to grab the best parts of each.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/swarm/SKILL.md" rel="noopener"><code>/swarm</code></a></td>
+<td>you want N parallel workers across different slices or races, then one aggregated report.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/interrogate/SKILL.md" rel="noopener"><code>/interrogate</code></a></td>
+<td>you have a diff and want different models to try to break it, keeping only findings a run proves.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/automate-me/SKILL.md" rel="noopener"><code>/automate-me</code></a></td>
+<td>you want your own <code>-mode</code> skill, drafted from how you've actually worked.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/make-bot-ui/SKILL.md" rel="noopener"><code>/make-bot-ui</code></a></td>
+<td>you want a page or dashboard whose buttons wake a Grok Bot over a webhook, including the sender-key handoff and Tailscale.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/setup-pstack/SKILL.md" rel="noopener"><code>/setup-pstack</code></a></td>
+<td>you want to pick which models pstack uses per role. detects your models and writes a config rule.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/reflect/SKILL.md" rel="noopener"><code>/reflect</code></a></td>
+<td>a long task landed and you want the recipe captured as a skill edit.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/correct/SKILL.md" rel="noopener"><code>/correct</code></a></td>
+<td>you keep correcting agents for the same mistakes. mines history for mistake classes, fixes each at the highest level that works (architecture, then types, lint, and ci, then tests, with docs last), and keeps a table pairing each rule with what enforces it.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/no-prose/SKILL.md" rel="noopener"><code>/no-prose</code></a></td>
+<td>you want to cut agent-facing markdown bloat. inventories docs, rules, and skills, replaces enforceable claims with code, types, lints, or tests, deletes dead prose, and drops surviving text that fails blinded ablation.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/teach/SKILL.md" rel="noopener"><code>/teach</code></a></td>
+<td>you want to actually understand a change or subsystem, not just have it summarized. runs how + why and weaves one plain explanation, built up diagram by diagram.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/tdd/SKILL.md" rel="noopener"><code>/tdd</code></a></td>
+<td>you're fixing a bug and there's a cheap local test path. write the failing test first, then the fix.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/benchmark-checklist/SKILL.md" rel="noopener"><code>/benchmark-checklist</code></a></td>
+<td>you ran a benchmark or measured a speedup or regression. vets the number (limiter, tuning, errors, repeat runs, end-to-end relevance) before you report or act on it.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/no-comments/SKILL.md" rel="noopener"><code>/no-comments</code></a></td>
+<td>strip comments before review; spawns Comment Sicko, fixes accepted findings, offers encodings for claimed constraints.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/typescript-best-practices/SKILL.md" rel="noopener"><code>/typescript-best-practices</code></a></td>
+<td>you're reading or editing typescript. grounds the type-system-discipline principle in syntax.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/figure-it-out/SKILL.md" rel="noopener"><code>/figure-it-out</code></a></td>
+<td>no bundled playbook fits. designs a rigorous, auditable playbook for the task.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/show-me-your-work/SKILL.md" rel="noopener"><code>/show-me-your-work</code></a></td>
+<td>you want a reviewable decision trail. logs decisions to a tsv you can commit.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/create-verification-skill/SKILL.md" rel="noopener"><code>/create-verification-skill</code></a></td>
+<td>your project has no scripted way to prove app behavior. generates a project-local verify skill with a feature map, for any language or platform.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/maintain-verification-skill/SKILL.md" rel="noopener"><code>/maintain-verification-skill</code></a></td>
+<td>your verify skill's feature map has drifted from the app. source wave + one live pass, at most one PR of proven corrections.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/create-formal-verification-skill/SKILL.md" rel="noopener"><code>/create-formal-verification-skill</code></a></td>
+<td>tests can't reach the case that breaks a race, retry, state machine, parser, or unsafe code. verifies one property with the tool that fits and generates a project-local skill to recheck it on every change.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/maintain-formal-verification-skill/SKILL.md" rel="noopener"><code>/maintain-formal-verification-skill</code></a></td>
+<td>code your formal verification covers has changed since it was last checked. updates the model, harness, or properties to match the code, reruns, and says whether each failure is drift in the verification or a bug in the code.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/statechart/SKILL.md" rel="noopener"><code>/statechart</code></a></td>
+<td>someone who owns the behavior or proof needs to see it, not read a spec. checks a tla+ model or a lean 4 proof, draws it as mermaid, marks each rule break or unproven gap, and gives the shortest path to each one.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/unslop/SKILL.md" rel="noopener"><code>/unslop</code></a></td>
+<td>you're cleaning up writing. removes AI tells.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/bro/SKILL.md" rel="noopener"><code>/bro</code></a></td>
+<td>you want the last message restated in plain human language, no jargon.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/technical-writing/SKILL.md" rel="noopener"><code>/technical-writing</code></a></td>
+<td>layered doc standard (Diátaxis + Google developer style + STE + Global English) for docs, RFCs, readmes, PR descriptions, commit messages.</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h3>examples</h3>
+<p>mostly i type <a href="https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/SKILL.md" rel="noopener"><code>/poteto-mode</code></a> at the start of a task and let it route to a playbook. the other skills fire as the steps need them. a few i reach for directly.</p>
+<details>
+<summary>all the examples</summary>
+<pre><code>bug fix:           /poteto-mode this pr has a subtle bug where the scroll drifts every 750ms even
+                   when idle. repro first, then fix and verify.
+perf:              /poteto-mode a big list takes a second or two to load even though we virtualize.
+                   run a cpu trace and tell me why.
+feature:           /poteto-mode build a small feature behind a feature flag. verify it really works.
+prototype:         /poteto-mode build two prototypes of the markdown renderer so we can compare.
+                   spawn an agent for each.
+multi-phase:       /poteto-mode open source these skills as a plugin. nothing internal leaks, work
+                   in a temp dir, show me the dependency graph first.
+overnight run:     /poteto-mode i'm going to bed. land the stack even if ci flakes. i want
+                   everything merged by morning.
+babysit:           /poteto-mode check on pr 123. anything outstanding?
+visual parity:     /poteto-mode the row spacing is too tall when this flag is on. the second image
+                   is correct. repro and fix until it matches.
+figure it out:     /poteto-mode i'm stepping away. migrate every caller from the synchronous store
+                   to the new async one, keeping behavior identical. i want to trust it was done
+                   right when i'm back.
+how:               /how do we cancel runs? do we have an n+1 when we look up every run to cancel?
+why:               /why is this feature flag not on yet?
+architect:         design this instrumentation to be high signal with no false positives. /architect
+                   this first.
+arena:             /arena take my prompt to the arena verbatim. i want to compare their proposals
+                   with yours.
+swarm:             /swarm check every package under packages/ against its check.sh. one worker per
+                   package. one report.
+interrogate:       /interrogate review this pr.
+tdd:               /tdd implement
+unslop:            can we unslop and tighten the new changes?
+reflect:           /reflect that took too long. capture what we learned so the next run doesn't
+                   repeat it.
+correct:           /correct
+no-prose:          /no-prose
+show-me-your-work: /show-me-your-work keep a decision trail i can review when i'm back.
+automate-me:       /automate-me
+help:              /poteto-help which skill should i use to review this branch?
+</code></pre>
+</details>
+<h2>the <code>poteto-agent</code> and Comment Sicko subagents</h2>
+<p><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/SKILL.md" rel="noopener"><code>/poteto-mode</code></a> runs in the chat that receives it. that chat owns the playbook, the todo list, and every subagent spawn.</p>
+<p>pstack also ships <a href="https://github.com/cursor/plugins/blob/main/pstack/agents/poteto-agent.md" rel="noopener"><code>subagent_type: "poteto-agent"</code></a> as the wrapper for delegates spawned during a run. it reads <code>poteto-mode</code> in full, including its inline principles index, before doing any work. substituting <code>generalPurpose</code> skips that read and drifts. do not spawn <code>poteto-agent</code> to run the playbook itself.</p>
+<p><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/SKILL.md" rel="noopener"><code>/poteto-mode</code></a> and <a href="https://github.com/cursor/plugins/blob/main/pstack/agents/poteto-agent.md" rel="noopener"><code>subagent_type: "poteto-agent"</code></a> route through the same wrapper.</p>
+<p>pstack also ships <a href="https://github.com/cursor/plugins/blob/main/pstack/agents/comment-sicko.md" rel="noopener">Comment Sicko</a>, a read-only comment reviewer available as <code>subagent_type: "comment-sicko"</code>. usually invoke it through <a href="https://github.com/cursor/plugins/blob/main/pstack/skills/no-comments/SKILL.md" rel="noopener"><code>/no-comments</code></a>, not directly.</p>
+<h2>principles</h2>
+<p>twenty-four short skills, one principle each. <code>poteto-mode</code> indexes them inline and reads that index at task start. the standalone files are there so other skills can reference a principle by name, and so the index can point at the full rule for each.</p>
+<details>
+<summary>all twenty-four principles</summary>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>principle</th>
+<th>group</th>
+<th>rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/principle-laziness-protocol/SKILL.md" rel="noopener">laziness-protocol</a></td>
+<td>core</td>
+<td>Bias toward deletion and the smallest change that solves the problem.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/principle-foundational-thinking/SKILL.md" rel="noopener">foundational-thinking</a></td>
+<td>core</td>
+<td>Apply before writing logic: choosing core types and data structures, sequencing scaffold-vs-feature work, asking what concurrent actors share. Get the data structures right so downstream code becomes obvious.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/principle-redesign-from-first-principles/SKILL.md" rel="noopener">redesign-from-first-principles</a></td>
+<td>core</td>
+<td>Redesign as if the requirement had been a foundational assumption from day one, instead of bolting it on.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/principle-attack-the-premise/SKILL.md" rel="noopener">attack-the-premise</a></td>
+<td>core</td>
+<td>Apply when two or more fixes that share one premise have failed the same gate. Write the premise down and test it directly before you write another fix that assumes it.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/principle-subtract-before-you-add/SKILL.md" rel="noopener">subtract-before-you-add</a></td>
+<td>core</td>
+<td>Remove dead weight, redundant validators, and stub references first, then build on the simpler base.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/principle-minimize-reader-load/SKILL.md" rel="noopener">minimize-reader-load</a></td>
+<td>core</td>
+<td>Count layers between question and answer, and hidden state in the reader's head; collapse one-caller wrappers and shrink mutable scope.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/principle-outcome-oriented-execution/SKILL.md" rel="noopener">outcome-oriented-execution</a></td>
+<td>core</td>
+<td>Apply during planned rewrites and migrations with explicit phase boundaries. Converge on the target architecture; don't preserve smooth intermediate states with throwaway compatibility code.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/principle-experience-first/SKILL.md" rel="noopener">experience-first</a></td>
+<td>core</td>
+<td>Choose user delight over implementation convenience; ship fewer polished features over more rough ones.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/principle-exhaust-the-design-space/SKILL.md" rel="noopener">exhaust-the-design-space</a></td>
+<td>core</td>
+<td>Build 2-3 competing prototypes and compare side by side before committing.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/principle-build-the-lever/SKILL.md" rel="noopener">build-the-lever</a></td>
+<td>core</td>
+<td>Apply to any non-trivial work, not just bulk work: edits, migrations, analyses, checks. Build the tool that does it or proves it (codemod, script, generator, or a skill your subagents follow) instead of working by hand. The tool is the artifact a reviewer can rerun.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/principle-model-the-domain/SKILL.md" rel="noopener">model-the-domain</a></td>
+<td>architecture</td>
+<td>Encode the domain in a structure instead of scattered conditionals.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/principle-boundary-discipline/SKILL.md" rel="noopener">boundary-discipline</a></td>
+<td>architecture</td>
+<td>Concentrate guards at system boundaries (CLI, config, network, external APIs); trust internal types and keep business logic in pure functions.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/principle-type-system-discipline/SKILL.md" rel="noopener">type-system-discipline</a></td>
+<td>architecture</td>
+<td>Make illegal states unrepresentable, brand semantic primitives, parse external data at boundaries, exhaust variants, derive from authoritative schemas.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/principle-make-operations-idempotent/SKILL.md" rel="noopener">make-operations-idempotent</a></td>
+<td>architecture</td>
+<td>Converge to the same end state regardless of partial prior runs.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/principle-migrate-callers-then-delete-legacy-apis/SKILL.md" rel="noopener">migrate-callers-then-delete-legacy-apis</a></td>
+<td>architecture</td>
+<td>Migrate callers and delete the old API in the same wave instead of preserving compatibility layers.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/principle-separate-before-serializing-shared-state/SKILL.md" rel="noopener">separate-before-serializing-shared-state</a></td>
+<td>architecture</td>
+<td>Eliminate the sharing first; serialize structurally only when one shared writer is a real invariant.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/principle-prove-it-works/SKILL.md" rel="noopener">prove-it-works</a></td>
+<td>verification</td>
+<td>Apply after completing a task, before declaring done. Verify against the real artifact (run the feature, read the actual value, inspect the diff), not a proxy, self-report, or 'it compiles.'.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/principle-fix-root-causes/SKILL.md" rel="noopener">fix-root-causes</a></td>
+<td>verification</td>
+<td>Trace each symptom back to the first place the system went wrong and fix it there. A guard is a fix only when the state it handles is legitimate.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/principle-sequence-verifiable-units/SKILL.md" rel="noopener">sequence-verifiable-units</a></td>
+<td>verification</td>
+<td>Apply to multi-step work (sweeps, migrations, runs of similar edits) and to how you stack commits and PRs. Break work into small units that each end in a verifiable state, check each before the next, and order delivery so the sequence proves itself to a reviewer.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/principle-test-behavior-not-implementation/SKILL.md" rel="noopener">test-behavior-not-implementation</a></td>
+<td>verification</td>
+<td>Apply when you write, change, or keep a test. Assert what the code's users can observe, so the test fails when that behavior breaks and keeps passing when only the internals change.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/principle-explain-the-number/SKILL.md" rel="noopener">explain-the-number</a></td>
+<td>verification</td>
+<td>Apply before you trust, report, or act on a number you measured: a speedup, a regression, a throughput, a latency, or an eval result. Find what limits it, and rule out that it measured something other than the work you think.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/principle-guard-the-context-window/SKILL.md" rel="noopener">guard-the-context-window</a></td>
+<td>delegation</td>
+<td>Route bulk to subagents; keep summaries in the main thread, not raw payloads.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/principle-never-block-on-the-human/SKILL.md" rel="noopener">never-block-on-the-human</a></td>
+<td>delegation</td>
+<td>Proceed, present the result, let the human course-correct after the fact; reserve confirmation for irreversible actions.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/principle-encode-lessons-in-structure/SKILL.md" rel="noopener">encode-lessons-in-structure</a></td>
+<td>meta</td>
+<td>Encode the rule as a lint, metadata flag, runtime check, or script instead of more text.</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h2>not shipped here</h2>
+<p>a few things <code>poteto-mode</code> references but doesn't bundle:</p>
+<ul>
+<li><code>/deslop</code> and the <code>deslop</code> skill ship in the <code>cursor-team-kit</code> plugin.</li>
+<li><code>control-cli</code> (for CLIs and TUIs) and <code>control-ui</code> (for browser, Electron, web) ship in <code>cursor-team-kit</code> too.</li>
+<li><code>/create-skill</code> is a cursor built-in. cursor also ships a built-in <code>/autopilot</code> that watches a pr. inside <code>poteto-mode</code>, pr-status requests go to the <a href="https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/babysit.md" rel="noopener">babysit playbook</a> instead.</li>
+</ul>
+<p>install <code>cursor-team-kit</code> alongside pstack if you want the full set.</p>
+<h2>why are there no planning skills?</h2>
+<p>cursor already has a great plan mode which works great with pstack. but personally, i don't believe in planning. the best spec is code. if you do want to make a plan, <a href="https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/SKILL.md" rel="noopener"><code>/poteto-mode</code></a> covers it, but it's not a default. </p>
+<h2>make it yours</h2>
+<p><code>poteto-mode</code> is my style. you may not want exactly that.</p>
+<p>type <a href="https://github.com/cursor/plugins/blob/main/pstack/skills/automate-me/SKILL.md" rel="noopener"><code>/automate-me</code></a>. it mines your recent transcripts, drafts a <code>&lt;your-name&gt;-mode</code> skill from how you've actually worked, and routes through pstack underneath. you keep pstack as the base and end up with your own routing skill alongside <code>poteto-mode</code>.</p>
+<p>models are configurable too. type <a href="https://github.com/cursor/plugins/blob/main/pstack/skills/setup-pstack/SKILL.md" rel="noopener"><code>/setup-pstack</code></a>. it detects the models you have access to and writes a small always-applied rule mapping each role (code, judgment, the review panels) to a model. every skill reads it and falls back to sensible defaults when the rule is absent, so you override only what you want.</p>
+<p>when a default changes, a rule written before the change still pins the old default until you run <code>/setup-pstack</code> again. that run replaces the old defaults it recognizes and keeps any other role whose model differs from the default. to drop a pin it does not recognize, delete that role's line or the file first.</p>
+<h2>automations</h2>
+<p>pstack also ships a dormant <a href="https://github.com/cursor/plugins/blob/main/pstack/automations/benny/" rel="noopener">benny automation pack</a>. benny triages slack issue reports, then reproduces and fixes confirmed bugs with real ui evidence. its files are not registered as slash skills.</p>
+<p>to set it up, point cursor at <a href="https://github.com/cursor/plugins/blob/main/pstack/automations/benny/FOR_AGENTS.md" rel="noopener"><code>FOR_AGENTS.md</code></a>. setup copies the pack into the target repository at <code>.cursor/automations/benny/</code>, enables pstack there for shared skills, and keeps user configuration outside the copied pack. benny runs on cursor automations, so it is cursor-only.</p>
+<h2>license</h2>
+<p>MIT</p>
+</div>
+
+<h2 id="license">附录 C：LICENSE（MIT）原文</h2>
+<pre><code>MIT License
+
+Copyright (c) 2026 Lauren Tan
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</code></pre>
+</main><!-- /za:content -->
+</div>
+<footer class="za-foot">
+<!-- za:foot --><div class="za-foot-orig"><p>Lauren Tan（poteto）的开源插件 <a href="https://github.com/cursor/plugins/tree/main/pstack" rel="noopener">cursor/plugins · pstack</a> 以 MIT License 发布（Copyright (c) 2026 Lauren Tan）。本页为项目导读，附录为 README 全文中译、英文原文与 LICENSE 原文；封面为字标。原文：<a href="https://github.com/cursor/plugins/tree/main/pstack" rel="noopener">github.com/cursor/plugins/tree/main/pstack</a>。如需删除，请<a href="https://github.com/BreakDimbo/zh-blog-mirrors/issues/new?title=Removal%20request">提交移除请求</a>。</p></div><!-- /za:foot -->
+<div class="za-foot-std" data-za-gen>
+<p>非官方中文镜像 / 翻译 / 评述，仅供阅读学习；原文与配图版权归原作者及权利人所有。原文：<a href="https://github.com/cursor/plugins/tree/main/pstack" rel="noopener">github.com/cursor/plugins/tree/main/pstack</a>。如需删除，请 <a href="https://github.com/BreakDimbo/zh-blog-mirrors/issues/new?title=Removal%20request">提交移除请求</a>。</p>
+<p><span class="mark">zh-blog-mirrors</span> · <a href="../">返回文库首页</a> · <a href="https://github.com/BreakDimbo/zh-blog-mirrors">GitHub</a></p>
+</div>
+</footer>
+</div>
+</body>
+</html>
