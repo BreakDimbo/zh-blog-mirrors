@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>让游戏停不下来的 20 条游戏设计技巧（Gogna）</title>
+<meta name="description" content="Gogna（@gognaa）于 2026-12-30 01:08（UTC+8）在 X 发布的帖子，用 20 张图卡讲 20 条让游戏更让人停不下来的机制：风险与回报、押注、连击、完美时机、三选一、协同、硬克制、一种资源两种用途、预告危险、力量尖峰、逆转、收缩空间、差一点、立刻重来、意外奖励、幽灵赛跑、隐藏捷径、张弛、打开世界的工具、互相碰撞的系统。本页为独立中文导读，只用短引。原帖 20 张图卡未收录，封面为本站制作的字标。">
+<meta property="og:title" content="让游戏停不下来的 20 条游戏设计技巧（Gogna）">
+<meta property="og:description" content="风险与回报、押注、连击、三选一、协同、差一点、立刻重来、幽灵赛跑、张弛、系统碰撞：Gogna 的 20 条游戏机制，独立中文导读。">
+<meta property="og:image" content="images/cover.webp">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600&family=Cormorant+Garamond:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/article.css"><script defer src="../assets/article.js"></script>
+
+<!-- zbm-nav:head --><link rel="stylesheet" href="../assets/nav.css"><script defer src="../assets/nav.js"></script><!-- /zbm-nav:head -->
+<!-- re:head --><script>(function(d){var r=d.documentElement,q=location.search,on=/[?&]re=on\b/.test(q),off=/[?&]re=off\b/.test(q);if(!off)on=true;try{var t=localStorage.getItem("zbm-theme");if(t==="light"||t==="dark")r.setAttribute("data-theme",t);localStorage.removeItem("zbm-re");if(/[?&]re=on\b/.test(q))localStorage.removeItem("zbm-re2");else if(off)localStorage.setItem("zbm-re2","off");else on=localStorage.getItem("zbm-re2")!=="off"}catch(e){}if(!("noModule" in d.createElement("script")))on=false;r.setAttribute("data-re",on?"on":"off");if(!on)return;var b="../assets/reading-effect/",l=d.createElement("link");l.rel="stylesheet";l.setAttribute("blocking","render");l.href=b+"reading-effect.css";d.head.appendChild(l);var m=d.createElement("script");m.type="module";m.src=b+"reading-effect.js";d.head.appendChild(m);r.classList.add("re-js");setTimeout(function(){if(!r.classList.contains("re-ready"))r.classList.remove("re-js")},8000)})(document)</script><!-- /re:head -->
+</head>
+<body class="za">
+<!-- zbm-nav --><a class="zbm-nav" data-zbm-nav href="../" aria-label="返回录像带书店首页"><span class="zbm-arrow" aria-hidden="true">←</span><span>录像带书店</span></a><!-- /zbm-nav -->
+<!-- za:article v1 -->
+<div class="za-page">
+<header class="za-head">
+<p class="za-kicker" data-za-gen><span>导读</span><time datetime="2026-12-30">2026.12.30</time></p>
+<h1 class="za-title">让游戏停不下来的 20 条游戏设计技巧（Gogna）</h1>
+<p class="za-sub" lang="en" data-za-gen>20 game design tricks · 独立中文导读</p>
+<p class="za-meta" data-za-gen><span>来源 · Gogna @gognaa · X 帖</span><span>收录 · 2026-12-30</span><span><a href="https://x.com/gognaa/status/2137959034422776174" rel="noopener">查看原文 ↗</a></span></p>
+<!-- za:origin --><div class="za-origin"><p class="source">原作者：Gogna（<a href="https://x.com/gognaa" rel="noopener">@gognaa</a>） · 原文：<a href="https://x.com/gognaa/status/2137959034422776174" rel="noopener">x.com/gognaa/status/2137959034422776174</a>（X 帖，2026-12-30 01:08，UTC+8）。本页为独立中文导读，只用短引，不是全文翻译；版权归原作者所有。原帖 20 张图卡未收录，封面为本站制作的字标。各项机制效果与举例，以下均为原文自报。如需删除，请<a href="https://github.com/BreakDimbo/zh-blog-mirrors/issues/new?title=Removal%20request">提交移除请求</a>。</p></div><!-- /za:origin -->
+</header>
+<div class="za-layout"><aside class="za-toc" data-za-gen hidden></aside>
+<!-- za:content --><main class="za-content">
+
+<div class="related-guide"><strong>一句话：</strong>Gogna 把 20 个让游戏「停不下来」的机制各做成一张图卡，每张都按同一格式写：一句核心想法、一张示意图、三条做法、一段可以直接交给 AI 的实现说明、一个知名游戏里的例子，以及一个常见错误。</div>
+
+<figure>
+<img class="cover" src="images/cover.webp" width="1600" height="640" alt="字标封面：左侧大号数字 20，下方一条起伏的张力曲线；右侧标题「让游戏停不下来的 20 条游戏设计技巧」，副题「风险与回报 · 三选一 · 差一点 · 立刻重来 · 系统碰撞」，上方标注作者 Gogna。">
+<figcaption>字标封面（本站制作）。</figcaption>
+</figure>
+
+<p>Gogna（X 账号 @gognaa，简介「Game Dev | AI | Jokes」）在 2026 年 12 月 30 日 01:08（UTC+8）发帖，正文大意是：用这 20 条游戏设计技巧，让你的游戏「危险地上瘾」，并建议把帖子链接交给 AI，以便更快实现。20 条技巧全部写在 20 张图卡里，图卡顶部统一印着「Game Mechanics That Make Games Fun」。截至 2026-12-31 00:07（UTC+8），这条帖子约 111 万次浏览、1.05 万赞、2.83 万收藏。</p>
+<p>下面按原图顺序逐条用中文转述，只保留每条的英文标题作短引。每张图卡里的「交给 AI 的实现说明」在这里改写成做法要点，不照录原文。各项机制的效果、参数与举例，以下均为原文自报。</p>
+
+<nav class="toc"><strong>目录</strong><ol>
+<li><a href="#g1">一、冒险与手感（1–4）</a></li>
+<li><a href="#g2">二、构筑与对抗（5–8）</a></li>
+<li><a href="#g3">三、战斗的读法与强弱（9–10）</a></li>
+<li><a href="#g4">四、落后、失败与再来一次（11–14）</a></li>
+<li><a href="#g5">五、奖励、自我挑战与探索（15–17）</a></li>
+<li><a href="#g6">六、节奏、成长与涌现（18–20）</a></li>
+<li><a href="#threads">贯穿 20 条的几条线索</a></li>
+</ol></nav>
+
+<h2 id="g1">一、冒险与手感（1–4）</h2>
+<ol>
+<li><strong>「Risk and Reward」风险与回报。</strong>让危险的走法比稳妥的走法赚得多，玩家自己掂量要不要冒险，而且乐在其中。做法：一定留一条谁都能慢慢走完的安全路线；把奖励放在危险旁边；在玩家做决定之前，让两条路都看得见，没被看见的风险就不算数。原文举例是《Burnout》，迎着来车开能给加速充能。常见错误是风险的回报高到安全路线完全不值得走。</li>
+<li><strong>「Press Your Luck」押注。</strong>让玩家在「收下已有的」和「把全部押在再进一步上」之间选。做法：未结算的分数越积越多，而且每成功一步涨得比上一步多；随时可以一键结算；一旦失手就全部清零，损失必须够疼，否则就不算赌。原文举例是《Tony Hawk's Pro Skater》，连招落地才计分，摔倒就没了。常见错误是自动结算，等于替玩家拿走了这个决定。</li>
+<li><strong>「The Combo Meter」连击槽。</strong>奖励不停手的玩家：一个计时器不断往下走，每次命中都把它补满。做法：计时从约 2 秒开始再调；每次命中补时，同时提高倍率；连击越长，数字越大、颜色越亮、音高越高。原文举例是《Devil May Cry》，风格评价随招式多样而上升，挨打就下降。常见错误是允许反复用同一个动作把连击永远续下去。</li>
+<li><strong>「Perfect Timing」完美时机。</strong>在恰好的时刻按下，给大得多的回报。做法：普通时机也要有效，新手仍能得到不错的结果；完美窗口要小，原文建议先试 80 到 120 毫秒再试玩，实现说明里用的是 100 毫秒、三倍效果；命中时用闪光、专属音效和明确的加成来庆祝。原文举例是《Sekiro》，刀刃落下的瞬间招架，敌人失去平衡。常见错误是把提示藏起来，玩家没法对准看不见、听不见的时机。</li>
+</ol>
+
+<h2 id="g2">二、构筑与对抗（5–8）</h2>
+<ol start="5">
+<li value="5"><strong>「Pick One of Three」三选一。</strong>给出三个都不错的升级，让玩家拿走一个，每一局因此变成他自己的。做法：三个里选一个，选项更多会拖慢节奏；升级最好改变玩法，而不只是加一点数值；选择时暂停游戏，给玩家思考的时间；不要一次给出三个同类选项。原文举例是《Slay the Spire》，多数战斗结束后从三张牌里选一张。常见错误是有一个选项永远最好，那就不再是选择。</li>
+<li value="6"><strong>「Synergy」协同。</strong>让两件单独看平平无奇的东西合在一起变得离谱，玩家会觉得自己把游戏玩穿了。做法：给每个升级一两个标签，例如火、油、金币、速度；让效果对标签起反应；至少让一部分升级之间是相乘而不是相加；允许少数组合失控，最好的故事往往来自这里。原文举例是《Balatro》，有的小丑牌给分数加值，有的把分数乘上去。常见错误是一路平衡到没有任何东西会过强。</li>
+<li value="7"><strong>「Hard Counters」硬克制。</strong>让每一样强的东西都怕另一样，玩家就得不断调整。做法：从三种类型起步，各克一种、被一种克；用外形和颜色让克制关系一眼看懂；把不同类型混在一起出现，单一类型会被解开，两种混在一起才成了谜题。原文举例是《Pokémon》，水克火、火克草、草克水。常见错误是克制强到战斗在开始之前就已经分出胜负。</li>
+<li value="8"><strong>「One Resource, Two Uses」一种资源，两种用途。</strong>让玩家把同一种资源花在两件都很需要的事情上。做法：把两种资源合成一种，治疗和特殊攻击就是合适的一对；保持稀缺，通常只够负担其中一样；靠打得好来赚取，打中敌人比干等更好。原文举例是《Hollow Knight》，灵魂既能治疗也能施法，靠攻击获得。常见错误是让资源随时间免费回复，玩家会躲起来等。</li>
+</ol>
+
+<h2 id="g3">三、战斗的读法与强弱（9–10）</h2>
+<ol start="9">
+<li value="9"><strong>「Telegraphed Danger」预告危险。</strong>每次攻击之前先警告玩家；挨了打，他们会怪自己，然后重来。做法：蓄力约半秒，配清楚的姿势和专属声音；出手本身可以很快；收招时留下破绽，那是玩家的回合。原文举例是《Punch-Out!!》，每个对手出拳前都会露出迹象。常见错误是两种不同的攻击共用同一个蓄力动作，让玩家过早做出反应。</li>
+<li value="10"><strong>「The Power Spike」力量尖峰。</strong>先让玩家感到弱小，再让他们有几秒钟势不可挡。做法：先制造压力，让敌人追着玩家；然后对调角色，原本追人的一方开始逃跑；用倒计时结束这段时间，并在最后几秒给出警告，实现说明里是 10 秒无敌、最后 3 秒警告，同时换音乐。原文举例是《Pac-Man》，吃下一颗能量豆，幽灵就开始逃跑。常见错误是给得太频繁，强大变成了常态。</li>
+</ol>
+
+<h2 id="g4">四、落后、失败与再来一次（11–14）</h2>
+<ol start="11">
+<li value="11"><strong>「The Comeback」逆转机会。</strong>帮正在落后的人一把，让每个人都相信自己还能赢。做法：用距离、分数或生命数衡量差距；给的是机会而不是胜利，玩家仍要自己用好；追上之后逐渐收回帮助，比赛接近时不再帮。原文举例是《Mario Kart》，最后一名拿到最好的道具，第一名拿到香蕉皮。常见错误是毫无可见理由地拖慢领先者，这会让人觉得是在作弊。</li>
+<li value="12"><strong>「The Closing Space」收缩的空间。</strong>让安全区域随时间缩小，玩家被赶到一起，每一局都会走向终局。做法：一开始范围要大，留出探索时间；分步收缩，每次移动前先宣布，实现说明里是分五步、提前 30 秒在地图上标出下一个区域；最后收成很小的空间，最后一分钟应当一片混乱；区域外受伤，且伤害逐级加大。原文举例是《Fortnite》，风暴把巨大的岛收成一场小规模战斗。常见错误是收得太快，玩家死在区域手里而不是对手手里。</li>
+<li value="13"><strong>「So Close」差一点。</strong>失败时告诉玩家离成功有多近，「差一点」正是他们按下重来的理由。做法：记录进度，可以是距离、首领血量或时间；失败时只展示一条进度条和一个标记，不要堆信息；标出玩家的最佳成绩，给一条要超越的线；把重来按钮直接放在下面。原文举例是《Cuphead》，被首领打倒时能看到自己打到了哪里。常见错误是伪造「差一点」，玩家会察觉，然后不再信任游戏。</li>
+<li value="14"><strong>「Instant Retry」立刻重来。</strong>不到一秒就把玩家送回游戏；失败来得快，难的游戏才仍然好玩。做法：去掉每一层界面，没有菜单、没有加载、没有确认；在附近重新开始，不要让玩家重打已经会的简单部分；每次都干净地重置，同一关、同一起点，在内存里复位位置和状态，不重新加载场景。原文举例是《Super Meat Boy》，还没来得及烦，人已经又跑起来了。常见错误是一段谁也跳不过的漫长死亡动画。</li>
+</ol>
+
+<h2 id="g5">五、奖励、自我挑战与探索（15–17）</h2>
+<ol start="15">
+<li value="15"><strong>「The Surprise Reward」意外奖励。</strong>多数奖励保持很小，少数做得很大；不知道会开出什么，本身就是乐趣。做法：每次都给点东西，空箱子只会让人失望；大奖要稀有，原文建议大约二十次里一次，实现说明里写约 5%，并在连续 30 个箱子后保底一次大奖；揭晓前留约两秒的悬念。原文举例是《Vampire Survivors》，一个箱子可能装一、三或五个升级。常见错误是用真钱卖这种惊喜，原文认为那是赌博，不是乐趣。</li>
+<li value="16"><strong>「Race Your Ghost」和自己的幽灵赛跑。</strong>让玩家和自己最好的一次成绩比赛，对手永远刚好够强。做法：记录最佳成绩，按时间保存位置和朝向，实现说明里是每秒 20 次；以半透明的幽灵回放，不带碰撞，绝不能挡住或干扰玩家；实时显示时间差。原文举例是《Trackmania》，为了以毫厘之差超过幽灵，玩家会一次次重开。常见错误是只提供世界纪录，多数玩家永远够不着。</li>
+<li value="17"><strong>「The Hidden Shortcut」隐藏捷径。</strong>藏一条更快的路；找到它，会让玩家觉得自己比游戏更聪明。做法：留一个小线索，比如缺口、金币或墙上的裂缝；使用它要有技巧，找到只是第一步；它必须真正省时间，实现说明里是省下关卡 10% 到 15% 的用时，值得告诉朋友；每关放一条。原文举例是《Super Mario Bros.》，沿着天花板跑能找到传送区。常见错误是藏得太好，没有人找得到。</li>
+</ol>
+
+<h2 id="g6">六、节奏、成长与涌现（18–20）</h2>
+<ol start="18">
+<li value="18"><strong>「Tension and Release」张弛。</strong>每个紧张时刻之后接一段安静；没有休息，就没有什么显得紧张。做法：先规划高峰，搭关卡之前先画出张力曲线；给真正的休息，没有敌人、更柔和的音乐、好看的景色，实现说明里是大战之后 20 到 30 秒；把最高的留给最后，每个高峰都应超过前一个。原文举例是《Left 4 Dead》，一个隐藏的「导演」先堆起压力，再让你喘口气。常见错误是从头到尾都在行动，五分钟之后只剩噪音。</li>
+<li value="19"><strong>「Tools That Open the World」打开世界的工具。</strong>先让玩家看见一个暂时到不了的地方，之后再给他们能到达那里的工具。做法：早早展示锁住的地方，玩家需要记住它；给的是工具而不是钥匙，它在平时也应该好玩；拿到之后，很快让玩家路过旧地点；实现说明里是先放三处看得见却够不着的区域，之后给一个能打开全部三处的移动工具。原文举例是《Metroid》，变形球把细小的缝隙变成新路。常见错误是只能开一扇门、之后再也不用的工具。</li>
+<li value="20"><strong>「Systems That Collide」互相碰撞的系统。</strong>做出会互相影响的简单规则，玩家会发明你从未计划过的东西。做法：写规则而不是写脚本，比如「火会烧掉草」，处处如此、永远如此；每个新元素至少和另外两个有关联；规则作用于所有物体、玩家和敌人；如果某种钻空子的玩法好玩而且公平，就把它当作特性留下。原文举例是《Breath of the Wild》，烧掉草地，上升的热气流托起滑翔伞。常见错误是堵死每一种聪明解法，只让设计者自己的解法成立。</li>
+</ol>
+
+<h2 id="threads">贯穿 20 条的几条线索</h2>
+<p>以下是本站对这 20 条的归纳，不是原文的分类。</p>
+<ul>
+<li><strong>把决定交还给玩家。</strong>风险路线、押注、三选一、一种资源两种用途，都是让玩家自己做取舍；对应的常见错误，往往是系统替玩家做了决定，或者某个选项永远最好。</li>
+<li><strong>让失败显得公平、而且很快过去。</strong>预告危险让挨打的人怪自己；「差一点」让失败看起来像一次承诺；立刻重来把失败的代价压到一秒以内。前提是不伪造结果。</li>
+<li><strong>给一个刚好够得着的目标。</strong>幽灵赛跑的对手是玩家自己的最好成绩；隐藏捷径奖励好奇心；打开世界的工具让早先看见的地方在之后变得可达。</li>
+<li><strong>强弱与张弛的起伏。</strong>力量尖峰靠前后的弱小显得巨大；张弛靠休息让紧张成立；收缩的空间把一局推向终局。</li>
+<li><strong>让系统自己产生故事。</strong>协同允许少数组合失控，互相碰撞的系统允许玩家发明设计者没想到的解法。</li>
+</ul>
+<p>原文还附了一句给 AI 的用法提示：把帖子链接交给 AI 以便更快实现。每张图卡底部也各有一段写给 AI 的实现说明。</p>
+
+<h2>版权与来源</h2>
+<p>原文为 Gogna（<a href="https://x.com/gognaa" rel="noopener">@gognaa</a>）发布的 X 帖及 20 张图卡，版权归原作者所有；本页为独立中文导读，只用短引，不是全文翻译。原文：<a href="https://x.com/gognaa/status/2137959034422776174" rel="noopener">x.com/gognaa/status/2137959034422776174</a>。如需删除，请<a href="https://github.com/BreakDimbo/zh-blog-mirrors/issues/new?title=Removal%20request">提交移除请求</a>。</p>
+
+</main><!-- /za:content -->
+</div>
+<footer class="za-foot">
+<!-- za:foot --><div class="za-foot-orig"><p>原文：Gogna（<a href="https://x.com/gognaa" rel="noopener">@gognaa</a>）的 X 帖「Use these 20 game design tricks to make your game dangerously ADDICTIVE」。原文：<a href="https://x.com/gognaa/status/2137959034422776174" rel="noopener">x.com/gognaa/status/2137959034422776174</a>。本页为独立中文导读，只用短引；封面为本站制作的字标。如需删除，请<a href="https://github.com/BreakDimbo/zh-blog-mirrors/issues/new?title=Removal%20request">提交移除请求</a>。</p></div><!-- /za:foot -->
+<div class="za-foot-std" data-za-gen>
+<p>非官方中文镜像 / 翻译 / 评述，仅供阅读学习；原文与配图版权归原作者及权利人所有。原文：<a href="https://x.com/gognaa/status/2137959034422776174" rel="noopener">x.com/gognaa/status/2137959034422776174</a>。如需删除，请 <a href="https://github.com/BreakDimbo/zh-blog-mirrors/issues/new?title=Removal%20request">提交移除请求</a>。</p>
+<p><span class="mark">zh-blog-mirrors</span> · <a href="../">返回文库首页</a> · <a href="https://github.com/BreakDimbo/zh-blog-mirrors">GitHub</a></p>
+</div>
+</footer>
+</div>
+</body>
+</html>
