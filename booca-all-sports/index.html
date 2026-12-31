@@ -1,0 +1,1350 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BOOCA All Sports：在浏览器里看清运动中哪块肌肉在发力（Marco）</title>
+<meta name="description" content="414 项运动、1,928 个 3D 动作：BOOCA All Sports 在浏览器里展示发力的肌肉，并标注每个动作的数据依据。">
+<meta property="og:image" content="https://breakdimbo.github.io/zh-blog-mirrors/booca-all-sports/images/cover.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600&family=Cormorant+Garamond:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/article.css"><script defer src="../assets/article.js"></script>
+
+<!-- zbm-nav:head --><link rel="stylesheet" href="../assets/nav.css"><script defer src="../assets/nav.js"></script><!-- /zbm-nav:head -->
+<!-- re:head --><script>(function(d){var r=d.documentElement,q=location.search,on=/[?&]re=on\b/.test(q),off=/[?&]re=off\b/.test(q);if(!off)on=true;try{var t=localStorage.getItem("zbm-theme");if(t==="light"||t==="dark")r.setAttribute("data-theme",t);localStorage.removeItem("zbm-re");if(/[?&]re=on\b/.test(q))localStorage.removeItem("zbm-re2");else if(off)localStorage.setItem("zbm-re2","off");else on=localStorage.getItem("zbm-re2")!=="off"}catch(e){}if(!("noModule" in d.createElement("script")))on=false;r.setAttribute("data-re",on?"on":"off");if(!on)return;var b="../assets/reading-effect/",l=d.createElement("link");l.rel="stylesheet";l.setAttribute("blocking","render");l.href=b+"reading-effect.css";d.head.appendChild(l);var m=d.createElement("script");m.type="module";m.src=b+"reading-effect.js";d.head.appendChild(m);r.classList.add("re-js");setTimeout(function(){if(!r.classList.contains("re-ready"))r.classList.remove("re-js")},8000)})(document)</script><!-- /re:head -->
+</head>
+<body class="za">
+<!-- zbm-nav --><a class="zbm-nav" data-zbm-nav href="../" aria-label="返回录像带书店首页"><span class="zbm-arrow" aria-hidden="true">←</span><span>录像带书店</span></a><!-- /zbm-nav -->
+<!-- za:article v1 -->
+<div class="za-page">
+<header class="za-head">
+<p class="za-kicker" data-za-gen><span>导读 + README 中译</span><time datetime="2026-12-31">2026.12.31</time></p>
+<h1 class="za-title">BOOCA All Sports：在浏览器里看清运动中哪块肌肉在发力（Marco）</h1>
+<p class="za-sub" lang="en" data-za-gen>BOOCA All Sports · 项目导读 + README 全文中译</p>
+<p class="za-meta" data-za-gen><span>来源 · Marco @menrva33 · BOOCA All Sports（Apache 2.0 / CC BY 4.0）</span><span>收录 · 2026-12-31</span><span><a href="https://x.com/menrva33/status/2138226255048667557" rel="noopener">查看原文 ↗</a></span></p>
+<!-- za:origin --><div class="za-origin"><p class="source">作者：Marco（<a href="https://x.com/menrva33">X @menrva33</a>）／Booca, Inc. · 原帖：<a href="https://x.com/menrva33/status/2138226255048667557">X 发布帖</a> · 仓库：<a href="https://github.com/marcohildebrandmh-ops/booca-all-sports">marcohildebrandmh-ops/booca-all-sports</a></p></div><!-- /za:origin -->
+</header>
+<div class="za-layout"><aside class="za-toc" data-za-gen hidden></aside>
+<!-- za:content --><main class="za-content"><div class="notice">BOOCA All Sports 的代码采用 <a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/LICENSE">Apache 2.0</a>，动作、数据、人物及 README 文字采用 <a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/LICENSE-DATA">CC BY 4.0</a>（排除项与第三方内容除外）；本页为中文导读，附翻译及原文。作者：Marco（<a href="https://x.com/menrva33">@menrva33</a>）／Booca, Inc. · 原文：<a href="https://x.com/menrva33/status/2138226255048667557">Marco 的 X 帖</a>、<a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/README.md">README</a> · <a href="https://github.com/BreakDimbo/zh-blog-mirrors/issues/new?title=Removal%20request">移除请求</a></div>
+<figure><img alt="字标封面：BOOCA All Sports，一个 3D 人物看清运动中的肌肉" class="cover" height="640" src="images/cover.webp" width="1600"/><figcaption>字标封面（本站制作）。</figcaption></figure>
+<div class="related-guide"><strong>直接访问：</strong><a href="https://www.booca.org/app/index.html" rel="noopener">在线打开 BOOCA All Sports</a> · <a href="https://github.com/marcohildebrandmh-ops/booca-all-sports" rel="noopener">GitHub 仓库</a></div>
+<nav class="toc"><strong>目录</strong><ol><li><a href="#what">从一段划桨动画开始</a></li><li><a href="#accuracy">肌肉数据有多可靠</a></li><li><a href="#make">人物怎样制作，动作怎样修正</a></li><li><a href="#start">本地运行与游戏用途</a></li><li><a href="#license-note">许可</a></li><li><a href="#related">相关阅读</a></li><li><a href="#readme-zh">附录 A：README 全文中译</a></li><li><a href="#readme-en">附录 B：README 英文原文</a></li><li><a href="#post-zh">附录 C：Marco 的发布帖</a></li><li><a href="#license">附录 D：许可证原文</a></li></ol></nav>
+<h2 id="what">从一段划桨动画开始</h2>
+<p>Marco（@menrva33）在 2026 年 12 月 30 日介绍了由 Booca, Inc. 发布的 <strong>BOOCA All Sports</strong>。它是一个免费的 3D 人体运动库：用户在浏览器里选择运动，慢放动作，就能看到哪些肌肉在发力。人物有男性和女性两个版本，可以在皮肤、肌肉和骨骼三种视图之间切换。据作者说，这一切始于他为一个激流漂流游戏制作的划桨动画，五天后扩展成了现在的项目。</p>
+<p>以下数量、功能与准确度数据均为作者及项目方自报。帖子所说的 <strong>1,678 项运动及其变体</strong>，由两部分组成：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>数量</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>414 项运动，1,928 个动作</td>
+<td>有独立动作的运动，从足球、相扑、柔道到皮划艇和轮椅运动</td>
+</tr>
+<tr>
+<td>另外 1,264 项运动及其变体</td>
+<td>打开最接近的现有动作，应用会注明它是相同还是相似的动作</td>
+</tr>
+</tbody>
+</table></div>
+<p>作者还加入了一些冷门或古老的项目，例如中国古代的蹴鞠、古希腊的 episkyros、空气吉他和掷胶靴。除了浏览动作，还可以查看膝、髋、肘、肩和脚的实时关节角度，或用摄像头把自己的动作与人物对比。应用支持英语和德语。</p>
+<h2 id="accuracy">肌肉数据有多可靠</h2>
+<p>每个动作在每个阶段都给出身体每侧 25 个肌群的数值，范围是 0 到 100。项目用三种标注说明这些数值的依据：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>标注</th>
+<th>动作数</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>已验证（Verified）</td>
+<td>90</td>
+<td>研究测量了同一动作、同一阶段的肌肉，数值相符，并通过了单独检查</td>
+</tr>
+<tr>
+<td>部分有依据（Partly backed）</td>
+<td>487</td>
+<td>研究只涉及部分肌肉、平均值、动作片段或相近动作</td>
+</tr>
+<tr>
+<td>计算得出（Calculated）</td>
+<td>1,351</td>
+<td>尚无合适的研究，由人体模型和解剖学推算</td>
+</tr>
+</tbody>
+</table></div>
+<p>计算使用的是运行在 MuJoCo 中的 MyoFullBody 肌肉骨骼模型，作者说该模型根据已发表的肌电图研究做了校准。在回复中，Marco 描述了一次留出测试：在 496 个有研究数据的动作上，平均偏差约为 18 个百分点。他认为这些数据足以看出哪块肌肉起主导作用，但还不足以用于研究。他还说，目前没有专业人士审查过这些数据。</p>
+<p>这些标注只针对肌肉数值。约 170 个动作使用了真实录制数据，其余大多是手工重建；只有 65 个动作的部分关节角度与研究做过对比。项目明确表示，这是动画，不是医疗诊断或训练建议。</p>
+<h2 id="make">人物怎样制作，动作怎样修正</h2>
+<p>团队先用 OpenAI 的 gpt-image（通过 ElevenLabs）生成肌肉人物参考图，再用 Meshy AI 转成 3D 模型，然后自行划分肌群，把骨骼扩展到 66 个关节，并制作动作和器材。所有这些模型都是简化的艺术模型，不是对真人的扫描。</p>
+<p>仓库附带本地运行的 <strong>AllSports MCP</strong> 和 <strong>motion-gauntlet</strong> 技能。用 Claude Code 打开仓库后，可以对 AI 说“让他蹲得更深一些”，AI 会测量、修改、检查动作并给出图片。motion-gauntlet 的循环是：构建、测量、查看、由独立审查者挑错、修复，然后重复。改过的动作会改标为“计算得出”，原件仍保留，修改可以撤销。</p>
+<p>作者提到，有些前臂扭转了 280 度，但所有数值检查都显示正常，直到有人亲眼发现问题。因此项目还提供了检查手腕、前臂、皮肤挤压和物体穿插的工具，并邀请社区继续修正。</p>
+<h2 id="start">本地运行与游戏用途</h2>
+<p>在线应用无需安装。想在本地运行，只需要浏览器和 Python：</p>
+<pre><code class="language-bash">git clone https://github.com/marcohildebrandmh-ops/booca-all-sports.git
+</code></pre>
+<pre><code class="language-bash">cd booca-all-sports/app &amp;&amp; python3 -m http.server 8080
+</code></pre>
+<p>然后打开 <code>http://localhost:8080</code>。使用 AI 修改工具需要先安装 <code>studio/requirements.txt</code>；生成图片还需要 Node.js 和 Playwright。</p>
+<p>给游戏用的话，项目提供 200 多个 glTF 格式的足球片段，包含球的路径、接触时间和双人对抗，使用 22 根骨骼。也可以用自己的 3D 模型替换整个人物，但需要保留原人物的 66 根骨骼、名称和姿势。据项目方介绍，摄像头画面只在浏览器中处理，不会上传。</p>
+<h2 id="license-note">许可</h2>
+<p>代码采用 <a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/LICENSE">Apache 2.0</a>，使用、修改和出售时须保留许可证及 <a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/NOTICE">NOTICE</a>。动作、肌肉数值、人物和文字采用 <a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/LICENSE-DATA">CC BY 4.0</a>，需要署名 Booca。Booca 的名称和标志、宣传片不在上述许可范围内；第三方组件和动作录制数据遵循 <a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/THIRD_PARTY.md">THIRD_PARTY.md</a>。以上许可于 2026-12-31（UTC+8）核对。</p>
+<h2 id="related">相关阅读</h2>
+<ul>
+<li><a href="../motion2mixamorig/">Motion2MixamoRig：一段真人视频，一键生成绑好骨骼的 Mixamo 角色</a></li>
+<li><a href="../andrewtdiz-anime-pilot/">「Anime Pilot」：用 TypeScript 在 Clay Engine 里纯代码烘焙出的 3D 动漫角色</a></li>
+<li><a href="../manish1027512-running-tension-tips/">怎么让人物跑的时候更有张力呢？（古一）</a></li>
+<li><a href="../anatomy-skill/">Anatomy：说出一个想法，Claude 把它造成一台会动的机器</a></li>
+</ul>
+<h2 id="readme-zh">附录 A：README 全文中译</h2>
+<p class="caption">译自 2026-12-31 的 README，中文译文为翻译修改版。原文中的图片和视频以链接代替。</p>
+<div lang="zh-CN"><h3 id="zh-booca-all-sports">Booca All Sports</h3>
+<p><strong>一部免费的 3D 人体运动图集。</strong> 一个肌肉人物，有男性和女性两个版本，涵盖 414 项运动、1,928 个动作。正在发力的肌肉会亮起并带有标注。在浏览器中运行，无需构建步骤，设计时考虑了平板设备。</p>
+<p><a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/media/moves.gif" rel="noopener">图像：应用中的动作</a></p>
+<p><a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/promo/booca-all-sports.mp4" rel="noopener">图像：观看影片</a></p>
+<p><a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/promo/booca-all-sports.mp4" rel="noopener">观看影片</a>（90 秒，有声音，直接从应用中录制）</p>
+<p>免费开源，可用于游戏、体育、教练指导和教学。我们不出售它。唯一的要求是：<strong>注明 Booca</strong>（<a href="https://booca.org" rel="noopener">booca.org</a>）。由美国 Booca, Inc. 发布（<a href="https://www.booca.org/impressum" rel="noopener">法律声明</a>）。</p>
+<h3 id="zh-gallery">画廊</h3>
+<p><strong><a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/gallery/README.md" rel="noopener">查看全部 1,928 个动作</a></strong>，均为动态展示，按运动分类。无需安装。</p>
+<p><a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/media/all-sports.jpg" rel="noopener">图像：所有运动一览</a></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>原画廊链接</th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/gallery/football-soccer.md" rel="noopener">足球（Football）</a></td>
+<td><a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/gallery/pro-wrestling.md" rel="noopener">职业摔跤（Pro Wrestling）</a></td>
+<td><a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/gallery/figure-skating.md" rel="noopener">花样滑冰（Figure Skating）</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/gallery/fitness.md" rel="noopener">健身（Fitness）</a></td>
+<td><a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/gallery/judo.md" rel="noopener">柔道（Judo）</a></td>
+<td><a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/gallery/snowboard.md" rel="noopener">单板滑雪（Snowboard）</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/gallery/gymnastics.md" rel="noopener">体操（Gymnastics）</a></td>
+<td><a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/gallery/surfing.md" rel="noopener">冲浪（Surfing）</a></td>
+<td><a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/gallery/ballet.md" rel="noopener">芭蕾（Ballet）</a></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="zh-please-read-this-first">请先阅读</h3>
+<ul>
+<li><strong>这是动画，不是医学。</strong> 不提供诊断、康复或训练建议。</li>
+<li><strong>它展示的是动作如何进行，而不是完美的身体。</strong> 大多数动作是手工制作的。只有 65 个动作的关节角度与研究做过对比，其余均未对比。</li>
+<li><strong>大多数肌肉数值是计算得出的，并非实测。</strong> 每个动作都显示其标注。</li>
+<li><strong>想帮忙吗？</strong> <a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/FLAGGED.md" rel="noopener">FLAGGED.md</a> 列出了纯数学检查发现需要留意的动作。从你熟悉的运动中挑一个吧。</li>
+<li><strong>让它变得更好。</strong> 用你自己的 AI 改进任意动作（见下文 AllSports MCP），或者把你自己的角色绑定到 <code>export/</code> 中的足球骨骼上。</li>
+</ul>
+<p>更多内容见<a href="#zh-how-accurate-is-it">它有多准确？</a>和 <a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/DISCLAIMER.md" rel="noopener">DISCLAIMER.md</a>。</p>
+<h3 id="zh-what-is-in-it">包含哪些内容</h3>
+<ul>
+<li><strong>414 项运动中的 1,928 个动作</strong>：从足球对抗、力量训练到皮划艇、柔道和轮椅运动</li>
+<li><strong>肌肉活动</strong>：每个动作的每个阶段，身体每侧 25 个肌群</li>
+<li><strong>另外 1,264 项运动及其变体</strong>会打开我们现有的最接近动作。应用会标明它们是相同动作还是相似动作，这些不另计为独立动作</li>
+<li><strong>英语和德语</strong>：点一下即可切换整个应用</li>
+<li><strong>排序和筛选</strong>：按字母顺序、按运动类型、奥运会项目</li>
+<li><strong>皮肤、肌肉、骨骼</strong>：可切换</li>
+<li><strong>关节角度</strong>：膝、髋、肘、肩和脚部的弧线与度数，随动作实时变化</li>
+<li><strong>每个动作都有信号灯标注</strong>，让你随时知道肌肉数值有多可靠：90 个已验证（Verified），487 个部分有依据（Partly backed），1,351 个计算得出（Calculated）</li>
+<li><strong>来源</strong>：超过 1,457 篇科学论文和数据集，以及超过 800 个教练和体育联合会页面，全部列于 <a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/SOURCES.md" rel="noopener">SOURCES.md</a></li>
+<li><strong>与职业选手对比</strong>：展示顶尖选手有哪些不同之处，依据测量结果。我们有意隐去了他们的名字</li>
+<li><strong>摄像头对比</strong>：拍摄自己，再将你的动作与人物对比。视频保留在你的设备上</li>
+<li><strong>AllSports MCP</strong>：在你自己的电脑上，用你自己的 AI 改进任意动作，无需向我们申请密钥</li>
+<li><strong>面向游戏引擎的足球素材包</strong>：200 多个 glTF 格式的片段，包含球的路径、接触时间和双人对抗</li>
+</ul>
+<h3 id="zh-see-it">看看效果</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>肌肉，附名称和强度</th>
+<th>真实对抗</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/media/muscles.jpg" rel="noopener">图像：射门，标注了发力的肌肉</a></td>
+<td><a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/media/duel.jpg" rel="noopener">图像：摔跤，从围绳上跃下做青蛙砸</a></td>
+</tr>
+<tr>
+<td><strong>男性和女性</strong></td>
+<td><strong>骨骼</strong></td>
+</tr>
+<tr>
+<td><a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/media/woman.jpg" rel="noopener">图像：深蹲，女性</a></td>
+<td><a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/media/skeleton.jpg" rel="noopener">图像：芭蕾大跳，骨骼视图</a></td>
+</tr>
+<tr>
+<td><strong>皮肤</strong></td>
+<td><strong>每个动作的来源和局限</strong></td>
+</tr>
+<tr>
+<td><a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/media/skin.jpg" rel="noopener">图像：头球，皮肤视图</a></td>
+<td><a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/media/sources.jpg" rel="noopener">图像：射门的来源</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>关节角度实时显示，如有相关研究，会与研究进行对比</strong></p>
+<p><a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/media/angles.gif" rel="noopener">图像：射门时关节处的弧线和度数</a></p>
+<p><strong>同一个动作中的肌肉、皮肤、骨骼、男性和女性</strong></p>
+<p><a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/media/views.gif" rel="noopener">图像：抓举的四种视图</a></p>
+<p><strong>浏览应用</strong></p>
+<p><a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/media/tour.gif" rel="noopener">图像：应用首页从上到下的浏览</a></p>
+<p><strong>所有运动</strong></p>
+<p><a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/media/sports-wheel.gif" rel="noopener">图像：所有运动的名称</a></p>
+<p><strong>两名球员共用一个时钟</strong></p>
+<p><a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/media/duel.gif" rel="noopener">图像：足球中的肩并肩对抗</a></p>
+<h3 id="zh-who-is-behind-it">项目背后是谁</h3>
+<p>Booca 来自实践，而不是实验室演示。它背后有 500 多个已完成的健身项目，以及多年与私人教练、物理治疗师和一家奥林匹克训练中心共事的经历。专业人士习以为常的东西，应当让每个业余俱乐部、学校和开发者都能用上。</p>
+<p>这些经历塑造了这个项目。但这并不意味着我们合作过的人和机构审查或认可了它。</p>
+<h3 id="zh-how-the-figure-was-made">人物是如何制作的</h3>
+<ol>
+<li><strong>图片。</strong> 我们用 AI 图像模型（OpenAI 的 gpt-image，通过 ElevenLabs 使用）制作了一张肌肉人物参考图。</li>
+<li><strong>3D 模型。</strong> Meshy AI 把图片变成了带有初始骨骼的 3D 模型。女性版本也以同样方式制作，以男性图片为参考。</li>
+<li><strong>我们自己的工作。</strong> 我们在身体上描绘了每侧 25 个肌群，使它的 38,755 个点中的每一个都知道自己属于哪些肌肉（女性版本则把他的关节和肌肉映射转移到她的身体上）。我们将骨骼扩展到 66 个关节，修正了皮肤的弯曲方式，并制作了动作和器材。</li>
+<li><strong>亮起。</strong> 在动作的每个阶段，每块肌肉都有一个 0 到 100 的值。应用会为该肌肉的点着色，值越高，红色越亮。</li>
+</ol>
+<p><strong>数值来自哪里</strong>是另一个独立步骤，与 3D 模型无关：来自测量过肌肉的研究，如果没有研究，则通过计算得到。为了进行这种计算，我们让一个免费的科学人体模型（<a href="https://github.com/MyoHub/myo_sim" rel="noopener">myo_sim 中的 MyoFullBody</a>，含 416 块肌肉，运行于 <a href="https://mujoco.org" rel="noopener">MuJoCo</a>）像我们的人物一样运动，再用已发表的测量数据修正结果。该模型<strong>不</strong>包含在本仓库中，也不是你看到的人物，这里只有我们的计算结果。它的许可证（Apache 2.0）允许这样做。</p>
+<h3 id="zh-how-accurate-is-it">它有多准确？</h3>
+<p>我们坦白说明这一点，因为它比漂亮的画面更重要：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>标注</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>已验证（Verified）</strong></td>
+<td>研究测量了完全相同的动作、相同阶段中的肌肉（整个练习的平均值不够），数值相符，并且该动作通过了单独的检查</td>
+</tr>
+<tr>
+<td><strong>部分有依据（Partly backed）</strong></td>
+<td>研究只测量了部分肌肉、只给出平均值、只涉及该动作的一部分或一个密切相关的动作。其余部分是估计或计算得出的</td>
+</tr>
+<tr>
+<td><strong>计算得出（Calculated）</strong></td>
+<td>尚无合适的研究。数值来自身体模型和解剖学</td>
+</tr>
+</tbody>
+</table></div>
+<p>大多数动作尚未经过验证，应用会如实标明。德文视图中的标注为 Verified、<em>Teilweise belegt</em> 和 <em>Berechnet</em>。计算值来自一个根据已发表测量数据校准过的肌肉骨骼模型。约 170 个动作使用了真实录制数据，其余为手工重建：找到已发表的关节角度时依据这些角度，否则依据技术描述和解剖学。信号灯标注只针对肌肉。关节角度是单独对比的：对于 65 个动作，应用会把个别角度与 86 个已发表来源并列显示（“Winkel”按钮）。321 个角度中有 260 个落在人体实测范围内，偏差会公开显示。其中 19 个动作曾根据这些研究进行调整，因此这是对比，而非独立证明。其他动作没有做过对比；其中许多并不存在相关研究。研究、建模和检查的很大一部分是在人的指导下由 AI 助手完成的。见 <a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/DISCLAIMER.md" rel="noopener">DISCLAIMER.md</a>。</p>
+<h3 id="zh-get-started">开始使用</h3>
+<p>你只需要一个浏览器和任意小型网络服务器。无需安装，无需账号。</p>
+<pre><code class="language-bash">git clone https://github.com/marcohildebrandmh-ops/booca-all-sports.git
+</code></pre>
+<pre><code class="language-bash">cd booca-all-sports/app &amp;&amp; python3 -m http.server 8080
+</code></pre>
+<p>然后打开 <code>http://localhost:8080</code>。摄像头对比功能需要 <code>localhost</code> 或 <code>https</code>。</p>
+<p>不想用命令行：把仓库下载为 ZIP，将 <code>app/</code> 文件夹上传到任意静态网页托管服务，然后打开页面。</p>
+<h4 id="zh-refine-motions-with-your-own-ai-allsports-mcp">用你自己的 AI 改进动作：AllSports MCP</h4>
+<p>说出“让他蹲得更深一些”，你的 AI 就会测量、修改、检查并向你展示图片。这正是我们自己改进这个应用的方式，现在打包成了一个 MCP 服务器和供 Claude 使用的技能。</p>
+<ul>
+<li><strong>无需租用服务器，无需向我们申请密钥，不会向我们发送任何内容。</strong> 它在你的电脑上运行，使用你已有的 AI 访问权限。</li>
+<li><strong>你不会弄坏任何东西。</strong> 原件保留；每次编辑都可以撤销。</li>
+<li><strong>“已验证”的标准保持严格。</strong> 编辑过的动作会显示为“计算得出”。</li>
+</ul>
+<pre><code class="language-bash">pip install -r studio/requirements.txt
+</code></pre>
+<p>然后用 Claude Code 打开该文件夹；它会自动找到这些工具和技能。生成图片还需要 Node.js 和 Playwright。完整步骤、其他程序以及不使用 MCP 的方法见：<a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/studio/README.md" rel="noopener">studio/README.md</a>。</p>
+<p><strong>动作考验流程（motion gauntlet）。</strong> 想处理不止一个动作，或者确实想把它打磨完成？<a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/.claude/skills/motion-gauntlet/SKILL.md" rel="noopener">motion-gauntlet</a> 技能就是 1.1 版全部 577 个动作都经历过的循环：构建、测量、查看、让独立审查者仔细挑错、修复，再重复，直到挑不出问题。它包含了发现我们自身错误的检查，以及我们一路学到的经验：</p>
+<pre><code class="language-bash">python3 tools/check.py all kniebeuge
+</code></pre>
+<p>为什么既要数值也要用眼睛看：有些前臂扭转了 280 度，而每一项数值都显示正常，直到有人亲眼看出来。现在也有了针对这种情况的检查。数学告诉你该看哪里，但不能说明一个动作做得好。</p>
+<p>它会测量手腕弯曲、前臂扭转、皮肤挤压，以及身体或器材之间的互相穿插，适用于男性人物，并部分适用于女性人物。审查者是一个独立的智能体：<a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/.claude/agents/motion-examiner.md" rel="noopener">motion-examiner</a>。</p>
+<h4 id="zh-change-the-look-or-the-figure">修改外观或人物</h4>
+<p>没有任何限制。应用使用原生 HTML、CSS 和 JavaScript，无需构建步骤：复制它（点击 <strong>Fork</strong>），修改一个文件，刷新页面。你的副本归你，本仓库保持原样。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>你想修改的内容</th>
+<th>位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>颜色、字体、布局</td>
+<td><code>app/stil.css</code>、<code>app/schrift.css</code></td>
+</tr>
+<tr>
+<td>按钮、文字、页面</td>
+<td><code>app/index.html</code>、<code>app/js/app.js</code>、<code>app/js/start.js</code></td>
+</tr>
+<tr>
+<td>肌肉如何亮起</td>
+<td><code>app/js/figur.js</code></td>
+</tr>
+<tr>
+<td>人物的皮肤（简单）</td>
+<td>图片 <code>app/a/muskel/muskel_c.webp</code> 和 <code>app/a/muskel/muskel_n.webp</code>，女性版本为 <code>app/a/frau/frau_c.webp</code> 和 <code>app/a/frau/frau_n.webp</code></td>
+</tr>
+<tr>
+<td>整个人物，使用你自己的 3D 模型（较难）</td>
+<td>见<a href="#zh-put-your-own-3d-model-in">放入你自己的 3D 模型</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>最简单的办法是让会写代码的 AI 来做：打开文件夹并说出你的需求，例如“把背景改成深色，把按钮做大一些”。请保留对 Booca 的署名，但使用你自己的名称和标志。</p>
+<h4 id="zh-put-your-own-3d-model-in">放入你自己的 3D 模型</h4>
+<p>你可以把整个人物换成你自己的角色。<strong>风险自负：</strong> 我们的动作和检查是针对我们的人物制作的，所以请自行检查结果。这不会影响本仓库，只会改动你的副本。</p>
+<ol>
+<li><strong>复制项目</strong>（点击 <strong>Fork</strong>，然后下载）。</li>
+<li><strong>打开我们的人物</strong> <code>app/a/muskel/muskel.glb</code>，可用 Blender 或其他 3D 程序。保留它的 66 根骨骼、骨骼名称和姿势。把你的角色放到这些骨骼上，大小大致相同（手、脚和关节位置相同），并把骨骼权重从我们的身体复制到你的身体。</li>
+<li><strong>导出为 <code>.glb</code></strong>：一个网格、一种材质，带法线、UV 贴图和骨骼权重，不含动画。单位为米，y 轴向上。</li>
+<li><strong>放入项目：</strong></li>
+</ol>
+<pre><code class="language-bash">python3 -m pip install numpy scipy
+</code></pre>
+<pre><code class="language-bash">python3 tools/own_figure.py my_figure.glb
+</code></pre>
+<p>该工具会检查骨骼、对其排序，并把肌肉映射从我们的身体复制到你的身体，使正确的肌肉亮起。女性版本请在末尾加上 <code>woman</code>。</p>
+<ol start="5">
+<li><strong>你的颜色</strong>放在 <code>app/a/muskel/muskel_c.webp</code>，你的法线贴图放在 <code>app/a/muskel/muskel_n.webp</code>。刷新页面。</li>
+</ol>
+<p>随时可以恢复为我们的人物：</p>
+<pre><code class="language-bash">python3 tools/own_figure.py original
+</code></pre>
+<p>需要了解：</p>
+<ul>
+<li>其他身体尺寸也可以用，但手可能够不到横杆，脚可能碰不到地面。</li>
+<li>“皮肤”和“骨骼”视图仍显示我们的身体，它们是单独的文件。服装和头盔也是按我们的身体剪裁的。</li>
+<li>肌肉数值仍是我们人物的数值。它们不能说明你的角色的任何情况。</li>
+<li>我们用自己身体模型的修改版做过测试，没有测试过每一种 3D 程序。</li>
+<li>只使用你拥有权利的模型，并且请不要在未经同意的情况下使用真实人物。</li>
+</ul>
+<p>想把动作放进游戏引擎？<code>export/</code> 中的足球片段就是为此准备的，见下文。</p>
+<h4 id="zh-use-the-football-clips-in-your-game">在你的游戏中使用足球片段</h4>
+<ol>
+<li>使用 <code>export/fussball.glb</code> 和 <code>export/fussball.clips.json</code>。</li>
+<li>骨骼有 22 根骨骼，名称简单明了（<code>Hips</code>、<code>Spine</code>、<code>LeftArm</code>、<code>RightUpLeg</code>……），因此大多数重定向工具都能识别。</li>
+<li>单位是米和秒，y 轴向上，z 轴向前，每秒 60 帧。</li>
+<li>将一个 <code>paar</code>（两名球员）中的两个片段放在同一个时钟和同一个坐标系中播放。</li>
+<li>标有 <code>"geprueft": true</code> 的片段已通过检查。其他片段在通过检查之前请不要使用。</li>
+</ol>
+<p>每个字段的解释见 <code>export/README.md</code>。</p>
+<h4 id="zh-use-the-muscle-data">使用肌肉数据</h4>
+<p><code>app/a/daten.json</code> 包含所有动作。每个阶段都有 25 块肌肉的数据，格式为 <code>[right, left]</code>（右、左），以最大力量的百分比表示。<code>gemessen</code> 列出实测内容，<code>teilweise</code> 列出部分有依据的内容。其余均为估计或计算得出。</p>
+<h4 id="zh-improve-or-add-a-motion">改进或添加动作</h4>
+<p>用 AllSports MCP 改进了一个动作？让你的 AI 写一个 <code>proposal</code>（提案），并作为拉取请求提交。欢迎拉取请求，附带来源的纠正尤其欢迎。请注明论文以及其中的表格或图片。</p>
+<h3 id="zh-privacy">隐私</h3>
+<ul>
+<li><strong>任何内容都不会离开你的设备。</strong> 应用没有账号，没有跟踪 Cookie，没有分析统计，也不从其他服务器加载任何内容。</li>
+<li><strong>摄像头：</strong> 图片和视频在你的浏览器中处理，绝不会上传。</li>
+<li><strong>不向 Google 报告：</strong> 摄像头库（MediaPipe）通常每分钟向 Google 发送一次使用统计。我们关闭了这一功能，见 <a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/THIRD_PARTY.md" rel="noopener">THIRD_PARTY.md</a>。在检测运行时测量：没有对外连接。</li>
+<li><strong>AllSports MCP</strong> 在你的电脑上运行。你输入的内容会发送给你自己选择的 AI。</li>
+</ul>
+<h3 id="zh-licence-in-one-minute">一分钟了解许可证</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>部分</th>
+<th>许可证</th>
+<th>你可以</th>
+<th>你必须</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>代码</td>
+<td><a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/LICENSE" rel="noopener">Apache 2.0</a></td>
+<td>使用、修改、出售</td>
+<td>保留许可证和带有 Booca 署名的 <a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/NOTICE" rel="noopener">NOTICE</a></td>
+</tr>
+<tr>
+<td>动作、肌肉数值、人物、文字</td>
+<td><a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/LICENSE-DATA" rel="noopener">CC BY 4.0</a></td>
+<td>使用、修改、出售</td>
+<td>署名 Booca</td>
+</tr>
+<tr>
+<td>“Booca”名称、标志及其动画</td>
+<td>未授予许可</td>
+<td>将其注明为来源</td>
+<td>用作你自己的品牌之前先征求同意</td>
+</tr>
+<tr>
+<td>影片 <code>promo/booca-all-sports.mp4</code> 及其音乐和配音</td>
+<td>未授予许可，保留所有权利</td>
+<td>观看并链接到它</td>
+<td>剪辑影片或使用音乐之前先征求同意</td>
+</tr>
+<tr>
+<td>他人的部分，包括约 170 个动作所用的录制数据</td>
+<td>见 <a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/THIRD_PARTY.md" rel="noopener">THIRD_PARTY.md</a></td>
+<td>按其中所述使用</td>
+<td>保留其署名</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>可复制的署名文字：</strong></p>
+<blockquote>
+<p>Motions and muscle data: Booca All Sports, booca.org, CC BY 4.0</p>
+</blockquote>
+<p>在游戏中，放在致谢画面即可；在视频中，放在简介里；在网站上，放在法律声明页或页脚。</p>
+<h3 id="zh-thanks">致谢</h3>
+<p>本项目建立在他人工作的基础上：<a href="https://threejs.org" rel="noopener">three.js</a>、Google 的 <a href="https://github.com/google-ai-edge/mediapipe" rel="noopener">MediaPipe</a>、<a href="http://mocap.cs.cmu.edu" rel="noopener">CMU 动作捕捉数据库</a>、提供免费基础网格的 <a href="https://studio.blender.org" rel="noopener">Blender Studio</a>、提供马模型的 <a href="https://sketchfab.com/3d-models/free-horse-3d-model-e4ebd72418bb4256b04d0adca6324cdd" rel="noopener">DinoReplicas</a>、为我们的肌肉计算值提供科学人体模型的 <a href="https://mujoco.org" rel="noopener">MuJoCo</a> 和 <a href="https://github.com/MyoHub/myo_sim" rel="noopener">myo_sim</a>（仅作为工具使用，未包含在此）、Barlow 和 Archivo 字体的作者，以及 <a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/SOURCES.md" rel="noopener">SOURCES.md</a> 中列出的所有研究人员。每个部分及其许可证：<a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/THIRD_PARTY.md" rel="noopener">THIRD_PARTY.md</a>。</p></div>
+<h2 id="readme-en">附录 B：README 英文原文</h2>
+<p class="caption">原文中的图片和视频以链接代替。</p>
+<div lang="en"><h3 id="en-booca-all-sports">Booca All Sports</h3>
+<p><strong>A free 3D compendium of human movement.</strong> One muscle figure, as a man or a woman, 414 sports, 1,928 motions. The working muscles light up and are labelled. Runs in the browser, no build step, made with tablets in mind.</p>
+<p><a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/media/moves.gif" rel="noopener">Image: Motions from the app</a></p>
+<p><a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/promo/booca-all-sports.mp4" rel="noopener">Watch the film</a></p>
+<p><a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/promo/booca-all-sports.mp4" rel="noopener">Watch the film</a> (90 seconds, with sound, recorded straight from the app)</p>
+<p>Free and open source, for games, sport, coaching and education. We do not sell it. The only thing we ask for: <strong>name Booca</strong> (<a href="https://booca.org" rel="noopener">booca.org</a>). Published by Booca, Inc., USA (<a href="https://www.booca.org/impressum" rel="noopener">legal notice</a>).</p>
+<h3 id="en-gallery">Gallery</h3>
+<p><strong><a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/gallery/README.md" rel="noopener">See all 1,928 motions</a></strong>, moving, sorted by sport. No installation needed.</p>
+<p><a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/media/all-sports.jpg" rel="noopener">Image: All sports at a glance</a></p>
+<div class="table-wrap"><table>
+<tr>
+<td align="center" width="33%"><a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/gallery/football-soccer.md" rel="noopener"><a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/gallery/img/fallrueck.webp" rel="noopener">Image: Football · </a></a><br/><a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/gallery/football-soccer.md" rel="noopener">Football</a></td>
+<td align="center" width="33%"><a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/gallery/pro-wrestling.md" rel="noopener"><a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/gallery/img/n2w_splash.webp" rel="noopener">Image: Pro Wrestling · </a></a><br/><a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/gallery/pro-wrestling.md" rel="noopener">Pro Wrestling</a></td>
+<td align="center" width="33%"><a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/gallery/figure-skating.md" rel="noopener"><a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/gallery/img/ek_axel.webp" rel="noopener">Image: Figure Skating · </a></a><br/><a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/gallery/figure-skating.md" rel="noopener">Figure Skating</a></td>
+</tr>
+<tr>
+<td align="center" width="33%"><a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/gallery/fitness.md" rel="noopener"><a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/gallery/img/kniebeuge.webp" rel="noopener">Image: Fitness · </a></a><br/><a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/gallery/fitness.md" rel="noopener">Fitness</a></td>
+<td align="center" width="33%"><a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/gallery/judo.md" rel="noopener"><a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/gallery/img/uchimata.webp" rel="noopener">Image: Judo · </a></a><br/><a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/gallery/judo.md" rel="noopener">Judo</a></td>
+<td align="center" width="33%"><a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/gallery/snowboard.md" rel="noopener"><a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/gallery/img/sb_360.webp" rel="noopener">Image: Snowboard · </a></a><br/><a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/gallery/snowboard.md" rel="noopener">Snowboard</a></td>
+</tr>
+<tr>
+<td align="center" width="33%"><a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/gallery/gymnastics.md" rel="noopener"><a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/gallery/img/tu_flickflack.webp" rel="noopener">Image: Gymnastics · </a></a><br/><a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/gallery/gymnastics.md" rel="noopener">Gymnastics</a></td>
+<td align="center" width="33%"><a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/gallery/surfing.md" rel="noopener"><a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/gallery/img/su_cutback.webp" rel="noopener">Image: Surfing · </a></a><br/><a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/gallery/surfing.md" rel="noopener">Surfing</a></td>
+<td align="center" width="33%"><a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/gallery/ballet.md" rel="noopener"><a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/gallery/img/ba_jete.webp" rel="noopener">Image: Ballet · </a></a><br/><a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/gallery/ballet.md" rel="noopener">Ballet</a></td>
+</tr>
+</table></div>
+<h3 id="en-please-read-this-first">Please read this first</h3>
+<ul>
+<li><strong>This is animation, not medicine.</strong> No diagnosis, no rehab, no training advice.</li>
+<li><strong>It is about how a movement runs, not about a perfect body.</strong> Most motions are built by hand. Joint angles are compared with studies for 65 motions only, all others are not compared.</li>
+<li><strong>Most muscle values are calculated, not measured.</strong> Every motion shows its label.</li>
+<li><strong>Want to help?</strong> <a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/FLAGGED.md" rel="noopener">FLAGGED.md</a> lists the motions where plain math found something to look at. Pick one from a sport you know.</li>
+<li><strong>Make it better.</strong> Refine any motion with your own AI (AllSports MCP below), or put your own character on the football skeleton in <code>export/</code>.</li>
+</ul>
+<p>More in <a href="#en-how-accurate-is-it">How accurate is it?</a> and <a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/DISCLAIMER.md" rel="noopener">DISCLAIMER.md</a>.</p>
+<h3 id="en-what-is-in-it">What is in it</h3>
+<ul>
+<li><strong>1,928 motions in 414 sports</strong>: from football duels and strength exercises to canoe, judo and wheelchair sports</li>
+<li><strong>Muscle activity</strong> for 25 muscle groups on each side of the body, for every phase of a motion</li>
+<li><strong>1,264 more sports and variants</strong> open the closest motion we have. The app marks them as the same or as a similar motion, and they are not counted as motions of their own</li>
+<li><strong>English and German</strong>: one tap switches the whole app</li>
+<li><strong>Sort and filter</strong>: from A to Z, by kind of sport, Olympic sports</li>
+<li><strong>Skin, muscles, skeleton</strong>: switchable</li>
+<li><strong>Joint angles</strong>: arcs and degrees at knee, hip, elbow, shoulder and foot, live with the motion</li>
+<li><strong>A traffic light on every motion</strong>, so you always see how solid the muscle values are: 90 Verified, 487 Partly backed, 1,351 Calculated</li>
+<li><strong>Sources</strong>: more than 1,457 scientific papers and data sets and more than 800 coaching and federation pages, all listed in <a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/SOURCES.md" rel="noopener">SOURCES.md</a></li>
+<li><strong>Professionals compared</strong>: what the best do differently, measured. Their names are left out on purpose</li>
+<li><strong>Camera comparison</strong>: film yourself and compare your movement with the figure. The video stays on your device</li>
+<li><strong>AllSports MCP</strong>: refine any motion with your own AI, on your own computer, without a key from us</li>
+<li><strong>Football pack for game engines</strong>: more than 200 clips as glTF, with ball path, contact times and paired duels</li>
+</ul>
+<h3 id="en-see-it">See it</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Muscles, with names and strength</th>
+<th>Real duels</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/media/muscles.jpg" rel="noopener">Image: Shot on goal, working muscles labelled</a></td>
+<td><a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/media/duel.jpg" rel="noopener">Image: Wrestling, frog splash from the ropes</a></td>
+</tr>
+<tr>
+<td><strong>Man and woman</strong></td>
+<td><strong>Skeleton</strong></td>
+</tr>
+<tr>
+<td><a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/media/woman.jpg" rel="noopener">Image: Squat, the woman</a></td>
+<td><a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/media/skeleton.jpg" rel="noopener">Image: Ballet, grand jeté as a skeleton</a></td>
+</tr>
+<tr>
+<td><strong>Skin</strong></td>
+<td><strong>Sources and limits of every motion</strong></td>
+</tr>
+<tr>
+<td><a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/media/skin.jpg" rel="noopener">Image: Header, skin view</a></td>
+<td><a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/media/sources.jpg" rel="noopener">Image: Sources of the shot on goal</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Joint angles, live, with the comparison to studies where one exists</strong></p>
+<p><a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/media/angles.gif" rel="noopener">Image: Shot on goal with arcs and degrees at the joints</a></p>
+<p><strong>Muscles, skin, skeleton, man and woman, in one motion</strong></p>
+<p><a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/media/views.gif" rel="noopener">Image: Snatch in four views</a></p>
+<p><strong>A walk through the app</strong></p>
+<p><a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/media/tour.gif" rel="noopener">Image: First page of the app from top to bottom</a></p>
+<p><strong>All sports</strong></p>
+<p><a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/media/sports-wheel.gif" rel="noopener">Image: The names of all sports</a></p>
+<p><strong>Two players on one clock</strong></p>
+<p><a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/media/duel.gif" rel="noopener">Image: Shoulder to shoulder in football</a></p>
+<h3 id="en-who-is-behind-it">Who is behind it</h3>
+<p>Booca comes out of practice, not out of a lab demo. Behind it are more than 500 completed fitness projects and years of work side by side with personal trainers, physiotherapists and an Olympic training centre. What professionals take for granted should be available to every amateur club, school and developer.</p>
+<p>That experience shaped this project. It does not mean that the people and institutions we worked with have reviewed or endorsed it.</p>
+<h3 id="en-how-the-figure-was-made">How the figure was made</h3>
+<ol>
+<li><strong>Picture.</strong> We made a reference picture of a muscle figure with an AI image model (OpenAI's gpt-image, used through ElevenLabs).</li>
+<li><strong>3D model.</strong> Meshy AI turned the picture into a 3D model with a first skeleton. The woman was made the same way, with the picture of the man as reference.</li>
+<li><strong>Our own work.</strong> We traced 25 muscle groups per side on the body, so that every one of its 38,755 points knows which muscles it belongs to (for the woman we carried his joints and muscle map over to her body). We extended the skeleton to 66 joints, fixed how the skin bends, and built the motions and the equipment.</li>
+<li><strong>Light.</strong> Each muscle has a value from 0 to 100 in every phase of a motion. The app colours the points of that muscle, the higher the value, the brighter the red.</li>
+</ol>
+<p><strong>Where the values come from</strong> is a separate step and has nothing to do with the 3D model: studies that measured muscles, and where there are none, a calculation. For that calculation we moved a free scientific body model with 416 muscles (<a href="https://github.com/MyoHub/myo_sim" rel="noopener">MyoFullBody from myo_sim</a>, running in <a href="https://mujoco.org" rel="noopener">MuJoCo</a>) like our figure and corrected the results with published measurements. That model is <strong>not</strong> in this repo and not the figure you see, only our results are. Its licence (Apache 2.0) allows this.</p>
+<h3 id="en-how-accurate-is-it">How accurate is it?</h3>
+<p>We say it openly, because it matters more than a nice picture:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Label</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Verified</strong></td>
+<td>Studies measured muscles in exactly this motion and in the same phases (a mean over the whole exercise is not enough), the values match, and the motion passed a separate check</td>
+</tr>
+<tr>
+<td><strong>Partly backed</strong></td>
+<td>Studies measured only some muscles, only a mean, a part of this motion or a closely related one. The rest is estimated or calculated</td>
+</tr>
+<tr>
+<td><strong>Calculated</strong></td>
+<td>No fitting study yet. The values come from a body model and anatomy</td>
+</tr>
+</tbody>
+</table></div>
+<p>Most motions are not Verified yet, and the app says so. In the German view the labels read Verified, <em>Teilweise belegt</em> and <em>Berechnet</em>. Calculated values come from a musculoskeletal model that is calibrated against published measurements. About 170 motions use real recordings, the others are rebuilt by hand: from published joint angles where we found them, otherwise from technique descriptions and anatomy. The traffic light speaks about muscles only. Joint angles are compared separately: for 65 motions the app shows single angles next to 86 published sources (button "Winkel"). 260 of 321 angles lie in the range measured in people, deviations are shown openly. 19 of these motions were adjusted to those studies, so this is a comparison, not an independent proof. The other motions are not compared; for many no study exists. Large parts of the research, modelling and checking were done with AI assistants under human direction. See <a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/DISCLAIMER.md" rel="noopener">DISCLAIMER.md</a>.</p>
+<h3 id="en-get-started">Get started</h3>
+<p>You need a browser and any small web server. No installation, no account.</p>
+<pre><code class="language-bash">git clone https://github.com/marcohildebrandmh-ops/booca-all-sports.git
+</code></pre>
+<pre><code class="language-bash">cd booca-all-sports/app &amp;&amp; python3 -m http.server 8080
+</code></pre>
+<p>Then open <code>http://localhost:8080</code>. The camera comparison needs <code>localhost</code> or <code>https</code>.</p>
+<p>Without a command line: download the repository as a ZIP, upload the folder <code>app/</code> to any static web host, open the page.</p>
+<h4 id="en-refine-motions-with-your-own-ai-allsports-mcp">Refine motions with your own AI: AllSports MCP</h4>
+<p>Say "he should go deeper in the squat", and your AI measures, changes, checks and shows you pictures. This is the way we work on the app ourselves, packed as an MCP server with a skill for Claude.</p>
+<ul>
+<li><strong>No server to rent, no key from us, nothing is sent to us.</strong> It runs on your computer and uses the AI access you already have.</li>
+<li><strong>You cannot break anything.</strong> The original stays; every edit can be undone.</li>
+<li><strong>Verified stays strict.</strong> An edited motion shows Calculated.</li>
+</ul>
+<pre><code class="language-bash">pip install -r studio/requirements.txt
+</code></pre>
+<p>Then open the folder with Claude Code; it finds the tools and the skill by itself. Pictures also need Node.js and Playwright. All steps, other programs and the way without MCP: <a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/studio/README.md" rel="noopener">studio/README.md</a>.</p>
+<p><strong>The motion gauntlet.</strong> Want more than one motion, or want it really finished? The skill <a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/.claude/skills/motion-gauntlet/SKILL.md" rel="noopener">motion-gauntlet</a> is the loop all 577 motions of version 1.1 went through: build, measure, look, let an independent examiner take it apart, repair, again, until nothing is left. It brings the checks that found our own faults and what we learned on the way:</p>
+<pre><code class="language-bash">python3 tools/check.py all kniebeuge
+</code></pre>
+<p>Why both numbers and eyes: some forearms were twisted by 280 degrees and every number was green, until a person looked. Now there is a check for it. The math says where to look, it does not say that a motion is good.</p>
+<p>It measures bent wrists, wrung forearms, squeezed skin and bodies or equipment inside each other, for the man and partly for the woman. The examiner is an agent of its own: <a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/.claude/agents/motion-examiner.md" rel="noopener">motion-examiner</a>.</p>
+<h4 id="en-change-the-look-or-the-figure">Change the look or the figure</h4>
+<p>Nothing is locked. The app is plain HTML, CSS and JavaScript without a build step: copy it (press <strong>Fork</strong>), change a file, reload the page. Your copy is yours, this repo stays as it is.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>You want to change</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Colours, fonts, layout</td>
+<td><code>app/stil.css</code>, <code>app/schrift.css</code></td>
+</tr>
+<tr>
+<td>Buttons, texts, pages</td>
+<td><code>app/index.html</code>, <code>app/js/app.js</code>, <code>app/js/start.js</code></td>
+</tr>
+<tr>
+<td>How muscles light up</td>
+<td><code>app/js/figur.js</code></td>
+</tr>
+<tr>
+<td>The skin of the figure (easy)</td>
+<td>the pictures <code>app/a/muskel/muskel_c.webp</code> and <code>muskel_n.webp</code>, for the woman <code>app/a/frau/frau_c.webp</code> and <code>frau_n.webp</code></td>
+</tr>
+<tr>
+<td>The whole figure, your own 3D model (harder)</td>
+<td>see <a href="#en-put-your-own-3d-model-in">Put your own 3D model in</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Easiest with an AI that writes code: open the folder and say what you want, for example "make the background dark and the buttons bigger". Please keep the credit to Booca, but use your own name and logo.</p>
+<h4 id="en-put-your-own-3d-model-in">Put your own 3D model in</h4>
+<p>You can swap the whole figure for your own character. <strong>At your own risk:</strong> our motions and checks were made for our figure, so look at the result yourself. It does not touch this repo, only your copy.</p>
+<ol>
+<li><strong>Copy the project</strong> (press <strong>Fork</strong>, then download it).</li>
+<li><strong>Open our figure</strong> <code>app/a/muskel/muskel.glb</code> in Blender or another 3D program. Keep its 66 bones, their names and the pose. Put your character onto them, about the same size (hands, feet and joints in the same places), and copy the bone weights from our body to yours.</li>
+<li><strong>Export it as <code>.glb</code></strong>: one mesh, one material, with normals, a UV map and bone weights, without animations. Metres, y up.</li>
+<li><strong>Put it in:</strong></li>
+</ol>
+<pre><code class="language-bash">python3 -m pip install numpy scipy
+</code></pre>
+<pre><code class="language-bash">python3 tools/own_figure.py my_figure.glb
+</code></pre>
+<p>The tool checks the bones, sorts them and copies the muscle map from our body to yours, so the right muscles light up. For the woman add <code>woman</code> at the end.</p>
+<ol start="5">
+<li><strong>Your colours</strong> go into <code>app/a/muskel/muskel_c.webp</code>, your normal map into <code>muskel_n.webp</code>. Reload the page.</li>
+</ol>
+<p>Back to our figure at any time:</p>
+<pre><code class="language-bash">python3 tools/own_figure.py original
+</code></pre>
+<p>Good to know:</p>
+<ul>
+<li>Other body sizes work, but then hands can miss the bar and feet the floor.</li>
+<li>The views "Skin" and "Skeleton" still show our body, they are separate files. Clothes and helmets are cut for our body too.</li>
+<li>The muscle values stay those of our figure. They say nothing about your character.</li>
+<li>We tested it with changed versions of our own body, not with every 3D program.</li>
+<li>Only use models you have the rights to, and please no real people without their consent.</li>
+</ul>
+<p>Want the motions in a game engine instead? The football clips in <code>export/</code> are made for that, see below.</p>
+<h4 id="en-use-the-football-clips-in-your-game">Use the football clips in your game</h4>
+<ol>
+<li>Take <code>export/fussball.glb</code> and <code>export/fussball.clips.json</code>.</li>
+<li>The skeleton has 22 bones with plain names (<code>Hips</code>, <code>Spine</code>, <code>LeftArm</code>, <code>RightUpLeg</code> …), so most retargeting tools understand it.</li>
+<li>Units are metres and seconds, y is up, z is forward, 60 frames per second.</li>
+<li>Play both clips of a <code>paar</code> (two players) on one clock and in one coordinate frame.</li>
+<li>Clips with <code>"geprueft": true</code> passed the check. Leave the others out until they do.</li>
+</ol>
+<p>Every field is explained in <code>export/README.md</code>.</p>
+<h4 id="en-use-the-muscle-data">Use the muscle data</h4>
+<p><code>app/a/daten.json</code> holds all motions. For each phase you find 25 muscles as <code>[right, left]</code> in percent of maximum strength. <code>gemessen</code> lists what was measured, <code>teilweise</code> what is partly supported. Everything else is estimated or calculated.</p>
+<h4 id="en-improve-or-add-a-motion">Improve or add a motion</h4>
+<p>Improved one with AllSports MCP? Let your AI write a <code>proposal</code> and send it as a pull request. Pull requests are welcome, corrections with a source even more. Please name the paper and the table or figure.</p>
+<h3 id="en-privacy">Privacy</h3>
+<ul>
+<li><strong>Nothing leaves your device.</strong> The app has no account, no cookies for tracking, no analytics and loads nothing from other servers.</li>
+<li><strong>Camera:</strong> pictures and videos are processed in your browser and are never uploaded.</li>
+<li><strong>No reports to Google:</strong> the camera library (MediaPipe) normally sends usage statistics to Google every minute. We switched that off, see <a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/THIRD_PARTY.md" rel="noopener">THIRD_PARTY.md</a>. Measured with the detection running: no connection to the outside.</li>
+<li><strong>AllSports MCP</strong> runs on your computer. What you type goes to the AI you chose yourself.</li>
+</ul>
+<h3 id="en-licence-in-one-minute">Licence in one minute</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Licence</th>
+<th>You may</th>
+<th>You must</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Code</td>
+<td><a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/LICENSE" rel="noopener">Apache 2.0</a></td>
+<td>use, change, sell</td>
+<td>keep the licence and the <a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/NOTICE" rel="noopener">NOTICE</a> with the Booca credit</td>
+</tr>
+<tr>
+<td>Motions, muscle values, figure, texts</td>
+<td><a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/LICENSE-DATA" rel="noopener">CC BY 4.0</a></td>
+<td>use, change, sell</td>
+<td>credit Booca</td>
+</tr>
+<tr>
+<td>Name "Booca", the logo and its animation</td>
+<td>not licensed</td>
+<td>name us as the source</td>
+<td>ask before using them as your brand</td>
+</tr>
+<tr>
+<td>The film <code>promo/booca-all-sports.mp4</code> with its music and voice</td>
+<td>not licensed, all rights reserved</td>
+<td>watch it and link to it</td>
+<td>ask before you cut it or use the music</td>
+</tr>
+<tr>
+<td>Parts by others, among them recordings used in about 170 motions</td>
+<td>see <a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/THIRD_PARTY.md" rel="noopener">THIRD_PARTY.md</a></td>
+<td>as stated there</td>
+<td>keep their credits</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Credit line to copy:</strong></p>
+<blockquote>
+<p>Motions and muscle data: Booca All Sports, booca.org, CC BY 4.0</p>
+</blockquote>
+<p>In a game the credits screen is enough, in a video the description, on a website the imprint or footer.</p>
+<h3 id="en-thanks">Thanks</h3>
+<p>This project stands on the work of others: <a href="https://threejs.org" rel="noopener">three.js</a>, <a href="https://github.com/google-ai-edge/mediapipe" rel="noopener">MediaPipe</a> by Google, the <a href="http://mocap.cs.cmu.edu" rel="noopener">CMU motion capture database</a>, <a href="https://studio.blender.org" rel="noopener">Blender Studio</a> for its free base meshes, <a href="https://sketchfab.com/3d-models/free-horse-3d-model-e4ebd72418bb4256b04d0adca6324cdd" rel="noopener">DinoReplicas</a> for the horse, <a href="https://mujoco.org" rel="noopener">MuJoCo</a> and <a href="https://github.com/MyoHub/myo_sim" rel="noopener">myo_sim</a> for the scientific body model behind our calculated muscle values (used as a tool, not included here), the makers of the typefaces Barlow and Archivo, and all researchers listed in <a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/SOURCES.md" rel="noopener">SOURCES.md</a>. Every part with its licence: <a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/THIRD_PARTY.md" rel="noopener">THIRD_PARTY.md</a>.</p></div>
+<h2 id="post-zh">附录 C：Marco 的发布帖</h2>
+<h3>中文全文</h3>
+<p>终于完成了。1,678 项运动及其变体。1,928 个动作。一个肌肉人物。免费。开源。属于你。</p>
+<p>这一切始于为我的激流漂流游戏制作的一段划桨动画。5 天后，我们做到了这里：</p>
+<p>从足球到相扑，从泰拳到美人鱼泳……用慢动作看看是哪块肌肉在发力，直接在你的浏览器里就能看。</p>
+<p>使用方法：</p>
+<p>1️⃣ 克隆仓库，在 Claude Code 或任何其他 AI 对话工具中打开这个文件夹。
+2️⃣ MCP 服务器和技能都随仓库附带。
+3️⃣ 直接说出你想要什么：
+“让他蹲得更深一些”</p>
+<p>🔧 AllSports MCP：你的 AI 会测量、修改和检查动作，并向你展示图片。
+🥊 技能“motion-gauntlet”：构建、检查、修复，不断重复，直到独立审查者找不出问题。</p>
+<p>我推荐的模型分工：Haiku 做研究，Sonnet 做检查，Opus 做构建，器材也交给它。</p>
+<p>并非所有动画都很完美。审查将近 2,000 个动作很不容易，即使有 AI 也是如此，而且我一个人无法完成所有修复。所以让大家一起参与吧。🦾</p>
+<p>没人知道全世界有多少种运动。最高的估计约为 8,000 种，所以还有很长的路要走。</p>
+<p>等我的每周用量重置后，我会再做一轮，加入更多运动。🫡</p>
+<p>我还加了一些奇怪的和古老的项目：中国古代的蹴鞠、古希腊的 episkyros、空气吉他、举啤酒杯和掷胶靴。🫣</p>
+<p>请先阅读 README 和免责声明。这是动画，不是医疗建议！大多数肌肉数值是计算得出的，已有 90 个动作经研究验证。</p>
+<p>别怪我，这是我的第一个开源仓库。手下留情 🙏</p>
+<p>回复一个有趣的错误画面，我的机器人会给你发一条特别的评论 👀 @Haily9000</p>
+<p>把力量交给人民！</p>
+<p>仓库和在线预览在第一条评论 👇</p>
+<p>再次提醒，回复之前请先阅读免责声明 😉</p>
+<h3>英文原文</h3>
+<div lang="en"><p>Finally. 1,678 sports and variants. 1,928 motions. One muscle figure. Free. Open source. Yours.</p>
+<p>It started with a paddle animation for my whitewater game. 5 days later, here we are: </p>
+<p>From football to sumo, from Muay Thai to mermaiding… See which muscle works, in slow motion, right in your browser.</p>
+<p>How it works:</p>
+<p>1️⃣ Clone the repo and open the folder in Claude Code or any other AI chat. <br>2️⃣ The MCP server and the skills come with it<br>3️⃣ Just say what you want:<br>&quot;Let him go deeper in the squat&quot;</p>
+<p>🔧 AllSports MCP: your AI measures, changes and checks the motion and shows you pictures<br>🥊 Skill &quot;motion-gauntlet&quot;: build, check, repair, repeat, until an independent examiner finds nothing</p>
+<p>My model tip: Haiku for research, Sonnet for checking, Opus for building, equipment too.</p>
+<p>Not all animations are perfect. Reviewing almost 2,000 movements is tricky, even with AI, and I can&#x27;t run all the repairs alone. So let the crowd do the work. 🦾</p>
+<p>Nobody knows how many sports exist worldwide. The highest estimate is around 8,000, so there&#x27;s still a long way to go. </p>
+<p>I&#x27;ll run a new round with more sports when my weekly usage resets. 🫡</p>
+<p>I also added some weird and ancient ones: cuju from old China, episkyros from ancient Greece, air guitar, stein holding and welly wanging. 🫣</p>
+<p>Read the README and the disclaimer first. Animation, not medical advice! Most muscle values are calculated, 90 motions are already verified by studies.</p>
+<p>Don&#x27;t blame me, this is my first open source repo. Have mercy 🙏</p>
+<p>Reply with a funny artefact and my bot will send you a special comment 👀 @Haily9000 </p>
+<p>Power to the People!</p>
+<p>Repo and live preview in the first comment 👇</p>
+<p>Again, read the disclaimer before you reply 😉</p></div>
+<h2 id="license">附录 D：许可证原文</h2>
+<h3>NOTICE</h3>
+<pre>Booca All Sports
+Copyright 2026 Booca, Inc. (booca.org)
+
+This product includes software and data developed by Booca, Inc.,
+131 Continental Dr, Suite 305, Newark, DE 19713, USA.
+Website: https://booca.org  Legal notice: https://www.booca.org/impressum
+
+Third-party parts and their licences are listed in THIRD_PARTY.md.
+The name &quot;Booca&quot;, the Booca logo and its animation, and the film promo/booca-all-sports.mp4
+with its music and voice are not covered by the licences of this project. All rights reserved.
+
+This product contains three.js (MIT, copyright 2010-2025 three.js authors), ktx-parse and zstddec
+(MIT, copyright 2020 Don McCurdy; Zstandard, BSD, Meta Platforms, Inc. and affiliates),
+MediaPipe (Apache 2.0, The MediaPipe Authors), the typefaces Barlow and Archivo (SIL OFL 1.1),
+Human Base Meshes by Blender Studio (CC0) and &quot;FREE Horse 3D model&quot; by DinoReplicas (CC BY 4.0, changed).
+Motion recordings: mocap.cs.cmu.edu, created with funding from NSF EIA-0196217.</pre>
+<h3>Apache License 2.0（LICENSE）</h3>
+<details><summary>查看 Apache License 2.0 全文</summary><pre style="white-space:pre-wrap">
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      &quot;License&quot; shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      &quot;Licensor&quot; shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      &quot;Legal Entity&quot; shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      &quot;control&quot; means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      &quot;You&quot; (or &quot;Your&quot;) shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      &quot;Source&quot; form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      &quot;Object&quot; form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      &quot;Work&quot; shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      &quot;Derivative Works&quot; shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      &quot;Contribution&quot; shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, &quot;submitted&quot;
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as &quot;Not a Contribution.&quot;
+
+      &quot;Contributor&quot; shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a &quot;NOTICE&quot; text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an &quot;AS IS&quot; BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+   APPENDIX: How to apply the Apache License to your work.
+
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets &quot;[]&quot;
+      replaced with your own identifying information. (Don&#x27;t include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same &quot;printed page&quot; as the copyright notice for easier
+      identification within third-party archives.
+
+   Copyright [yyyy] [name of copyright owner]
+
+   Licensed under the Apache License, Version 2.0 (the &quot;License&quot;);
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an &quot;AS IS&quot; BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.</pre></details>
+<h3>Creative Commons Attribution 4.0 International（LICENSE-DATA）</h3>
+<details><summary>查看 CC BY 4.0 全文</summary><pre style="white-space:pre-wrap">Attribution 4.0 International
+
+=======================================================================
+
+Creative Commons Corporation (&quot;Creative Commons&quot;) is not a law firm and
+does not provide legal services or legal advice. Distribution of
+Creative Commons public licenses does not create a lawyer-client or
+other relationship. Creative Commons makes its licenses and related
+information available on an &quot;as-is&quot; basis. Creative Commons gives no
+warranties regarding its licenses, any material licensed under their
+terms and conditions, or any related information. Creative Commons
+disclaims all liability for damages resulting from their use to the
+fullest extent possible.
+
+Using Creative Commons Public Licenses
+
+Creative Commons public licenses provide a standard set of terms and
+conditions that creators and other rights holders may use to share
+original works of authorship and other material subject to copyright
+and certain other rights specified in the public license below. The
+following considerations are for informational purposes only, are not
+exhaustive, and do not form part of our licenses.
+
+     Considerations for licensors: Our public licenses are
+     intended for use by those authorized to give the public
+     permission to use material in ways otherwise restricted by
+     copyright and certain other rights. Our licenses are
+     irrevocable. Licensors should read and understand the terms
+     and conditions of the license they choose before applying it.
+     Licensors should also secure all rights necessary before
+     applying our licenses so that the public can reuse the
+     material as expected. Licensors should clearly mark any
+     material not subject to the license. This includes other CC-
+     licensed material, or material used under an exception or
+     limitation to copyright. More considerations for licensors:
+    wiki.creativecommons.org/Considerations_for_licensors
+
+     Considerations for the public: By using one of our public
+     licenses, a licensor grants the public permission to use the
+     licensed material under specified terms and conditions. If
+     the licensor&#x27;s permission is not necessary for any reason--for
+     example, because of any applicable exception or limitation to
+     copyright--then that use is not regulated by the license. Our
+     licenses grant only permissions under copyright and certain
+     other rights that a licensor has authority to grant. Use of
+     the licensed material may still be restricted for other
+     reasons, including because others have copyright or other
+     rights in the material. A licensor may make special requests,
+     such as asking that all changes be marked or described.
+     Although not required by our licenses, you are encouraged to
+     respect those requests where reasonable. More considerations
+     for the public:
+    wiki.creativecommons.org/Considerations_for_licensees
+
+=======================================================================
+
+Creative Commons Attribution 4.0 International Public License
+
+By exercising the Licensed Rights (defined below), You accept and agree
+to be bound by the terms and conditions of this Creative Commons
+Attribution 4.0 International Public License (&quot;Public License&quot;). To the
+extent this Public License may be interpreted as a contract, You are
+granted the Licensed Rights in consideration of Your acceptance of
+these terms and conditions, and the Licensor grants You such rights in
+consideration of benefits the Licensor receives from making the
+Licensed Material available under these terms and conditions.
+
+
+Section 1 -- Definitions.
+
+  a. Adapted Material means material subject to Copyright and Similar
+     Rights that is derived from or based upon the Licensed Material
+     and in which the Licensed Material is translated, altered,
+     arranged, transformed, or otherwise modified in a manner requiring
+     permission under the Copyright and Similar Rights held by the
+     Licensor. For purposes of this Public License, where the Licensed
+     Material is a musical work, performance, or sound recording,
+     Adapted Material is always produced where the Licensed Material is
+     synched in timed relation with a moving image.
+
+  b. Adapter&#x27;s License means the license You apply to Your Copyright
+     and Similar Rights in Your contributions to Adapted Material in
+     accordance with the terms and conditions of this Public License.
+
+  c. Copyright and Similar Rights means copyright and/or similar rights
+     closely related to copyright including, without limitation,
+     performance, broadcast, sound recording, and Sui Generis Database
+     Rights, without regard to how the rights are labeled or
+     categorized. For purposes of this Public License, the rights
+     specified in Section 2(b)(1)-(2) are not Copyright and Similar
+     Rights.
+
+  d. Effective Technological Measures means those measures that, in the
+     absence of proper authority, may not be circumvented under laws
+     fulfilling obligations under Article 11 of the WIPO Copyright
+     Treaty adopted on December 20, 1996, and/or similar international
+     agreements.
+
+  e. Exceptions and Limitations means fair use, fair dealing, and/or
+     any other exception or limitation to Copyright and Similar Rights
+     that applies to Your use of the Licensed Material.
+
+  f. Licensed Material means the artistic or literary work, database,
+     or other material to which the Licensor applied this Public
+     License.
+
+  g. Licensed Rights means the rights granted to You subject to the
+     terms and conditions of this Public License, which are limited to
+     all Copyright and Similar Rights that apply to Your use of the
+     Licensed Material and that the Licensor has authority to license.
+
+  h. Licensor means the individual(s) or entity(ies) granting rights
+     under this Public License.
+
+  i. Share means to provide material to the public by any means or
+     process that requires permission under the Licensed Rights, such
+     as reproduction, public display, public performance, distribution,
+     dissemination, communication, or importation, and to make material
+     available to the public including in ways that members of the
+     public may access the material from a place and at a time
+     individually chosen by them.
+
+  j. Sui Generis Database Rights means rights other than copyright
+     resulting from Directive 96/9/EC of the European Parliament and of
+     the Council of 11 March 1996 on the legal protection of databases,
+     as amended and/or succeeded, as well as other essentially
+     equivalent rights anywhere in the world.
+
+  k. You means the individual or entity exercising the Licensed Rights
+     under this Public License. Your has a corresponding meaning.
+
+
+Section 2 -- Scope.
+
+  a. License grant.
+
+       1. Subject to the terms and conditions of this Public License,
+          the Licensor hereby grants You a worldwide, royalty-free,
+          non-sublicensable, non-exclusive, irrevocable license to
+          exercise the Licensed Rights in the Licensed Material to:
+
+            a. reproduce and Share the Licensed Material, in whole or
+               in part; and
+
+            b. produce, reproduce, and Share Adapted Material.
+
+       2. Exceptions and Limitations. For the avoidance of doubt, where
+          Exceptions and Limitations apply to Your use, this Public
+          License does not apply, and You do not need to comply with
+          its terms and conditions.
+
+       3. Term. The term of this Public License is specified in Section
+          6(a).
+
+       4. Media and formats; technical modifications allowed. The
+          Licensor authorizes You to exercise the Licensed Rights in
+          all media and formats whether now known or hereafter created,
+          and to make technical modifications necessary to do so. The
+          Licensor waives and/or agrees not to assert any right or
+          authority to forbid You from making technical modifications
+          necessary to exercise the Licensed Rights, including
+          technical modifications necessary to circumvent Effective
+          Technological Measures. For purposes of this Public License,
+          simply making modifications authorized by this Section 2(a)
+          (4) never produces Adapted Material.
+
+       5. Downstream recipients.
+
+            a. Offer from the Licensor -- Licensed Material. Every
+               recipient of the Licensed Material automatically
+               receives an offer from the Licensor to exercise the
+               Licensed Rights under the terms and conditions of this
+               Public License.
+
+            b. No downstream restrictions. You may not offer or impose
+               any additional or different terms or conditions on, or
+               apply any Effective Technological Measures to, the
+               Licensed Material if doing so restricts exercise of the
+               Licensed Rights by any recipient of the Licensed
+               Material.
+
+       6. No endorsement. Nothing in this Public License constitutes or
+          may be construed as permission to assert or imply that You
+          are, or that Your use of the Licensed Material is, connected
+          with, or sponsored, endorsed, or granted official status by,
+          the Licensor or others designated to receive attribution as
+          provided in Section 3(a)(1)(A)(i).
+
+  b. Other rights.
+
+       1. Moral rights, such as the right of integrity, are not
+          licensed under this Public License, nor are publicity,
+          privacy, and/or other similar personality rights; however, to
+          the extent possible, the Licensor waives and/or agrees not to
+          assert any such rights held by the Licensor to the limited
+          extent necessary to allow You to exercise the Licensed
+          Rights, but not otherwise.
+
+       2. Patent and trademark rights are not licensed under this
+          Public License.
+
+       3. To the extent possible, the Licensor waives any right to
+          collect royalties from You for the exercise of the Licensed
+          Rights, whether directly or through a collecting society
+          under any voluntary or waivable statutory or compulsory
+          licensing scheme. In all other cases the Licensor expressly
+          reserves any right to collect such royalties.
+
+
+Section 3 -- License Conditions.
+
+Your exercise of the Licensed Rights is expressly made subject to the
+following conditions.
+
+  a. Attribution.
+
+       1. If You Share the Licensed Material (including in modified
+          form), You must:
+
+            a. retain the following if it is supplied by the Licensor
+               with the Licensed Material:
+
+                 i. identification of the creator(s) of the Licensed
+                    Material and any others designated to receive
+                    attribution, in any reasonable manner requested by
+                    the Licensor (including by pseudonym if
+                    designated);
+
+                ii. a copyright notice;
+
+               iii. a notice that refers to this Public License;
+
+                iv. a notice that refers to the disclaimer of
+                    warranties;
+
+                 v. a URI or hyperlink to the Licensed Material to the
+                    extent reasonably practicable;
+
+            b. indicate if You modified the Licensed Material and
+               retain an indication of any previous modifications; and
+
+            c. indicate the Licensed Material is licensed under this
+               Public License, and include the text of, or the URI or
+               hyperlink to, this Public License.
+
+       2. You may satisfy the conditions in Section 3(a)(1) in any
+          reasonable manner based on the medium, means, and context in
+          which You Share the Licensed Material. For example, it may be
+          reasonable to satisfy the conditions by providing a URI or
+          hyperlink to a resource that includes the required
+          information.
+
+       3. If requested by the Licensor, You must remove any of the
+          information required by Section 3(a)(1)(A) to the extent
+          reasonably practicable.
+
+       4. If You Share Adapted Material You produce, the Adapter&#x27;s
+          License You apply must not prevent recipients of the Adapted
+          Material from complying with this Public License.
+
+
+Section 4 -- Sui Generis Database Rights.
+
+Where the Licensed Rights include Sui Generis Database Rights that
+apply to Your use of the Licensed Material:
+
+  a. for the avoidance of doubt, Section 2(a)(1) grants You the right
+     to extract, reuse, reproduce, and Share all or a substantial
+     portion of the contents of the database;
+
+  b. if You include all or a substantial portion of the database
+     contents in a database in which You have Sui Generis Database
+     Rights, then the database in which You have Sui Generis Database
+     Rights (but not its individual contents) is Adapted Material; and
+
+  c. You must comply with the conditions in Section 3(a) if You Share
+     all or a substantial portion of the contents of the database.
+
+For the avoidance of doubt, this Section 4 supplements and does not
+replace Your obligations under this Public License where the Licensed
+Rights include other Copyright and Similar Rights.
+
+
+Section 5 -- Disclaimer of Warranties and Limitation of Liability.
+
+  a. UNLESS OTHERWISE SEPARATELY UNDERTAKEN BY THE LICENSOR, TO THE
+     EXTENT POSSIBLE, THE LICENSOR OFFERS THE LICENSED MATERIAL AS-IS
+     AND AS-AVAILABLE, AND MAKES NO REPRESENTATIONS OR WARRANTIES OF
+     ANY KIND CONCERNING THE LICENSED MATERIAL, WHETHER EXPRESS,
+     IMPLIED, STATUTORY, OR OTHER. THIS INCLUDES, WITHOUT LIMITATION,
+     WARRANTIES OF TITLE, MERCHANTABILITY, FITNESS FOR A PARTICULAR
+     PURPOSE, NON-INFRINGEMENT, ABSENCE OF LATENT OR OTHER DEFECTS,
+     ACCURACY, OR THE PRESENCE OR ABSENCE OF ERRORS, WHETHER OR NOT
+     KNOWN OR DISCOVERABLE. WHERE DISCLAIMERS OF WARRANTIES ARE NOT
+     ALLOWED IN FULL OR IN PART, THIS DISCLAIMER MAY NOT APPLY TO YOU.
+
+  b. TO THE EXTENT POSSIBLE, IN NO EVENT WILL THE LICENSOR BE LIABLE
+     TO YOU ON ANY LEGAL THEORY (INCLUDING, WITHOUT LIMITATION,
+     NEGLIGENCE) OR OTHERWISE FOR ANY DIRECT, SPECIAL, INDIRECT,
+     INCIDENTAL, CONSEQUENTIAL, PUNITIVE, EXEMPLARY, OR OTHER LOSSES,
+     COSTS, EXPENSES, OR DAMAGES ARISING OUT OF THIS PUBLIC LICENSE OR
+     USE OF THE LICENSED MATERIAL, EVEN IF THE LICENSOR HAS BEEN
+     ADVISED OF THE POSSIBILITY OF SUCH LOSSES, COSTS, EXPENSES, OR
+     DAMAGES. WHERE A LIMITATION OF LIABILITY IS NOT ALLOWED IN FULL OR
+     IN PART, THIS LIMITATION MAY NOT APPLY TO YOU.
+
+  c. The disclaimer of warranties and limitation of liability provided
+     above shall be interpreted in a manner that, to the extent
+     possible, most closely approximates an absolute disclaimer and
+     waiver of all liability.
+
+
+Section 6 -- Term and Termination.
+
+  a. This Public License applies for the term of the Copyright and
+     Similar Rights licensed here. However, if You fail to comply with
+     this Public License, then Your rights under this Public License
+     terminate automatically.
+
+  b. Where Your right to use the Licensed Material has terminated under
+     Section 6(a), it reinstates:
+
+       1. automatically as of the date the violation is cured, provided
+          it is cured within 30 days of Your discovery of the
+          violation; or
+
+       2. upon express reinstatement by the Licensor.
+
+     For the avoidance of doubt, this Section 6(b) does not affect any
+     right the Licensor may have to seek remedies for Your violations
+     of this Public License.
+
+  c. For the avoidance of doubt, the Licensor may also offer the
+     Licensed Material under separate terms or conditions or stop
+     distributing the Licensed Material at any time; however, doing so
+     will not terminate this Public License.
+
+  d. Sections 1, 5, 6, 7, and 8 survive termination of this Public
+     License.
+
+
+Section 7 -- Other Terms and Conditions.
+
+  a. The Licensor shall not be bound by any additional or different
+     terms or conditions communicated by You unless expressly agreed.
+
+  b. Any arrangements, understandings, or agreements regarding the
+     Licensed Material not stated herein are separate from and
+     independent of the terms and conditions of this Public License.
+
+
+Section 8 -- Interpretation.
+
+  a. For the avoidance of doubt, this Public License does not, and
+     shall not be interpreted to, reduce, limit, restrict, or impose
+     conditions on any use of the Licensed Material that could lawfully
+     be made without permission under this Public License.
+
+  b. To the extent possible, if any provision of this Public License is
+     deemed unenforceable, it shall be automatically reformed to the
+     minimum extent necessary to make it enforceable. If the provision
+     cannot be reformed, it shall be severed from this Public License
+     without affecting the enforceability of the remaining terms and
+     conditions.
+
+  c. No term or condition of this Public License will be waived and no
+     failure to comply consented to unless expressly agreed to by the
+     Licensor.
+
+  d. Nothing in this Public License constitutes or may be interpreted
+     as a limitation upon, or waiver of, any privileges and immunities
+     that apply to the Licensor or You, including from the legal
+     processes of any jurisdiction or authority.
+
+
+=======================================================================
+
+Creative Commons is not a party to its public
+licenses. Notwithstanding, Creative Commons may elect to apply one of
+its public licenses to material it publishes and in those instances
+will be considered the “Licensor.” The text of the Creative Commons
+public licenses is dedicated to the public domain under the CC0 Public
+Domain Dedication. Except for the limited purpose of indicating that
+material is shared under a Creative Commons public license or as
+otherwise permitted by the Creative Commons policies published at
+creativecommons.org/policies, Creative Commons does not authorize the
+use of the trademark &quot;Creative Commons&quot; or any other trademark or logo
+of Creative Commons without its prior written consent including,
+without limitation, in connection with any unauthorized modifications
+to any of its public licenses or any other arrangements,
+understandings, or agreements concerning use of licensed material. For
+the avoidance of doubt, this paragraph does not form part of the
+public licenses.
+
+Creative Commons may be contacted at creativecommons.org.</pre></details></main><!-- /za:content -->
+</div>
+<footer class="za-foot">
+<!-- za:foot --><div class="za-foot-orig"><p>BOOCA All Sports 的代码采用 <a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/LICENSE">Apache 2.0</a>，动作、数据、人物及 README 文字采用 <a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/LICENSE-DATA">CC BY 4.0</a>（排除项与第三方内容除外）；本页为中文导读，附翻译及原文。作者：Marco（<a href="https://x.com/menrva33">@menrva33</a>）／Booca, Inc. · 原文：<a href="https://x.com/menrva33/status/2138226255048667557">Marco 的 X 帖</a>、<a href="https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/main/README.md">README</a> · <a href="https://github.com/BreakDimbo/zh-blog-mirrors/issues/new?title=Removal%20request">移除请求</a></p></div><!-- /za:foot -->
+<div class="za-foot-std" data-za-gen>
+<p>非官方中文镜像 / 翻译 / 评述，仅供阅读学习；原文与配图版权归原作者及权利人所有。原文：<a href="https://x.com/menrva33/status/2138226255048667557" rel="noopener">x.com/menrva33/status/2138226255048667557</a>。如需删除，请 <a href="https://github.com/BreakDimbo/zh-blog-mirrors/issues/new?title=Removal%20request">提交移除请求</a>。</p>
+<p><span class="mark">zh-blog-mirrors</span> · <a href="../">返回文库首页</a> · <a href="https://github.com/BreakDimbo/zh-blog-mirrors">GitHub</a></p>
+</div>
+</footer>
+</div>
+</body>
+</html>

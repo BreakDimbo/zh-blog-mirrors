@@ -3217,5 +3217,21 @@
     "summary": "风险回报、三选一、差一点、立刻重来等 20 条游戏机制",
     "kind": "教程",
     "by": "Gogna @gognaa"
+  },
+  {
+    "slug": "booca-all-sports",
+    "title": "BOOCA All Sports：在浏览器里看清运动中哪块肌肉在发力（Marco）",
+    "desc": "Marco（@menrva33）于 2026-12-30 18:50（UTC+8）发布的免费 3D 人体运动库 BOOCA All Sports：用男女两版肌肉人物展示 414 项运动的 1,928 个动作，另有 1,264 项运动及其变体会打开最接近的动作。附本地运行、AI 修正动作、游戏导出、数据准确性限制与许可说明。本页为项目导读，附 README 全文中译与英文原文、发布帖中译与原文及许可证。数量与效果为作者自报。",
+    "description": "414 项运动、1,928 个 3D 动作：BOOCA All Sports 在浏览器里展示发力的肌肉，并标注每个动作的数据依据。",
+    "source": "Marco @menrva33 · BOOCA All Sports（Apache 2.0 / CC BY 4.0）",
+    "date": "2026-12-31",
+    "type": "导读 + README 中译",
+    "subtitle": "BOOCA All Sports · 项目导读 + README 全文中译",
+    "original_url": "https://x.com/menrva33/status/2138226255048667557",
+    "spine": "运动肌肉动画",
+    "summary": "1,928 个 3D 运动动作，慢放看清发力肌肉",
+    "kind": "项目",
+    "shelf": "projects",
+    "by": "Marco @menrva33"
   }
 ]
